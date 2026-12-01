@@ -31,7 +31,8 @@ export const topicBySlug: Record<string, RealTopic> = {
   "board-reporting-for-ai-risk-and-model-risk-committees": "Governance",
   "how-to-fill-in-an-ai-model-inventory-awb-example": "Model Risk",
   "tier-an-ai-use-case-awb-worked-example": "Model Risk",
-  "log-a-vendor-model-change-awb-worked-example": "Model Risk"
+  "log-a-vendor-model-change-awb-worked-example": "Model Risk",
+  "llmops-in-banking-release-a-model-update-you-can-defend": "Model Risk"
 };
 
 export const topicAccent: Record<RealTopic, string> = {

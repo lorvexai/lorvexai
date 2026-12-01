@@ -1,0 +1,68 @@
+<svg width="1200" height="640" viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decision flow for a wrong citation. A candidate model cites the April rule for a March question. The team asks which editions reached the model. If only April reached it, check date selection and retrieval. If March and April both reached it, trace where the later edition entered, which in the AWB case showed the added-text lookup ignored the edition, so the lookup was repaired and both models replayed. If only March reached it, check answer generation and citation mapping.">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0E6982"/></marker>
+    <style>
+      .t{font:700 26px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .s{font:500 15px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .h{font:700 17px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .b{font:500 13px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .k{font:700 12px Inter,'Segoe UI',Arial,sans-serif;fill:#0E6982;letter-spacing:.08em}
+      .l{font:700 13px Inter,'Segoe UI',Arial,sans-serif;fill:#0E6982}
+      .box{fill:#FFFFFF;stroke:#CBD5E1;stroke-width:1.5}
+      .gate{fill:#F1F5F9;stroke:#0E6982;stroke-width:2}
+      .ln{stroke:#0E6982;stroke-width:2;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#F8FAFC"/>
+  <text x="40" y="48" class="t">One wrong citation, three possible causes</text>
+  <text x="40" y="74" class="s">Start from what reached the model, not from what the model said.</text>
+
+  <rect x="40" y="110" width="330" height="70" rx="14" class="box"/>
+  <text x="58" y="132" class="k">SYMPTOM</text>
+  <text x="58" y="154" class="h">Candidate cites the April rule</text>
+  <text x="58" y="172" class="b">for a question about March</text>
+
+  <path class="ln" d="M370 145 H435" marker-end="url(#a)"/>
+
+  <rect x="435" y="110" width="330" height="70" rx="14" class="gate"/>
+  <text x="453" y="132" class="k">QUESTION</text>
+  <text x="453" y="154" class="h">Which editions reached the model?</text>
+  <text x="453" y="172" class="b">Read the final passages in the trace</text>
+
+  <path class="ln" d="M600 180 V215 H215 V250" marker-end="url(#a)"/>
+  <path class="ln" d="M600 180 V250" marker-end="url(#a)"/>
+  <path class="ln" d="M600 180 V215 H985 V250" marker-end="url(#a)"/>
+  <text x="230" y="207" class="l">April only</text>
+  <text x="612" y="236" class="l">March and April</text>
+  <text x="900" y="207" class="l">March only</text>
+
+  <rect x="40" y="250" width="350" height="110" rx="14" class="box"/>
+  <text x="58" y="278" class="k">LIKELY CAUSE: EARLIER STEP</text>
+  <text x="58" y="304" class="h">Check date selection and retrieval</text>
+  <text x="58" y="328" class="b">The date filter or the search chose</text>
+  <text x="58" y="346" class="b">the wrong edition in the first place.</text>
+
+  <rect x="425" y="250" width="350" height="110" rx="14" class="gate"/>
+  <text x="443" y="278" class="k">THE AWB CASE</text>
+  <text x="443" y="304" class="h">Trace where the later edition entered</text>
+  <text x="443" y="328" class="b">Search was right. A later step added</text>
+  <text x="443" y="346" class="b">text and brought in version 4 as well.</text>
+
+  <rect x="810" y="250" width="350" height="110" rx="14" class="box"/>
+  <text x="828" y="278" class="k">LIKELY CAUSE: LATER STEP</text>
+  <text x="828" y="304" class="h">Check generation and citations</text>
+  <text x="828" y="328" class="b">The model saw only March but applied</text>
+  <text x="828" y="346" class="b">or cited the wrong edition.</text>
+
+  <path class="ln" d="M600 360 V395" marker-end="url(#a)"/>
+  <rect x="425" y="395" width="350" height="70" rx="14" class="gate"/>
+  <text x="443" y="421" class="k">FINDING</text>
+  <text x="443" y="448" class="h">Lookup ignores the policy edition</text>
+
+  <path class="ln" d="M600 465 V500" marker-end="url(#a)"/>
+  <rect x="425" y="500" width="350" height="70" rx="14" class="gate"/>
+  <text x="443" y="526" class="k">REPAIR</text>
+  <text x="443" y="553" class="h">Fix it, then replay both models</text>
+
+  <text x="40" y="610" class="b">Only the final set of passages supplied to the model separates these three. The answer alone does not.</text>
+</svg>
