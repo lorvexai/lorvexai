@@ -133,7 +133,7 @@ export default function CrosswalkPage() {
             other professional advice, and it does not show that any firm meets any requirement. Summaries can miss detail:
             check paragraph references, scope and dates against the primary documents before you act, and note that the PRA
             paragraph references were taken from a copy of SS1/23 and should be confirmed in the PRA Rulebook. Sources change.
-            If you find an error, please use the <Link href="/corrections" className="text-primary underline underline-offset-2">corrections page</Link>.
+            If you find an error, please <Link href="/contact" className="text-primary underline underline-offset-2">get in touch</Link>. Changes that matter are recorded on the <Link href="/corrections" className="text-primary underline underline-offset-2">corrections page</Link>.
             See also the <Link href="/regulatory-calendar" className="text-primary underline underline-offset-2">regulatory calendar</Link> and the{" "}
             <Link href="/disclaimers" className="text-primary underline underline-offset-2">disclaimers</Link>.
           </p>
