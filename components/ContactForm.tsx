@@ -34,9 +34,10 @@ const ENQUIRY_TYPES = [
   "General enquiry"
 ];
 
-const INPUT = "w-full rounded-lg border border-secondary/20 bg-background/60 px-4 py-2.5 text-sm text-heading outline-none transition placeholder-secondary/35 focus:border-primary/60 focus:ring-1 focus:ring-primary/30";
+const INPUT = "w-full rounded-lg border border-secondary/20 bg-background/60 px-4 py-2.5 text-sm text-heading outline-none transition placeholder:text-secondary/70 focus:border-primary/60 focus:ring-1 focus:ring-primary/30";
 const LABEL = "mb-1.5 block text-xs font-medium text-secondary/75";
-const ERR = "mt-1 text-[11px] text-red-400";
+const FIELD_ORDER = ["name", "email", "enquiryType", "message", "acknowledgement"] as const;
+const ERR = "mt-1 text-xs text-error";
 
 export default function ContactForm() {
   const [data, setData] = useState<FormData>(INITIAL);
@@ -56,12 +57,18 @@ export default function ContactForm() {
     if (!data.message.trim()) nextErrors.message = "Required";
     if (!data.acknowledgement) nextErrors.acknowledgement = "Required";
     setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
+    return nextErrors;
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!validate()) return;
+    const found = validate();
+    const firstInvalid = FIELD_ORDER.find((f) => found[f]);
+    if (firstInvalid) {
+      // Move focus to the first field with an error so keyboard and screen reader users land on it.
+      document.getElementById(firstInvalid)?.focus();
+      return;
+    }
     setStatus("sending");
 
     const body = new FormData();
@@ -108,16 +115,16 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       <div>
-        <label htmlFor="name" className={LABEL}>Name <span className="text-red-400">*</span></label>
-        <input id="name" aria-required="true" className={INPUT} type="text" placeholder="Jane Smith" value={data.name} onChange={(e) => set("name", e.target.value)} />
-        {errors.name && <p className={ERR}>{errors.name}</p>}
+        <label htmlFor="name" className={LABEL}>Name <span className="text-error" aria-hidden="true">*</span></label>
+        <input id="name" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "name-error" : undefined} aria-required="true" className={INPUT} type="text" placeholder="Jane Smith" value={data.name} onChange={(e) => set("name", e.target.value)} />
+        {errors.name && <p id="name-error" className={ERR}>{errors.name}</p>}
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="email" className={LABEL}>Email <span className="text-red-400">*</span></label>
-          <input id="email" aria-required="true" className={INPUT} type="email" placeholder="jane@example.com" value={data.email} onChange={(e) => set("email", e.target.value)} />
-          {errors.email && <p className={ERR}>{errors.email}</p>}
+          <label htmlFor="email" className={LABEL}>Email <span className="text-error" aria-hidden="true">*</span></label>
+          <input id="email" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "email-error" : undefined} aria-required="true" className={INPUT} type="email" placeholder="jane@example.com" value={data.email} onChange={(e) => set("email", e.target.value)} />
+          {errors.email && <p id="email-error" className={ERR}>{errors.email}</p>}
         </div>
         <div>
           <label htmlFor="organisation" className={LABEL}>Organisation <span className="text-secondary/70">(optional)</span></label>
@@ -131,27 +138,27 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="enquiryType" className={LABEL}>How can LorvexAI help? <span className="text-red-400">*</span></label>
-        <select id="enquiryType" aria-required="true" className={INPUT} value={data.enquiryType} onChange={(e) => set("enquiryType", e.target.value)}>
+        <label htmlFor="enquiryType" className={LABEL}>How can LorvexAI help? <span className="text-error" aria-hidden="true">*</span></label>
+        <select id="enquiryType" aria-invalid={Boolean(errors.enquiryType)} aria-describedby={errors.enquiryType ? "enquiryType-error" : undefined} aria-required="true" className={INPUT} value={data.enquiryType} onChange={(e) => set("enquiryType", e.target.value)}>
           <option value="">Select an enquiry type</option>
           {ENQUIRY_TYPES.map((item) => <option key={item} value={item}>{item}</option>)}
         </select>
-        {errors.enquiryType && <p className={ERR}>{errors.enquiryType}</p>}
+        {errors.enquiryType && <p id="enquiryType-error" className={ERR}>{errors.enquiryType}</p>}
       </div>
 
       <div>
-        <label htmlFor="message" className={LABEL}>Message <span className="text-red-400">*</span></label>
-        <textarea id="message" aria-required="true" className={INPUT} rows={5} placeholder="Share a book, research, speaking, writing, publishing, correction, or general enquiry. Please do not include confidential or restricted information." value={data.message} onChange={(e) => set("message", e.target.value)} />
-        {errors.message && <p className={ERR}>{errors.message}</p>}
+        <label htmlFor="message" className={LABEL}>Message <span className="text-error" aria-hidden="true">*</span></label>
+        <textarea id="message" aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : undefined} aria-required="true" className={INPUT} rows={5} placeholder="Share a book, research, speaking, writing, publishing, correction, or general enquiry. Please do not include confidential or restricted information." value={data.message} onChange={(e) => set("message", e.target.value)} />
+        {errors.message && <p id="message-error" className={ERR}>{errors.message}</p>}
       </div>
 
       <label className="flex cursor-pointer gap-3 rounded-lg border border-secondary/15 bg-background/35 p-4">
-        <input type="checkbox" aria-required="true" className="mt-1 h-4 w-4 shrink-0 accent-primary" checked={data.acknowledgement} onChange={(e) => set("acknowledgement", e.target.checked)} />
+        <input id="acknowledgement" type="checkbox" aria-required="true" aria-invalid={Boolean(errors.acknowledgement)} aria-describedby={errors.acknowledgement ? "acknowledgement-error" : undefined} className="mt-1 h-4 w-4 shrink-0 accent-primary" checked={data.acknowledgement} onChange={(e) => set("acknowledgement", e.target.checked)} />
         <span className="text-xs leading-relaxed text-secondary/70">
-          I understand that LorvexAI is a personal educational and publishing website and is not currently taking client engagements and does not provide regulated advice or professional services through this site. <span className="text-red-400">*</span>
+          I understand that LorvexAI is a personal educational and publishing website and is not currently taking client engagements and does not provide regulated advice or professional services through this site. <span className="text-error" aria-hidden="true">*</span>
         </span>
       </label>
-      {errors.acknowledgement && <p className={ERR}>{errors.acknowledgement}</p>}
+      {errors.acknowledgement && <p id="acknowledgement-error" className={ERR}>{errors.acknowledgement}</p>}
 
       <label className="flex cursor-pointer gap-3 rounded-lg border border-secondary/15 bg-background/35 p-4">
         <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-primary" checked={data.updates} onChange={(e) => set("updates", e.target.checked)} />
@@ -165,8 +172,8 @@ export default function ContactForm() {
       </p>
 
       {status === "error" && (
-        <div className="flex items-center gap-2 rounded-lg border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-300">
-          <AlertCircle size={14} />
+        <div role="alert" className="flex items-center gap-2 rounded-lg border border-error/40 bg-error/10 px-4 py-3 text-sm text-error">
+          <AlertCircle size={14} aria-hidden="true" />
           Something went wrong. Please try again or email [INSERT CONTACT EMAIL].
         </div>
       )}

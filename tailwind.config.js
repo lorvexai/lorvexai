@@ -15,7 +15,8 @@ module.exports = {
         glow: "rgb(var(--color-glow-rgb) / <alpha-value>)",
         panel: "rgb(var(--color-panel-rgb) / <alpha-value>)",
         panel2: "rgb(var(--color-panel-2-rgb) / <alpha-value>)",
-        heading: "rgb(var(--color-heading-rgb) / <alpha-value>)"
+        heading: "rgb(var(--color-heading-rgb) / <alpha-value>)",
+        error: "rgb(var(--color-error-rgb) / <alpha-value>)"
       },
       fontFamily: {
         inter: ["var(--font-inter)", "ui-sans-serif", "system-ui"],
