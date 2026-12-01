@@ -114,7 +114,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* Article hero */}
       <section className="border-b border-secondary/10 bg-background/60 py-10 md:py-14">
-        <div className="mx-auto w-full max-w-4xl px-6">
+        <div className="page-reading">
           {/* Back link */}
           <Link
             href="/articles"
@@ -189,7 +189,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
 
       {/* Article body */}
       <section className="py-12 md:py-16">
-        <div className="mx-auto w-full max-w-4xl px-6">
+        <div className="page-reading">
           <aside className="card-glow mb-8 p-6" aria-label="At a glance">
             <p className="text-sm font-semibold text-primary">At a glance</p>
             <p className="mt-2 text-sm text-secondary/80">
@@ -320,7 +320,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
       {/* Related articles */}
       {relatedPosts.length > 0 && (
         <section className="border-t border-secondary/10 bg-background/40 py-12">
-          <div className="mx-auto w-full max-w-4xl px-6">
+          <div className="page-reading">
             <div className="mb-6 flex items-center justify-between">
               <div>
                 <p className="mb-1 font-mono text-xs uppercase tracking-[0.14em] text-secondary/70">

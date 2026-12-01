@@ -68,7 +68,7 @@ export default function BlogPage() {
     <>
       {/* Hero banner */}
       <section className="section pb-6 pt-14 md:pt-20">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <div className="glass rounded-lg border border-primary/30 p-8 md:p-12">
             <div className="grid gap-8 md:grid-cols-[1.4fr_0.6fr]">
               <div>

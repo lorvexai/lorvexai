@@ -40,7 +40,7 @@ export default function ToolsPage() {
           offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" }
         }}
       />
-      <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="page-wide">
         <p className="chip">Tools</p>
         <h1 className="mt-5 text-4xl font-bold leading-tight text-heading md:text-5xl">AI use-case risk tiering calculator</h1>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-secondary/85">

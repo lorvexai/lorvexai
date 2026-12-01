@@ -13,7 +13,7 @@ export default function Section({
 }) {
   return (
     <section className={`section${accent ? " border-y border-secondary/10 bg-background/40" : ""}`}>
-      <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="page-wide">
         {eyebrow && (
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.14em] text-secondary/70">
             {eyebrow}

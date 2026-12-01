@@ -16,7 +16,7 @@ export default function ArticlesPage() {
   return (
     <section className="section pt-12 md:pt-16">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Articles | LorvexAI", url: "https://lorvexai.com/articles/", description: "The AWB Build series and practical articles on RAG, agents, model risk and governance for regulated financial services." }} />
-      <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="page-wide">
         <h1 className="text-4xl font-bold leading-tight text-heading md:text-5xl">
           AI systems a regulated bank can defend
         </h1>

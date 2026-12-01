@@ -41,7 +41,7 @@ export default function AboutPage() {
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: "Sreedhara Reddy Kotha", url: "https://lorvexai.com/about/", jobTitle: "Finance and AI consultant and author", sameAs: ["https://www.linkedin.com/in/sreekotha/"] } }} />
       <section className="section pb-0 pt-12 md:pt-16">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+        <div className="page-wide grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
           <div>
             <h1 className="text-4xl font-bold leading-tight md:text-5xl lg:text-[2.6rem]">
               <span className="text-heading">About Sreedhara Reddy Kotha</span>
@@ -102,7 +102,7 @@ export default function AboutPage() {
       </section>
 
       <section className="section py-8 md:py-10">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 md:grid-cols-2">
+        <div className="page-wide grid gap-10 md:grid-cols-2">
           <div>
             <h2 className="text-3xl font-semibold text-heading">How I approach AI</h2>
             <div className="mt-4 space-y-4">
@@ -130,7 +130,7 @@ export default function AboutPage() {
       </section>
 
       <section className="section pt-2 md:pt-4">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <div className="rounded-2xl border border-primary/25 bg-primary/10 p-6 md:p-8">
             <h2 className="text-xl font-semibold text-heading">Independence</h2>
             <p className="mt-2 max-w-3xl text-base leading-relaxed text-secondary/85">

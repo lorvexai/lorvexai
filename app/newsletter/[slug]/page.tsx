@@ -61,7 +61,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
         }}
       />
       <section className="section pb-6 pt-12 md:pt-16">
-        <div className="mx-auto w-full max-w-4xl px-6">
+        <div className="page-reading">
           <Link href="/newsletter" className="inline-flex items-center gap-2 text-sm text-primary hover:text-heading">
             <ArrowLeft size={14} aria-hidden="true" /> All issues
           </Link>
@@ -92,7 +92,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
       </section>
 
       <section className="pb-6">
-        <div className="mx-auto w-full max-w-4xl px-6">
+        <div className="page-reading">
           <article className="card-glow p-7 md:p-9">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Headline · {issue.headline.region}</p>
             <h2 className="mt-3 text-2xl font-semibold leading-snug md:text-3xl">{issue.headline.title}</h2>
@@ -112,7 +112,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
 
       {issue.sections.map((section) => (
         <section key={section.id} id={section.id} className="scroll-mt-28 py-8">
-          <div className="mx-auto w-full max-w-4xl px-6">
+          <div className="page-reading">
             <h2 className="text-2xl font-semibold md:text-3xl">{section.title}</h2>
             <div className="mt-5 space-y-5">
               {section.items.map((item) => (
@@ -133,7 +133,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
       ))}
 
       <section id="takeaways" className="scroll-mt-28 py-8">
-        <div className="mx-auto w-full max-w-4xl px-6">
+        <div className="page-reading">
           <div className="card-glow p-7">
             <h2 className="text-2xl font-semibold">Practitioner takeaways</h2>
             <p className="mt-1 text-xs text-secondary/70">The author&apos;s own view, not regulatory advice.</p>

@@ -29,7 +29,7 @@ export default function CalendarPage() {
           url: "https://lorvexai.com/regulatory-calendar/"
         }}
       />
-      <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="page-wide">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Last checked against sources {CALENDAR_CHECKED}</p>
         <h1 className="mt-3 text-4xl font-bold text-heading md:text-5xl">AI and financial regulation calendar</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-secondary/85">

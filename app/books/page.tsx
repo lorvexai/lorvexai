@@ -89,7 +89,7 @@ export default function BooksPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section className="section pb-8 pt-14 md:pt-20">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 md:grid-cols-[1.4fr_0.6fr] md:items-center">
+        <div className="page-wide grid gap-10 md:grid-cols-[1.4fr_0.6fr] md:items-center">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Companion repository and book</p>
             <h1 className="mt-3 text-4xl font-semibold text-heading md:text-5xl">
@@ -134,7 +134,7 @@ export default function BooksPage() {
       </section>
 
       <section className="section pt-4">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Who it&apos;s for</p>
           <h2 className="mt-3 text-3xl font-semibold text-heading">Which path is yours?</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -150,7 +150,7 @@ export default function BooksPage() {
       </section>
 
       <section className="section pt-4">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <dl className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
             {STATS.map(([value, label]) => (
               <div key={label} className="card-glow p-4">
@@ -167,7 +167,7 @@ export default function BooksPage() {
       </section>
 
       <section className="section pt-0" id="what-you-get">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <h2 className="text-3xl font-semibold text-heading">What you get</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -186,7 +186,7 @@ export default function BooksPage() {
       </section>
 
       <section className="section pt-0" id="why">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Why this book</p>
           <h2 className="mt-3 text-3xl font-semibold text-heading">Built for production, not for a demo day</h2>
           <p className="mt-3 max-w-2xl text-secondary/70">
@@ -200,7 +200,7 @@ export default function BooksPage() {
       </section>
 
       <section className="section">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">The AWB case study</p>
           <h2 className="mt-3 text-3xl font-semibold text-heading">One bank, sixteen chapters, one continuous build</h2>
           <ol className="mt-6 grid gap-4 md:grid-cols-3">
@@ -221,7 +221,7 @@ export default function BooksPage() {
       </section>
 
       <section className="section" id="chapters">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Inside the book</p>
           <h2 className="mt-3 text-3xl font-semibold text-heading">Sixteen chapters, five parts</h2>
           <p className="mt-3 max-w-2xl text-secondary/70">
@@ -286,7 +286,7 @@ export default function BooksPage() {
       </section>
 
       <section className="section">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Appendices</p>
           <h2 className="mt-3 text-3xl font-semibold text-heading">Reference material, kept current</h2>
           <p className="mt-3 max-w-2xl text-secondary/70">
@@ -312,7 +312,7 @@ export default function BooksPage() {
 
 
       <section className="section pt-0">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <div className="card-glow p-8 text-center">
             <h2 className="text-3xl font-semibold text-heading">Stop experimenting. Start operating.</h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm text-secondary/75">
