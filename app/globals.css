@@ -16,6 +16,7 @@
   --color-panel-2-rgb: 241 245 249;
   --color-glow-rgb: 79 70 229;
   --color-heading-rgb: 15 23 42;
+  --color-error-rgb: 185 28 28;
   --shadow-glow-rgb: 14, 116, 144;
   --on-primary: #FFFFFF;
   --body-grad-1: #F9FBFD;
@@ -452,6 +453,7 @@ h1 { letter-spacing: -0.035em; }
     --color-panel-rgb: 17 24 42;
     --color-panel-2-rgb: 24 33 56;
     --color-heading-rgb: 241 245 249;
+    --color-error-rgb: 252 165 165;
     --shadow-glow-rgb: 45, 190, 220;
     --on-primary: #05202A;
     --body-grad-1: #0A0F1C;
@@ -483,6 +485,7 @@ h1 { letter-spacing: -0.035em; }
   --color-panel-rgb: 17 24 42;
   --color-panel-2-rgb: 24 33 56;
   --color-heading-rgb: 241 245 249;
+    --color-error-rgb: 252 165 165;
   --shadow-glow-rgb: 45, 190, 220;
   --on-primary: #05202A;
   --body-grad-1: #0A0F1C;
