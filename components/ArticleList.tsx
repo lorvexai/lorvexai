@@ -17,7 +17,27 @@ export default function ArticleList({ posts }: { posts: PostMeta[] }) {
   );
   const shown =
     topic === "Series" ? [...filtered].sort((a, b) => (a.seriesPart ?? 0) - (b.seriesPart ?? 0)) : filtered;
-  const startHere = posts.find((p) => p.series && p.seriesPart === 1);
+  const seriesPosts = posts.filter((p) => p.series).sort((a, b) => (a.seriesPart ?? 0) - (b.seriesPart ?? 0));
+  const otherPosts = posts.filter((p) => !p.series);
+
+  const renderCard = (post: PostMeta) => (
+    <Link key={post.slug} href={`/articles/${post.slug}`} className="card-solid group flex flex-col p-6">
+      <p className="font-mono text-xs uppercase tracking-[0.12em] text-primary">
+        {post.series ? `Series · Part ${post.seriesPart} of ${post.seriesTotal}${post.seriesPart === 1 ? " · Start here" : ""}` : post.topic || post.tags[0]}
+      </p>
+      <h3 className="mt-3 text-2xl font-semibold leading-snug text-heading">{post.title}</h3>
+      <p className="mt-3 text-base leading-relaxed text-secondary/80">{post.excerpt}</p>
+      <p className="mt-auto flex items-center gap-4 pt-5 text-sm text-secondary/70">
+        <span>{post.date}</span>
+        <span className="inline-flex items-center gap-1">
+          <Clock size={13} aria-hidden="true" /> {post.readingTime} min read
+        </span>
+        <span className="ml-auto inline-flex items-center gap-1 font-semibold text-primary">
+          Read <ArrowRight size={14} aria-hidden="true" />
+        </span>
+      </p>
+    </Link>
+  );
 
   return (
     <>
@@ -38,39 +58,24 @@ export default function ArticleList({ posts }: { posts: PostMeta[] }) {
           </button>
         ))}
       </div>
-      {startHere && topic !== "Series" && (
-        <p className="mt-6 text-sm text-secondary/80">
-          New here? Start the series with{" "}
-          <Link href={`/articles/${startHere.slug}`} className="font-semibold text-primary hover:text-heading">
-            Part 1: {startHere.title}
-          </Link>
-          .
-        </p>
+      {topic === "All" ? (
+        <>
+          <div className="mt-8 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-2xl font-semibold text-heading">The series, in reading order</h2>
+            <p className="text-sm font-semibold text-primary">{seriesPosts.length} of {seriesPosts[0]?.seriesTotal ?? seriesPosts.length} parts published</p>
+          </div>
+          <div className="mt-4 grid gap-6 md:grid-cols-2">{seriesPosts.map((post) => renderCard(post))}</div>
+          {otherPosts.length > 0 && (
+            <>
+              <h2 className="mt-14 text-2xl font-semibold text-heading">More articles</h2>
+              <p className="mt-2 text-sm text-secondary/80">Standalone pieces on governance, RegTech and agents. Most can be read on their own.</p>
+              <div className="mt-4 grid gap-6 md:grid-cols-2">{otherPosts.map((post) => renderCard(post))}</div>
+            </>
+          )}
+        </>
+      ) : (
+        <div className="mt-8 grid gap-6 md:grid-cols-2">{shown.map((post) => renderCard(post))}</div>
       )}
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
-        {shown.map((post) => (
-          <Link
-            key={post.slug}
-            href={`/articles/${post.slug}`}
-            className="card-solid group flex flex-col p-6"
-          >
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-primary">
-              {post.series ? `Series · Part ${post.seriesPart} of ${post.seriesTotal}${post.seriesPart === 1 ? " · Start here" : ""}` : post.topic || post.tags[0]}
-            </p>
-            <h2 className="mt-3 text-2xl font-semibold leading-snug text-heading">{post.title}</h2>
-            <p className="mt-3 text-base leading-relaxed text-secondary/80">{post.excerpt}</p>
-            <p className="mt-auto flex items-center gap-4 pt-5 text-sm text-secondary/70">
-              <span>{post.date}</span>
-              <span className="inline-flex items-center gap-1">
-                <Clock size={13} aria-hidden="true" /> {post.readingTime} min read
-              </span>
-              <span className="ml-auto inline-flex items-center gap-1 font-semibold text-primary">
-                Read <ArrowRight size={14} aria-hidden="true" />
-              </span>
-            </p>
-          </Link>
-        ))}
-      </div>
     </>
   );
 }
