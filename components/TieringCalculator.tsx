@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Download, RotateCcw } from "lucide-react";
+import { assetPath } from "@/utils/site";
 import { FACTORS, MATRIX, TIER_NOTES, score, type FactorGroup } from "@/utils/tiering";
 
 const GROUPS: { id: FactorGroup; title: string; blurb: string }[] = [
@@ -121,7 +122,7 @@ export default function TieringCalculator() {
           </div>
 
           <a
-            href="/downloads/awb-use-case-risk-tiering-worksheet.xlsx"
+            href={assetPath("/downloads/awb-use-case-risk-tiering-worksheet.xlsx")}
             download
             className="btn-primary mt-4 min-h-11 text-sm"
           >

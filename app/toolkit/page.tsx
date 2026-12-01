@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Download, Mail } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import SubscribeForm from "@/components/SubscribeForm";
-import { NEWSLETTER_NAME } from "@/utils/site";
+import { NEWSLETTER_NAME, assetPath } from "@/utils/site";
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://lorvexai.com").replace(/\/$/, "");
 
@@ -115,7 +115,7 @@ export default function ToolkitPage() {
               <h2 className="mt-2 text-xl font-semibold leading-snug text-heading">{t.title}</h2>
               <p className="mt-1 text-xs text-secondary/70">Version {VERSION}. Updated {UPDATED}.</p>
               <a
-                href={`/toolkit/${t.preview}`}
+                href={assetPath(`/toolkit/${t.preview}`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -123,7 +123,7 @@ export default function ToolkitPage() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={`/toolkit/${t.preview}`}
+                  src={assetPath(`/toolkit/${t.preview}`)}
                   alt={t.previewAlt}
                   width={t.previewWidth}
                   height={t.previewHeight}
@@ -145,7 +145,7 @@ export default function ToolkitPage() {
                 <Link href={t.guide.href} className="font-semibold text-primary hover:text-heading">{t.guide.label}</Link>
               </p>
               <a
-                href={`/downloads/${t.file}`}
+                href={assetPath(`/downloads/${t.file}`)}
                 download
                 className="btn-primary mt-5 min-h-11 self-start text-sm"
                 aria-label={`Download ${t.title} (Excel, .xlsx)`}
