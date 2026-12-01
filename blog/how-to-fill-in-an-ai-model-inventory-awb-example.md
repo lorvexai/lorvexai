@@ -12,7 +12,7 @@ tags:
 
 # How to fill in an AI model inventory: six AWB entries
 
-*A companion to the [AI model inventory template](/toolkit). The bank, Avon & Wessex Bank (AWB), is fictional, as in [The AWB Build](/awb-build). The entries are illustrations, not real systems.*
+*A companion to the [AI model inventory template](/toolkit/#ai-model-inventory). The bank, Avon & Wessex Bank (AWB), is fictional, as in [The AWB Build](/awb-build). The entries are illustrations, not real systems.*
 
 ---
 
@@ -24,7 +24,7 @@ The six sample rows are AI-001 to AI-006. They cover a retrieval assistant, a cr
 
 ## The columns that do the work
 
-**Model and version.** For AI-001 the entry says a hosted model from a vendor, with the version pinned, plus a separate embedding model. Recording the pinned version matters because a vendor can later route that name to something newer. Without the version, nobody can tell whether the thing that was approved is the thing now running. The [vendor model change log](/toolkit) uses the inventory ID to connect the two.
+**Model and version.** For AI-001 the entry says a hosted model from a vendor, with the version pinned, plus a separate embedding model. Recording the pinned version matters because a vendor can later route that name to something newer. Without the version, nobody can tell whether the thing that was approved is the thing now running. The [vendor model change log](/toolkit/#vendor-model-change-log) uses the inventory ID to connect the two.
 
 **Human oversight.** AI-001 says a named reviewer checks every output before use. AI-005 says an analyst approves each proposed explanation and that the agent has no write access. These are the sentences a validator will read first, so they should be specific about who does what and where the boundary is.
 

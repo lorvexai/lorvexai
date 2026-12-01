@@ -154,8 +154,9 @@ export default function HomePage() {
       <section className="section py-8 md:py-10">
         <div className="mx-auto w-full max-w-6xl px-6">
           <h2 className="text-3xl font-semibold text-heading">Practitioner resources</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {[
+              ["/toolkit", "AI governance toolkit", "Three free Excel templates with sample rows for a fictional bank: model inventory, risk tiering and vendor changes.", "Download the Excel templates"],
               ["/downloads/regulatory-rag-evidence-checklist.pdf", "RAG evidence checklist", "A one-page PDF of what validators and auditors ask for.", "Download the evidence checklist"],
               ["/regulatory-calendar", "Regulatory calendar", "EU, UK and US dates for AI and financial regulation, each with a source.", "Check upcoming deadlines"],
               ["/radar", "RegTech and AI Radar", "What is live, being built and worth watching, with no vendor rankings.", "Explore the Radar"],

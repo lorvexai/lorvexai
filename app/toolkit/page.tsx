@@ -16,7 +16,14 @@ export const metadata: Metadata = {
     title: "Toolkit | LorvexAI",
     description: "Three Excel templates for AI model inventory, risk tiering and vendor model changes. No sign-up needed.",
     url: "/toolkit",
-    type: "website"
+    type: "website",
+    images: [{ url: "/toolkit/og-toolkit.png", width: 1200, height: 630, alt: "LorvexAI AI governance toolkit: preview of the AI model inventory template" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Toolkit | LorvexAI",
+    description: "Three Excel templates for AI model inventory, risk tiering and vendor model changes. No sign-up needed.",
+    images: ["/toolkit/og-toolkit.png"]
   }
 };
 
@@ -27,6 +34,7 @@ const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 const TEMPLATES = [
   {
+    id: "ai-model-inventory",
     title: "AI model inventory",
     file: "awb-ai-model-inventory.xlsx",
     preview: "awb-ai-model-inventory.png",
@@ -43,6 +51,7 @@ const TEMPLATES = [
     useWhen: "You need one place to see what AI is in use, who owns it and when it was last reviewed."
   },
   {
+    id: "use-case-risk-tiering",
     title: "Use-case risk tiering worksheet",
     file: "awb-use-case-risk-tiering-worksheet.xlsx",
     preview: "awb-use-case-risk-tiering-worksheet.png",
@@ -59,6 +68,7 @@ const TEMPLATES = [
     useWhen: "You want governance depth to follow business impact, and you want the reasoning written down."
   },
   {
+    id: "vendor-model-change-log",
     title: "Vendor model change log",
     file: "awb-vendor-model-change-log.xlsx",
     preview: "awb-vendor-model-change-log.png",
@@ -110,7 +120,7 @@ export default function ToolkitPage() {
 
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {TEMPLATES.map((t) => (
-            <article key={t.file} className="card-solid flex flex-col p-6">
+            <article key={t.file} id={t.id} className="card-solid scroll-mt-28 flex flex-col p-6">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-primary">Excel template</p>
               <h2 className="mt-2 text-xl font-semibold leading-snug text-heading">{t.title}</h2>
               <p className="mt-1 text-xs text-secondary/70">Version {VERSION}. Updated {UPDATED}.</p>

@@ -12,7 +12,7 @@ tags:
 
 # Logging a vendor model change: four AWB entries
 
-*A companion to the [vendor model change log](/toolkit). Avon & Wessex Bank (AWB) and the vendors in it are fictional. For real vendor changes, see [Model Watch](/model-watch).*
+*A companion to the [vendor model change log](/toolkit/#vendor-model-change-log). Avon & Wessex Bank (AWB) and the vendors in it are fictional. For real vendor changes, see [Model Watch](/model-watch).*
 
 ---
 

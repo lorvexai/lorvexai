@@ -12,7 +12,7 @@ tags:
 
 # Tiering an AI use case: scoring five AWB examples
 
-*A companion to the [use-case risk tiering worksheet](/toolkit) and the [browser calculator](/tools). Avon & Wessex Bank (AWB) is fictional and the scores are illustrations.*
+*A companion to the [use-case risk tiering worksheet](/toolkit/#use-case-risk-tiering) and the [browser calculator](/tools). Avon & Wessex Bank (AWB) is fictional and the scores are illustrations.*
 
 ---
 

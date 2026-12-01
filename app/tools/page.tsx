@@ -14,7 +14,14 @@ export const metadata: Metadata = {
     title: "AI use-case risk tiering calculator | LorvexAI",
     description: "Score nine factors and see a suggested tier. Runs in your browser. Nothing is stored.",
     url: "/tools",
-    type: "website"
+    type: "website",
+    images: [{ url: "/toolkit/og-tools.png", width: 1200, height: 630, alt: "LorvexAI risk tiering calculator: illustrative suggested tier result" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI use-case risk tiering calculator | LorvexAI",
+    description: "Score nine factors and see a suggested tier. Runs in your browser. Nothing is stored.",
+    images: ["/toolkit/og-tools.png"]
   }
 };
 
