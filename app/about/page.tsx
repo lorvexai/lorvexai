@@ -41,9 +41,9 @@ export default function AboutPage() {
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: "Sreedhara Reddy Kotha", url: "https://lorvexai.com/about/", jobTitle: "Finance and AI consultant and author", sameAs: ["https://www.linkedin.com/in/sreekotha/"] } }} />
       <section className="section pb-0 pt-12 md:pt-16">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
           <div>
-            <h1 className="text-4xl font-bold leading-tight md:text-5xl">
+            <h1 className="text-4xl font-bold leading-tight md:text-5xl lg:text-[2.6rem]">
               <span className="text-heading">About Sreedhara Reddy Kotha</span>
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-secondary/85">
@@ -87,25 +87,33 @@ export default function AboutPage() {
               </a>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="section py-8 md:py-10">
-        <div className="mx-auto w-full max-w-6xl px-6">
-          <h2 className="text-3xl font-semibold text-heading">How I approach AI</h2>
-          <div className="mt-5 max-w-3xl space-y-5">
-            {PERSPECTIVE.map(([t, d]) => (
-              <p key={t} className="text-base leading-relaxed text-secondary/85">
-                <strong className="text-heading">{t}. </strong>
-                {d}
-              </p>
-            ))}
+          <div className="card-glow p-6 lg:mt-3">
+            <p className="font-semibold text-heading">The questions I keep coming back to</p>
+            <ul className="mt-3 space-y-2.5">
+              {QUESTIONS.map((q) => (
+                <li key={q} className="flex gap-3 text-base text-secondary/85">
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                  {q}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
       <section className="section py-8 md:py-10">
-        <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 md:grid-cols-2">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 md:grid-cols-2">
+          <div>
+            <h2 className="text-3xl font-semibold text-heading">How I approach AI</h2>
+            <div className="mt-4 space-y-4">
+              {PERSPECTIVE.map(([t, d]) => (
+                <p key={t} className="text-base leading-relaxed text-secondary/85">
+                  <strong className="text-heading">{t}. </strong>
+                  {d}
+                </p>
+              ))}
+            </div>
+          </div>
           <div>
             <h2 className="text-3xl font-semibold text-heading">Why LorvexAI exists</h2>
             <p className="mt-4 text-base leading-relaxed text-secondary/85">
@@ -117,17 +125,6 @@ export default function AboutPage() {
               I'm also the author of <em>AI for Financial Risk, Compliance and Regulatory Reporting: Production Systems and
               Architecture for Modern Banking</em>.
             </p>
-          </div>
-          <div className="card-glow p-6">
-            <p className="font-semibold text-heading">The questions I keep coming back to</p>
-            <ul className="mt-3 space-y-2.5">
-              {QUESTIONS.map((q) => (
-                <li key={q} className="flex gap-3 text-base text-secondary/85">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                  {q}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>

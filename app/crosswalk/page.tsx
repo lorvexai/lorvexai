@@ -32,7 +32,7 @@ export default function CrosswalkPage() {
           description: "Seven governance themes mapped across five AI and model risk frameworks."
         }}
       />
-      <div className="mx-auto w-full max-w-5xl px-6">
+      <div className="mx-auto w-full max-w-6xl px-6">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Last checked against sources {CROSSWALK_CHECKED}</p>
         <h1 className="mt-3 text-4xl font-bold leading-tight text-heading md:text-5xl">AI governance crosswalk</h1>
         <p className="mt-5 max-w-3xl text-lg leading-relaxed text-secondary/85">

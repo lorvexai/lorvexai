@@ -36,7 +36,7 @@ export default function ModelWatchPage() {
           description: "Major AI model changes from Anthropic, OpenAI and Google, read as a regulated bank would read them."
         }}
       />
-      <div className="mx-auto w-full max-w-4xl px-6">
+      <div className="mx-auto w-full max-w-6xl px-6">
         <p className="chip">Model Watch</p>
         <h1 className="mt-5 text-4xl font-bold leading-tight text-heading md:text-5xl">
           AI model changes, read as a bank would

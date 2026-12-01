@@ -43,7 +43,7 @@ export default function AwbBuildPage() {
           hasPart: parts.map((p) => ({ "@type": "Article", name: p.title, url: `${SITE}/articles/${p.slug}/` }))
         }}
       />
-      <div className="mx-auto w-full max-w-4xl px-6">
+      <div className="mx-auto w-full max-w-6xl px-6">
         <p className="chip">{complete ? `Complete: all ${total} parts published` : `${parts.length} of ${total} parts published`}</p>
         <h1 className="mt-5 text-4xl font-bold leading-tight text-heading md:text-5xl">{SERIES_NAME}</h1>
         <p className="mt-3 text-xl text-secondary/90">A regulatory AI assistant a bank can defend</p>

@@ -73,7 +73,7 @@ export default function ResourcesPage() {
           description: "Templates, a crosswalk, a calculator and trackers for AI governance, model risk and regulatory reporting teams."
         }}
       />
-      <div className="mx-auto w-full max-w-5xl px-6">
+      <div className="mx-auto w-full max-w-6xl px-6">
         <p className="chip">Resources</p>
         <h1 className="mt-5 text-4xl font-bold leading-tight text-heading md:text-5xl">Resources</h1>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-secondary/85">
