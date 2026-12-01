@@ -117,9 +117,8 @@ export default function AboutPage() {
           <div>
             <h2 className="text-3xl font-semibold text-heading">Why LorvexAI exists</h2>
             <p className="mt-4 text-base leading-relaxed text-secondary/85">
-              AI will be most valuable in financial services when it is treated as an operating-model and control challenge
-              as well as a technology opportunity. LorvexAI explores that in plain language, with practical examples rather
-              than generic AI promises.
+              I wanted to follow one decision through to the evidence a validator or auditor would ask for, and to show what
+              that evidence looks like when AI is used in a bank.
             </p>
             <p className="mt-4 text-base leading-relaxed text-secondary/85">
               I'm also the author of <em>AI for Financial Risk, Compliance and Regulatory Reporting: Production Systems and
@@ -133,7 +132,7 @@ export default function AboutPage() {
         <div className="page-wide">
           <div className="rounded-2xl border border-primary/25 bg-primary/10 p-6 md:p-8">
             <h2 className="text-xl font-semibold text-heading">Independence</h2>
-            <p className="mt-2 max-w-3xl text-base leading-relaxed text-secondary/85">
+            <p className="mt-2 text-base leading-relaxed text-secondary/85">
               LorvexAI is personal, independent research and publishing. It does not represent the views of any current or
               former employer, client, regulator or other organisation. The material is educational and informational only;
               it is not legal, financial, regulatory, compliance or professional advice.
