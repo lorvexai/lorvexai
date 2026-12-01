@@ -17,7 +17,7 @@ const SITE_JSON_LD = {
       "@type": "WebSite",
       name: "LorvexAI",
       url: "https://lorvexai.com/",
-      description: "Books, articles and a weekly briefing on governed AI for banking, finance and risk."
+      description: "Books, articles and a weekly briefing on governed AI for banking, risk and regulatory reporting."
     },
     {
       "@type": "Person",
@@ -45,15 +45,15 @@ export default function HomePage() {
           <div>
             <p className="chip">
               <Sparkles size={13} aria-hidden="true" />
-              Governed AI for banking, finance and risk
+              Governed AI for banking, risk and regulatory reporting
             </p>
             <h1 className="mt-5 max-w-3xl text-5xl font-bold leading-[1.03] md:text-6xl">
               <span className="text-heading">AI you can govern, audit and defend.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-secondary/85">
-              Follow a fictional UK bank as it builds a regulatory AI assistant. Explore the architecture, controls and audit
-              evidence behind each design decision, and read a weekly briefing on the regulatory changes that matter to
-              banking teams.
+              For model risk, compliance and regulatory reporting teams in banking. Follow a fictional UK bank as it builds a
+              regulatory AI assistant, explore the architecture, controls and audit evidence behind each design decision, and
+              read a weekly briefing on the regulatory changes that matter.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href={`/articles/${seriesParts[0]?.slug ?? ""}`} className="btn-primary min-h-11 text-sm">
