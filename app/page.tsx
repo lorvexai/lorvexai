@@ -93,7 +93,9 @@ export default function HomePage() {
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-primary">The AWB Build</p>
               <h2 className="mt-1 text-3xl font-semibold text-heading">A regulatory AI assistant a bank can defend</h2>
             </div>
-            <p className="text-sm font-semibold text-primary">{seriesParts.length} of {seriesTotal} parts published</p>
+            <p className="text-sm font-semibold text-primary">
+              {seriesParts.length >= seriesTotal ? `Complete: all ${seriesTotal} parts published` : `${seriesParts.length} of ${seriesTotal} parts published`}
+            </p>
           </div>
           <p className="mt-3 max-w-3xl text-lg leading-relaxed text-secondary/85">
             One fictional bank, taken from a convincing RAG demo to citations, agent permissions, human review and audit
@@ -111,6 +113,8 @@ export default function HomePage() {
             ))}
           </ol>
           <p className="mt-4 text-sm text-secondary/80">
+            <Link href="/awb-build" className="font-semibold text-primary hover:text-heading">About The AWB Build</Link>
+            {" · "}
             <Link href="/articles" className="font-semibold text-primary hover:text-heading">All articles</Link>
           </p>
         </div>

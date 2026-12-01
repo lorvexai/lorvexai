@@ -6,20 +6,21 @@ import { ArrowRight, Clock } from "lucide-react";
 import type { PostMeta } from "@/utils/posts";
 
 const SERIES_NAME = "The AWB Build";
-const TOPICS = ["All", SERIES_NAME, "RAG", "Agents", "Governance", "RegTech"] as const;
+const MODEL_WATCH = "Model Watch";
+const TOPICS = ["All", SERIES_NAME, MODEL_WATCH, "RAG", "Agents", "Governance", "Architecture", "RegTech"] as const;
+const isModelWatch = (p: PostMeta) => /^model watch\b/i.test(p.title) || p.tags.some((t) => t.toLowerCase() === "model watch");
+const inTopic = (p: PostMeta, t: string) =>
+  t === "All" ? true : t === SERIES_NAME ? Boolean(p.series) : t === MODEL_WATCH ? isModelWatch(p) : p.topic === t;
 
 export default function ArticleList({ posts }: { posts: PostMeta[] }) {
   const [topic, setTopic] = useState<(typeof TOPICS)[number]>("All");
-  const available = TOPICS.filter(
-    (t) => t === "All" || posts.some((p) => (t === SERIES_NAME ? Boolean(p.series) : p.topic === t))
-  );
-  const filtered = posts.filter((p) =>
-    topic === "All" ? true : topic === SERIES_NAME ? Boolean(p.series) : p.topic === topic
-  );
+  const available = TOPICS.filter((t) => t === "All" || posts.some((p) => inTopic(p, t)));
+  const filtered = posts.filter((p) => inTopic(p, topic));
   const shown =
     topic === SERIES_NAME ? [...filtered].sort((a, b) => (a.seriesPart ?? 0) - (b.seriesPart ?? 0)) : filtered;
   const seriesPosts = posts.filter((p) => p.series).sort((a, b) => (a.seriesPart ?? 0) - (b.seriesPart ?? 0));
   const otherPosts = posts.filter((p) => !p.series);
+  const complete = seriesPosts.length > 0 && seriesPosts.length >= (seriesPosts[0]?.seriesTotal ?? 0);
 
   const renderCard = (post: PostMeta) => (
     <Link key={post.slug} href={`/articles/${post.slug}`} className="card-solid group flex flex-col p-6">
@@ -63,7 +64,10 @@ export default function ArticleList({ posts }: { posts: PostMeta[] }) {
         <>
           <div className="mt-8 flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-2xl font-semibold text-heading">The AWB Build, in reading order</h2>
-            <p className="text-sm font-semibold text-primary">{seriesPosts.length} of {seriesPosts[0]?.seriesTotal ?? seriesPosts.length} parts published</p>
+            <p className="text-sm font-semibold text-primary">
+              {complete ? `Complete: all ${seriesPosts.length} parts published` : `${seriesPosts.length} of ${seriesPosts[0]?.seriesTotal ?? seriesPosts.length} parts published`}{" "}
+              <Link href="/awb-build" className="ml-2 underline hover:text-heading">About the series</Link>
+            </p>
           </div>
           <div className="mt-4 grid gap-6 md:grid-cols-2">{seriesPosts.map((post) => renderCard(post))}</div>
           {otherPosts.length > 0 && (
@@ -75,7 +79,15 @@ export default function ArticleList({ posts }: { posts: PostMeta[] }) {
           )}
         </>
       ) : (
+        <>
+          {topic === MODEL_WATCH && (
+            <p className="mt-6 max-w-2xl text-sm leading-relaxed text-secondary/80">
+              Short notes on major model releases and changes from Anthropic, OpenAI and Google, read as a regulated bank would
+              read them: what changed, and what it means for model inventory and revalidation.
+            </p>
+          )}
         <div className="mt-8 grid gap-6 md:grid-cols-2">{shown.map((post) => renderCard(post))}</div>
+        </>
       )}
     </>
   );

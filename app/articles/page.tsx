@@ -5,9 +5,9 @@ import JsonLd from "@/components/JsonLd";
 import { getAllPosts } from "@/utils/posts";
 
 export const metadata: Metadata = {
-  title: "AI Articles for Regulated Banks: RAG, Agents, Model Risk | LorvexAI",
+  title: "The AWB Build and Articles on Governed AI for Banks | LorvexAI",
   description:
-    "Practical articles on RAG, agents and multi-agent orchestration for regulated financial services, from the author of the AWB case-study book.",
+    "The AWB Build, a six-part series on a regulatory AI assistant a bank can defend, plus articles on RAG, agents, model risk and governance for regulated financial services.",
   alternates: { canonical: "/articles" }
 };
 
@@ -15,7 +15,7 @@ export default function ArticlesPage() {
   const posts = getAllPosts();
   return (
     <section className="section pt-12 md:pt-16">
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Articles | LorvexAI", url: "https://lorvexai.com/articles/", description: "Practical articles on RAG, agents and orchestration for regulated financial services." }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Articles | LorvexAI", url: "https://lorvexai.com/articles/", description: "The AWB Build series and practical articles on RAG, agents, model risk and governance for regulated financial services." }} />
       <div className="mx-auto w-full max-w-6xl px-6">
         <h1 className="text-4xl font-bold leading-tight text-heading md:text-5xl">
           AI systems a regulated bank can defend

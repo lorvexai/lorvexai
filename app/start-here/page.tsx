@@ -30,6 +30,7 @@ const PATHS: { who: string; line: string; links: { href: string; label: string }
     line: "The AWB Build, a six-part series: why demos fail, citations, agents, orchestration, controls and monitoring. Read in order.",
     links: [
       { href: "/articles/why-rag-demos-fail-in-regulated-banks", label: "Start with Part 1" },
+      { href: "/awb-build", label: "About The AWB Build" },
       { href: "/articles", label: "All articles" }
     ]
   },

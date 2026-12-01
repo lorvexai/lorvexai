@@ -141,7 +141,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
 
           {post.series && (
             <p className="mb-3 text-sm font-semibold text-primary">
-              {post.series}
+              <Link href="/awb-build" className="hover:text-heading">{post.series}</Link>
               {post.seriesPart && post.seriesTotal ? ` · Part ${post.seriesPart} of ${post.seriesTotal}` : ""}
             </p>
           )}
@@ -270,6 +270,17 @@ export default async function BlogPost({ params }: { params: { slug: string } })
                         Read the next part &rarr;
                       </span>
                     </Link>
+                  ) : post.series ? (
+                    <Link href="/books/sample-chapter" className="card-glow group block border-primary/30 bg-primary/5 p-6 md:p-8">
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">Series complete</p>
+                      <p className="mt-2 text-xl font-semibold leading-snug text-heading">You have finished {post.series}</p>
+                      <p className="mt-2 text-sm text-secondary/80">
+                        The book takes the same fictional bank through 16 chapters, with tested reference code. Read a sample chapter to see how it goes deeper.
+                      </p>
+                      <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary group-hover:text-heading">
+                        Read a sample chapter &rarr;
+                      </span>
+                    </Link>
                   ) : (
                     <a href="/downloads/regulatory-rag-evidence-checklist.pdf" className="card-glow group block border-primary/30 bg-primary/5 p-6 md:p-8">
                       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">Next step</p>
@@ -288,7 +299,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
                       {" · "}
                     </>
                   )}
-                  {next && (
+                  {(next || post.series) && (
                     <>
                       <a href="/downloads/regulatory-rag-evidence-checklist.pdf" className="font-semibold text-primary hover:text-heading">Evidence checklist (PDF)</a>
                       {" · "}
