@@ -16,6 +16,9 @@ export default function TieringCalculator() {
 
   return (
     <div>
+      <a href="#tier-result" className="btn-outline mb-6 min-h-11 text-sm font-semibold lg:hidden">
+        Jump to the suggested tier
+      </a>
       <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-8">
           {GROUPS.map((g) => (
@@ -63,7 +66,7 @@ export default function TieringCalculator() {
           ))}
         </div>
 
-        <aside className="lg:sticky lg:top-28 lg:self-start" aria-live="polite">
+        <aside id="tier-result" tabIndex={-1} className="scroll-mt-28 lg:sticky lg:top-28 lg:self-start" aria-live="polite">
           <div className="card-solid p-5">
             <h2 className="text-lg font-semibold text-heading">Suggested tier</h2>
             {result ? (

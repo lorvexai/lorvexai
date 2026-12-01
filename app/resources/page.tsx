@@ -91,7 +91,7 @@ export default function ResourcesPage() {
                     {r.cta} <ArrowRight size={14} aria-hidden="true" />
                   </p>
                 ) : (
-                  <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-secondary/65">Coming soon</p>
+                  <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-secondary/80">Coming soon</p>
                 )}
               </>
             );
@@ -100,7 +100,7 @@ export default function ResourcesPage() {
                 {body}
               </Link>
             ) : (
-              <div key={r.title} className="card-solid p-6 opacity-70" aria-disabled="true">
+              <div key={r.title} className="rounded-2xl border border-dashed border-secondary/40 bg-background/40 p-6">
                 {body}
               </div>
             );
