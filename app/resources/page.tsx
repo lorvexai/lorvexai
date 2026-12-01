@@ -20,21 +20,13 @@ export const metadata: Metadata = {
 
 type Resource = { title: string; blurb: string; href?: string; cta?: string };
 
-// Crosswalk and Tools have no page yet, so they are listed without a link until they are published.
+// Available items come first. Crosswalk and Tools have no page yet, so they sit last without a link until published.
 const RESOURCES: Resource[] = [
   {
     title: "Toolkit",
     blurb: "Three Excel templates: an AI model inventory, a use-case risk tiering worksheet and a vendor model change log. Free to download.",
     href: "/toolkit",
     cta: "Open the toolkit"
-  },
-  {
-    title: "Crosswalk",
-    blurb: "A mapping of AI governance expectations across frameworks and regulators. In preparation."
-  },
-  {
-    title: "Tools",
-    blurb: "Small working tools that sit alongside the articles and the book. In preparation."
   },
   {
     title: "Regulatory calendar",
@@ -53,6 +45,14 @@ const RESOURCES: Resource[] = [
     blurb: "Major model releases, retirements and terms changes from AI vendors, read as a regulated bank would read them.",
     href: "/model-watch",
     cta: "Read Model Watch"
+  },
+  {
+    title: "Crosswalk",
+    blurb: "A mapping of AI governance expectations across frameworks and regulators. In preparation."
+  },
+  {
+    title: "Tools",
+    blurb: "Small working tools that sit alongside the articles and the book. In preparation."
   }
 ];
 
@@ -96,7 +96,7 @@ export default function ResourcesPage() {
                 {body}
               </Link>
             ) : (
-              <div key={r.title} className="card-solid p-6" aria-disabled="true">
+              <div key={r.title} className="card-solid p-6 opacity-70" aria-disabled="true">
                 {body}
               </div>
             );
