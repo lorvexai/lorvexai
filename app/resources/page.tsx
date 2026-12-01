@@ -14,7 +14,8 @@ export const metadata: Metadata = {
     title: "Resources | LorvexAI",
     description: "Templates, a crosswalk, a calculator and trackers for AI governance, model risk and regulatory reporting teams.",
     url: "/resources",
-    type: "website"
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "LorvexAI" }]
   }
 };
 

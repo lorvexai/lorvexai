@@ -15,7 +15,8 @@ export const metadata: Metadata = {
     title: "AI governance crosswalk | LorvexAI",
     description: "How five AI governance frameworks treat inventory, tiering, validation, vendors and generative AI.",
     url: "/crosswalk",
-    type: "website"
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "LorvexAI" }]
   }
 };
 
