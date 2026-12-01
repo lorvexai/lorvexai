@@ -2,7 +2,7 @@
 title: From chatbot to agent, without losing control
 date: 2026-11-28
 excerpt: A single cited answer is not enough for questions that need several lookups. Here is how the AWB assistant becomes an agent, and the limits that keep it inside the lines. Part 3 of a series on building a regulatory AI assistant a bank can trust.
-series: Building a regulatory AI assistant the bank can trust
+series: The AWB Build
 seriesPart: 3
 seriesTotal: 6
 topic: Agents

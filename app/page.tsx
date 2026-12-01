@@ -57,7 +57,7 @@ export default function HomePage() {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href={`/articles/${seriesParts[0]?.slug ?? ""}`} className="btn-primary min-h-11 text-sm">
-                Start the banking AI series
+                Start The AWB Build
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link href={latest ? `/newsletter/${latest.slug}` : "/newsletter"} className="btn-outline min-h-11 text-sm font-semibold">
@@ -89,7 +89,10 @@ export default function HomePage() {
       <section className="section py-8 md:py-10">
         <div className="mx-auto w-full max-w-6xl px-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-3xl font-semibold text-heading">Building a regulatory AI assistant the bank can trust</h2>
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-primary">The AWB Build</p>
+              <h2 className="mt-1 text-3xl font-semibold text-heading">A regulatory AI assistant a bank can defend</h2>
+            </div>
             <p className="text-sm font-semibold text-primary">{seriesParts.length} of {seriesTotal} parts published</p>
           </div>
           <p className="mt-3 max-w-3xl text-lg leading-relaxed text-secondary/85">
@@ -183,7 +186,7 @@ export default function HomePage() {
               The full design, in one book
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-secondary/85">
-              The series is the short version. The book follows the fictional Avon &amp; Wessex Bank through 16 chapters and 31
+              The AWB Build is the short version. The book follows the fictional Avon &amp; Wessex Bank through 16 chapters and 31
               AI systems across risk, compliance, regulatory reporting and model governance, with tested Python reference
               code and governance mapped to PRA SS1/23, the EU AI Act and DORA.
             </p>

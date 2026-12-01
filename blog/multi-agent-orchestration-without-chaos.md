@@ -2,7 +2,7 @@
 title: Multi-agent orchestration without chaos
 date: 2026-11-28
 excerpt: Several agents can do more than one, and break in more ways. Here is how to split the work, pass it between agents and contain failures. Part 4 of a series on building a regulatory AI assistant a bank can trust.
-series: Building a regulatory AI assistant the bank can trust
+series: The AWB Build
 seriesPart: 4
 seriesTotal: 6
 topic: Agents

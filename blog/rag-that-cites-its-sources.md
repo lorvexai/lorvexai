@@ -2,7 +2,7 @@
 title: RAG that cites its sources
 date: 2026-11-28
 excerpt: A cited answer is not a formatting choice. It is the result of six controlled steps, and any of them can stop the answer. Part 2 of a series on building a regulatory AI assistant a bank can trust.
-series: Building a regulatory AI assistant the bank can trust
+series: The AWB Build
 seriesPart: 2
 seriesTotal: 6
 tags:

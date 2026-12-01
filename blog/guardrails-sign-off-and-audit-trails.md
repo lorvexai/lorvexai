@@ -2,7 +2,7 @@
 title: Guardrails, human sign-off and audit trails
 date: 2026-11-28
 excerpt: The controls around an AI assistant matter as much as the model inside it. Here is how to layer guardrails, set sign-off tiers and keep an audit trail that a validator can use. Part 5 of a series on building a regulatory AI assistant a bank can trust.
-series: Building a regulatory AI assistant the bank can trust
+series: The AWB Build
 seriesPart: 5
 seriesTotal: 6
 topic: Governance

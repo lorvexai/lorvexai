@@ -27,7 +27,7 @@ const PATHS: { who: string; line: string; links: { href: string; label: string }
   },
   {
     who: "I want to learn how to build a regulatory AI assistant",
-    line: "A six-part series: why demos fail, citations, agents, orchestration, controls and monitoring. Read in order.",
+    line: "The AWB Build, a six-part series: why demos fail, citations, agents, orchestration, controls and monitoring. Read in order.",
     links: [
       { href: "/articles/why-rag-demos-fail-in-regulated-banks", label: "Start with Part 1" },
       { href: "/articles", label: "All articles" }

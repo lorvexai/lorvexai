@@ -233,7 +233,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
             dangerouslySetInnerHTML={{ __html: html }}
           />
           {inSeries.length > 0 && (
-            <aside className="card-glow mt-10 p-6" aria-label="Series so far">
+            <aside className="card-glow mt-10 p-6" aria-label="The AWB Build so far">
               <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">{post.series}</p>
               <ol className="mt-3 space-y-2">
                 {inSeries.map((p) => (

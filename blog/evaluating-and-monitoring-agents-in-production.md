@@ -2,7 +2,7 @@
 title: Evaluating and monitoring agents in production
 date: 2026-11-28
 excerpt: Passing tests at launch is the start, not the finish. Here is how to evaluate an agent, monitor it live and decide when it needs revalidating. Part 6 of a series on building a regulatory AI assistant a bank can trust.
-series: Building a regulatory AI assistant the bank can trust
+series: The AWB Build
 seriesPart: 6
 seriesTotal: 6
 topic: Governance
