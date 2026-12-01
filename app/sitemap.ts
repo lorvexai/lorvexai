@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/model-watch/", "weekly", 0.7],
     ["/resources/", "monthly", 0.7],
     ["/toolkit/", "monthly", 0.8],
+    ["/crosswalk/", "monthly", 0.8],
+    ["/tools/", "monthly", 0.7],
     ["/start-here/", "monthly", 0.8],
     ["/radar/", "monthly", 0.7],
     ["/corrections/", "monthly", 0.3],

@@ -20,12 +20,18 @@ export const metadata: Metadata = {
   }
 };
 
+const VERSION = "1.0";
+const UPDATED = "1 December 2026"; // keep in step with VERSION_LINE in scripts/toolkit/build_templates.py
+
 const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
 const TEMPLATES = [
   {
     title: "AI model inventory",
     file: "awb-ai-model-inventory.xlsx",
+    preview: "awb-ai-model-inventory.png",
+    previewAlt: "Preview of the AI model inventory sheet showing six fictional AWB entries with columns for owner, process, model type, data, oversight and tier.",
+    guide: { href: "/articles/how-to-fill-in-an-ai-model-inventory-awb-example", label: "Worked example: six AWB entries" },
     what: "A minimum useful register of the AI models, tools and workflows a bank uses: owner, process, model and version, data, output, human oversight, tier, approval status and review dates.",
     inside: [
       "Six sample rows for AWB, from a credit scorecard to a retired chatbot",
@@ -37,6 +43,9 @@ const TEMPLATES = [
   {
     title: "Use-case risk tiering worksheet",
     file: "awb-use-case-risk-tiering-worksheet.xlsx",
+    preview: "awb-use-case-risk-tiering-worksheet.png",
+    previewAlt: "Preview of the tiering worksheet showing five fictional AWB use cases scored on nine factors, with impact score, complexity score and suggested tier.",
+    guide: { href: "/articles/tier-an-ai-use-case-awb-worked-example", label: "Worked example: five AWB use cases" },
     what: "Scores a use case on nine factors and suggests a materiality tier from an impact and complexity matrix, with space to record an override and who challenged it.",
     inside: [
       "Five scored AWB use cases, including one override with a written reason",
@@ -48,6 +57,9 @@ const TEMPLATES = [
   {
     title: "Vendor model change log",
     file: "awb-vendor-model-change-log.xlsx",
+    preview: "awb-vendor-model-change-log.png",
+    previewAlt: "Preview of the vendor model change log showing four fictional AWB entries with change type, dates, summary and affected inventory IDs.",
+    guide: { href: "/articles/log-a-vendor-model-change-awb-worked-example", label: "Worked example: four AWB entries" },
     what: "A log of vendor releases, retirements and terms changes, linked to inventory rows, with an assessment outcome, an owner and a status.",
     inside: [
       "Four sample AWB entries using fictional vendors",
@@ -95,6 +107,16 @@ export default function ToolkitPage() {
             <article key={t.file} className="card-solid flex flex-col p-6">
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-primary">Excel template</p>
               <h2 className="mt-2 text-xl font-semibold leading-snug text-heading">{t.title}</h2>
+              <p className="mt-1 text-xs text-secondary/70">Version {VERSION}. Updated {UPDATED}.</p>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/toolkit/${t.preview}`}
+                alt={t.previewAlt}
+                width={1533}
+                height={264}
+                loading="lazy"
+                className="mt-4 w-full rounded-lg border border-secondary/20 bg-white"
+              />
               <p className="mt-3 text-sm leading-relaxed text-secondary/80">{t.what}</p>
               <h3 className="mt-4 text-sm font-semibold text-heading">Inside</h3>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-secondary/80">
@@ -104,10 +126,13 @@ export default function ToolkitPage() {
               </ul>
               <h3 className="mt-4 text-sm font-semibold text-heading">Use it when</h3>
               <p className="mt-1 text-sm leading-relaxed text-secondary/80">{t.useWhen}</p>
+              <p className="mt-4 text-sm">
+                <Link href={t.guide.href} className="font-semibold text-primary hover:text-heading">{t.guide.label}</Link>
+              </p>
               <a
                 href={`/downloads/${t.file}`}
                 download
-                className="btn-primary mt-6 min-h-11 self-start text-sm"
+                className="btn-primary mt-5 min-h-11 self-start text-sm"
                 aria-label={`Download ${t.title} (Excel, .xlsx)`}
               >
                 <Download size={15} aria-hidden="true" />
@@ -123,7 +148,10 @@ export default function ToolkitPage() {
             <p className="mt-2 text-sm leading-relaxed text-secondary/80">
               The inventory is the register. The tiering worksheet suggests the tier that goes in it. The change log uses the
               inventory ID to show which entries a vendor change touches. The AWB sample rows use the same IDs across all
-              three, so you can see the links.
+              three, so you can see the links. You can also try the method in the{" "}
+              <Link href="/tools" className="text-primary underline underline-offset-2">tiering calculator</Link>, or see how
+              five frameworks treat these themes in the{" "}
+              <Link href="/crosswalk" className="text-primary underline underline-offset-2">crosswalk</Link>.
             </p>
           </div>
           <div className="card-solid p-6">

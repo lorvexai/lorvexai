@@ -28,7 +28,10 @@ export const topicBySlug: Record<string, RealTopic> = {
   "ecb-ai-supervision-governance-genai-prudential-risk": "Regulation",
   "sec-and-ai-ai-washing-predictive-analytics-conflicts-disclosure-risk": "Regulation",
   "ai-model-inventory-and-tiering-for-banks": "Model Risk",
-  "board-reporting-for-ai-risk-and-model-risk-committees": "Governance"
+  "board-reporting-for-ai-risk-and-model-risk-committees": "Governance",
+  "how-to-fill-in-an-ai-model-inventory-awb-example": "Model Risk",
+  "tier-an-ai-use-case-awb-worked-example": "Model Risk",
+  "log-a-vendor-model-change-awb-worked-example": "Model Risk"
 };
 
 export const topicAccent: Record<RealTopic, string> = {

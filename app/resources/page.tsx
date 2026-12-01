@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/resources" },
   openGraph: {
     title: "Resources | LorvexAI",
-    description: "Templates and trackers for AI governance, model risk and regulatory reporting teams.",
+    description: "Templates, a crosswalk, a calculator and trackers for AI governance, model risk and regulatory reporting teams.",
     url: "/resources",
     type: "website"
   }
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 type Resource = { title: string; blurb: string; href?: string; cta?: string };
 
-// Available items come first. Crosswalk and Tools have no page yet, so they sit last without a link until published.
+// Items without an href are shown as coming soon and listed last.
 const RESOURCES: Resource[] = [
   {
     title: "Toolkit",
@@ -48,11 +48,15 @@ const RESOURCES: Resource[] = [
   },
   {
     title: "Crosswalk",
-    blurb: "A mapping of AI governance expectations across frameworks and regulators. In preparation."
+    blurb: "Seven governance themes mapped across PRA SS1/23, US SR 26-2, the EU AI Act, NIST AI RMF and ISO/IEC 42001, with links to primary sources.",
+    href: "/crosswalk",
+    cta: "Open the crosswalk"
   },
   {
     title: "Tools",
-    blurb: "Small working tools that sit alongside the articles and the book. In preparation."
+    blurb: "A browser calculator that scores a use case on nine factors and suggests a risk tier. Nothing is stored.",
+    href: "/tools",
+    cta: "Open the calculator"
   }
 ];
 
@@ -65,7 +69,7 @@ export default function ResourcesPage() {
           "@type": "CollectionPage",
           name: "Resources | LorvexAI",
           url: `${SITE}/resources/`,
-          description: "Templates and trackers for AI governance, model risk and regulatory reporting teams."
+          description: "Templates, a crosswalk, a calculator and trackers for AI governance, model risk and regulatory reporting teams."
         }}
       />
       <div className="mx-auto w-full max-w-5xl px-6">

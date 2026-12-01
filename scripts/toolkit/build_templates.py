@@ -16,6 +16,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.worksheet.properties import PageSetupProperties
 
 OUT = Path(__file__).resolve().parents[2] / "public" / "downloads"
 
@@ -39,6 +40,9 @@ FICTION = (
     "They are illustrations, not real institutions, systems or vendor notices. Delete them before you use the sheet."
 )
 SOURCE = "Source: LorvexAI, https://lorvexai.com/toolkit/"
+VERSION = "1.0"
+UPDATED = "1 December 2026"  # keep in step with TEMPLATES in app/toolkit/page.tsx
+VERSION_LINE = f"Version {VERSION}. Last updated {UPDATED}."
 
 
 def readme(wb, title, purpose, steps, notes):
@@ -46,7 +50,8 @@ def readme(wb, title, purpose, steps, notes):
     ws.title = "Read me"
     ws.sheet_view.showGridLines = False
     ws.column_dimensions["A"].width = 110
-    rows = [(title, Font(bold=True, size=16, color=NAVY)), ("", None), (purpose, BODY_FONT), ("", None),
+    rows = [(title, Font(bold=True, size=16, color=NAVY)), (VERSION_LINE, Font(italic=True, size=10, color="5A6475")),
+            ("", None), (purpose, BODY_FONT), ("", None),
             ("How to use it", Font(bold=True, size=12, color=NAVY))]
     rows += [(f"{i}. {s}", BODY_FONT) for i, s in enumerate(steps, 1)]
     rows += [("", None), ("Notes", Font(bold=True, size=12, color=NAVY))]
@@ -102,6 +107,28 @@ def add_list(ws, lists_ws, col_letter, items, header_text, cell_range):
     dv.error, dv.errorTitle = "Pick a value from the list, or edit the Lists sheet to add one.", "Not in list"
     ws.add_data_validation(dv)
     dv.add(cell_range)
+
+
+def finish(wb, filename, main, area):
+    """Save the workbook. If PREVIEW_DIR is set, also save a copy that prints only `area` of `main`, for preview images."""
+    import os
+    wb.save(OUT / filename)
+    pdir = os.environ.get("PREVIEW_DIR")
+    if not pdir:
+        return
+    for ws in wb.worksheets:
+        if ws.title != main:
+            ws.sheet_state = "hidden"
+    ws = wb[main]
+    wb.active = wb.worksheets.index(ws)
+    ws.print_area = area
+    ws.page_setup.orientation = "landscape"
+    ws.page_setup.fitToWidth = 1
+    ws.page_setup.fitToHeight = 1
+    ws.sheet_properties.pageSetUpPr = PageSetupProperties(fitToPage=True)
+    ws.print_options.gridLines = False
+    Path(pdir).mkdir(parents=True, exist_ok=True)
+    wb.save(Path(pdir) / filename.replace(".xlsx", "-preview.xlsx"))
 
 
 def d(y, m, day):
@@ -198,7 +225,7 @@ def build_inventory():
     dv.add(f"K{first}:K{last}")
     ws.freeze_panes = "C3"
     ws.auto_filter.ref = f"A2:{get_column_letter(ncols)}{last}"
-    wb.save(OUT / "awb-ai-model-inventory.xlsx")
+    finish(wb, "awb-ai-model-inventory.xlsx", "Inventory", "A2:K8")
 
 
 # ---------------------------------------------------------------- 2. Use-case risk tiering worksheet
@@ -221,6 +248,7 @@ def build_tiering():
             "Taking the highest impact score is deliberately cautious: one high impact factor is enough to raise the impact rating.",
             "Scores are judgements. Tiering works best when someone other than the use-case owner reviews them.",
             "The matrix and the scoring rules are illustrative. They are not a regulatory standard.",
+            "The shape is similar to the materiality and complexity ratings in PRA SS1/23, but the definitions here are simpler and are not taken from it. Check your own policy and the supervisory text.",
         ],
     )
     ws = wb.create_sheet("Tiering")
@@ -318,7 +346,7 @@ def build_tiering():
     ]
     for i, n in enumerate(notes, 20):
         sc.cell(row=i, column=1, value=n).font = BODY_FONT
-    wb.save(OUT / "awb-use-case-risk-tiering-worksheet.xlsx")
+    finish(wb, "awb-use-case-risk-tiering-worksheet.xlsx", "Tiering", "A2:P7")
 
 
 # ---------------------------------------------------------------- 3. Vendor model change log
@@ -394,7 +422,7 @@ def build_changelog():
     add_list(ws, lists, "D", ["Open", "In assessment", "Closed"], "Status", f"O{first}:O{last}")
     ws.freeze_panes = "C3"
     ws.auto_filter.ref = f"A2:{get_column_letter(ncols)}{last}"
-    wb.save(OUT / "awb-vendor-model-change-log.xlsx")
+    finish(wb, "awb-vendor-model-change-log.xlsx", "Change log", "A2:K6")
 
 
 if __name__ == "__main__":

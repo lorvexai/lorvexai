@@ -14,7 +14,7 @@ const links = [
 ];
 
 // Pages that belong under the Resources hub, so the nav item stays highlighted on them.
-const RESOURCE_PATHS = ["/resources", "/toolkit", "/model-watch", "/regulatory-calendar", "/radar"];
+const RESOURCE_PATHS = ["/resources", "/toolkit", "/crosswalk", "/tools", "/model-watch", "/regulatory-calendar", "/radar"];
 
 function isActive(pathname: string | null, href: string) {
   const path = (pathname || "/").replace(/\/+$/, "") || "/";
