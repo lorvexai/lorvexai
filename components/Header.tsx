@@ -8,10 +8,19 @@ import { usePathname } from "next/navigation";
 const links = [
   { href: "/books", label: "Books" },
   { href: "/articles", label: "Articles" },
+  { href: "/resources", label: "Resources" },
   { href: "/newsletter", label: "Newsletter" },
   { href: "/about", label: "About" }
 ];
 
+// Pages that belong under the Resources hub, so the nav item stays highlighted on them.
+const RESOURCE_PATHS = ["/resources", "/toolkit", "/model-watch", "/regulatory-calendar", "/radar"];
+
+function isActive(pathname: string | null, href: string) {
+  const path = (pathname || "/").replace(/\/+$/, "") || "/";
+  if (href === "/resources") return RESOURCE_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
+  return path === href;
+}
 
 export default function Header() {
   const pathname = usePathname();
@@ -27,7 +36,7 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
               {links.map((item) => {
-                const active = pathname === item.href;
+                const active = isActive(pathname, item.href);
                 return (
                   <Link
                     key={item.href}
@@ -45,17 +54,17 @@ export default function Header() {
           </div>
         </div>
 
-        <nav className="mt-3 grid grid-cols-4 gap-1.5 pb-1 lg:hidden" aria-label="Mobile navigation">
+        <nav className="mt-3 grid grid-cols-5 gap-1.5 pb-1 lg:hidden" aria-label="Mobile navigation">
           {links.map((item) => {
-            const active = pathname === item.href;
+            const active = isActive(pathname, item.href);
             return (
               <Link
                 key={`mobile-${item.href}`}
                 href={item.href}
                 className={
                   active
-                    ? "inline-flex min-h-11 items-center justify-center rounded-full border border-primary/45 bg-primary/20 px-1 text-[13px] font-semibold text-heading"
-                    : "inline-flex min-h-11 items-center justify-center rounded-full border border-secondary/35 bg-background/30 px-1 text-[13px] text-secondary/85"
+                    ? "inline-flex min-h-11 items-center justify-center rounded-full border border-primary/45 bg-primary/20 px-0.5 text-[12px] font-semibold text-heading"
+                    : "inline-flex min-h-11 items-center justify-center rounded-full border border-secondary/35 bg-background/30 px-0.5 text-[12px] text-secondary/85"
                 }
               >
                 {item.label}

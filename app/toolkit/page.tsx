@@ -1,0 +1,160 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Download, Mail } from "lucide-react";
+import JsonLd from "@/components/JsonLd";
+import SubscribeForm from "@/components/SubscribeForm";
+import { NEWSLETTER_NAME } from "@/utils/site";
+
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://lorvexai.com").replace(/\/$/, "");
+
+export const metadata: Metadata = {
+  title: "AI governance toolkit: three Excel templates for banks | LorvexAI",
+  description:
+    "Free Excel templates for an AI model inventory, use-case risk tiering and a vendor model change log, with sample rows for the fictional bank AWB.",
+  alternates: { canonical: "/toolkit" },
+  openGraph: {
+    title: "Toolkit | LorvexAI",
+    description: "Three Excel templates for AI model inventory, risk tiering and vendor model changes. No sign-up needed.",
+    url: "/toolkit",
+    type: "website"
+  }
+};
+
+const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+const TEMPLATES = [
+  {
+    title: "AI model inventory",
+    file: "awb-ai-model-inventory.xlsx",
+    what: "A minimum useful register of the AI models, tools and workflows a bank uses: owner, process, model and version, data, output, human oversight, tier, approval status and review dates.",
+    inside: [
+      "Six sample rows for AWB, from a credit scorecard to a retired chatbot",
+      "Drop-downs for tool type and approval status",
+      "Next review date worked out from the tier"
+    ],
+    useWhen: "You need one place to see what AI is in use, who owns it and when it was last reviewed."
+  },
+  {
+    title: "Use-case risk tiering worksheet",
+    file: "awb-use-case-risk-tiering-worksheet.xlsx",
+    what: "Scores a use case on nine factors and suggests a materiality tier from an impact and complexity matrix, with space to record an override and who challenged it.",
+    inside: [
+      "Five scored AWB use cases, including one override with a written reason",
+      "Plain-language scoring scales for each factor",
+      "An editable tier matrix"
+    ],
+    useWhen: "You want governance depth to follow business impact, and you want the reasoning written down."
+  },
+  {
+    title: "Vendor model change log",
+    file: "awb-vendor-model-change-log.xlsx",
+    what: "A log of vendor releases, retirements and terms changes, linked to inventory rows, with an assessment outcome, an owner and a status.",
+    inside: [
+      "Four sample AWB entries using fictional vendors",
+      "Outcomes from no action to migrate or exit",
+      "Days open calculated for each entry"
+    ],
+    useWhen: "A vendor can change or retire a model underneath you and you need to show what you did about it."
+  }
+];
+
+export default function ToolkitPage() {
+  return (
+    <section className="section pt-12 md:pt-16">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Toolkit | LorvexAI",
+          url: `${SITE}/toolkit/`,
+          description: "Three Excel templates for AI model inventory, risk tiering and vendor model changes.",
+          hasPart: TEMPLATES.map((t) => ({
+            "@type": "DigitalDocument",
+            name: t.title,
+            encodingFormat: XLSX,
+            url: `${SITE}/downloads/${t.file}`
+          }))
+        }}
+      />
+      <div className="mx-auto w-full max-w-5xl px-6">
+        <p className="chip">Toolkit</p>
+        <h1 className="mt-5 text-4xl font-bold leading-tight text-heading md:text-5xl">AI governance toolkit</h1>
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-secondary/85">
+          Three Excel templates for teams that need to keep track of AI in a bank: what is in use, how much governance it
+          needs and what to do when a vendor changes a model. They are plain workbooks with simple formulas, so you can adapt
+          them to your own policy.
+        </p>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-secondary/80">
+          Each one comes with sample rows for Avon &amp; Wessex Bank (AWB), the fictional bank from{" "}
+          <Link href="/awb-build" className="text-primary underline underline-offset-2">The AWB Build</Link> series. Delete the
+          sample rows and add your own. There is no sign-up and nothing is gated.
+        </p>
+
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          {TEMPLATES.map((t) => (
+            <article key={t.file} className="card-solid flex flex-col p-6">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-primary">Excel template</p>
+              <h2 className="mt-2 text-xl font-semibold leading-snug text-heading">{t.title}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-secondary/80">{t.what}</p>
+              <h3 className="mt-4 text-sm font-semibold text-heading">Inside</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-secondary/80">
+                {t.inside.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+              <h3 className="mt-4 text-sm font-semibold text-heading">Use it when</h3>
+              <p className="mt-1 text-sm leading-relaxed text-secondary/80">{t.useWhen}</p>
+              <a
+                href={`/downloads/${t.file}`}
+                download
+                className="btn-primary mt-6 min-h-11 self-start text-sm"
+                aria-label={`Download ${t.title} (Excel, .xlsx)`}
+              >
+                <Download size={15} aria-hidden="true" />
+                Download (.xlsx)
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="card-solid p-6">
+            <h2 className="text-lg font-semibold text-heading">How the three fit together</h2>
+            <p className="mt-2 text-sm leading-relaxed text-secondary/80">
+              The inventory is the register. The tiering worksheet suggests the tier that goes in it. The change log uses the
+              inventory ID to show which entries a vendor change touches. The AWB sample rows use the same IDs across all
+              three, so you can see the links.
+            </p>
+          </div>
+          <div className="card-solid p-6">
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-heading">
+              <Mail size={16} aria-hidden="true" /> Optional: get the {NEWSLETTER_NAME}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-secondary/80">
+              If you would like a weekly note on AI and financial regulation, you can subscribe. You do not need to, and the
+              downloads above work either way.
+            </p>
+            <div className="mt-4">
+              <SubscribeForm id="toolkit-subscribe-email" />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 rounded-2xl border border-secondary/25 p-6">
+          <h2 className="text-base font-semibold text-heading">Not professional advice</h2>
+          <p className="mt-2 max-w-4xl text-sm leading-relaxed text-secondary/80">
+            These templates are educational. They are not legal, regulatory, model validation or other professional advice, and
+            they do not show that any firm meets a regulatory expectation. The sample rows, tiers, scores and review intervals
+            are illustrations for a fictional bank and are not a standard. Set your own criteria in line with your own policies,
+            and check them with your risk, compliance and legal teams before relying on them. See the{" "}
+            <Link href="/disclaimers" className="text-primary underline underline-offset-2">disclaimers</Link>.
+          </p>
+        </div>
+
+        <p className="mt-6 text-sm text-secondary/80">
+          <Link href="/resources" className="font-semibold text-primary hover:text-heading">All resources</Link>
+        </p>
+      </div>
+    </section>
+  );
+}
