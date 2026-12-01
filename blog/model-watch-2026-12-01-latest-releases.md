@@ -51,4 +51,4 @@ This is not legal advice, and it does not assess any vendor's contract terms. I 
 - [What's new in Gemini 4 Argon, Google](https://ai.google.dev/gemini-api/docs/latest-model)
 - [SS1/23 Model risk management principles for banks, Bank of England](https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss)
 
-Drafted with AI assistance and reviewed by the author. Personal opinion, not professional advice.
+Drafted with AI assistance and personal opinion, not professional advice.
