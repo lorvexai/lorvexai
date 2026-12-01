@@ -6,7 +6,7 @@ export type RadarItem = {
   sources: { label: string; url: string }[];
 };
 
-export const RADAR_REVIEWED = "28 November 2026";
+export const RADAR_UPDATED = "28 November 2026";
 
 export const RADAR: RadarItem[] = [
   {

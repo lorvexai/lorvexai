@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
-import { CALENDAR, CALENDAR_REVIEWED } from "@/utils/calendar";
+import { CALENDAR, CALENDAR_CHECKED } from "@/utils/calendar";
 
 export const metadata: Metadata = {
   title: "AI and Financial Regulation Calendar: EU AI Act, PRA, FCA, FinCEN | LorvexAI",
@@ -30,11 +30,11 @@ export default function CalendarPage() {
         }}
       />
       <div className="mx-auto w-full max-w-4xl px-6">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Last reviewed {CALENDAR_REVIEWED}</p>
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Last checked against sources {CALENDAR_CHECKED}</p>
         <h1 className="mt-3 text-4xl font-bold text-heading md:text-5xl">AI and financial regulation calendar</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-secondary/85">
           Dates that matter to risk, model governance and regulatory reporting teams across the EU, UK and US. Each date links
-          to the source, and the page is reviewed as new dates are confirmed.
+          to the source, and the page is updated as new dates are confirmed.
         </p>
         <ol className="mt-10 space-y-4">
           {entries.map((e) => (

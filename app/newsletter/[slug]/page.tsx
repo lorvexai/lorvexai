@@ -162,8 +162,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
           )}
           <p className="mt-8 text-xs leading-relaxed text-secondary/70">
             Educational content, not legal, regulatory or investment advice. Facts are drawn from the linked sources and should
-            be checked against the primary documents. The weekly drafting is assisted by AI and reviewed by the author before
-            publication.
+            be checked against the primary documents. The weekly drafting is assisted by AI.
           </p>
           <Link href="/books" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-heading">
             Go deeper in the book <ArrowUpRight size={14} aria-hidden="true" />

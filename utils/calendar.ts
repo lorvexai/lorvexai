@@ -7,7 +7,7 @@ export type CalendarEntry = {
   source: { label: string; url: string };
 };
 
-export const CALENDAR_REVIEWED = "1 December 2026";
+export const CALENDAR_CHECKED = "1 December 2026";
 
 export const CALENDAR: CalendarEntry[] = [
   {

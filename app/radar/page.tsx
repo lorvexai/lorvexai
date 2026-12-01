@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
-import { RADAR, RADAR_REVIEWED, type RadarStatus } from "@/utils/radar";
+import { RADAR, RADAR_UPDATED, type RadarStatus } from "@/utils/radar";
 
 export const metadata: Metadata = {
   title: "RegTech and AI Radar | LorvexAI",
   description:
-    "What is live, what is being built and what to watch in AI and RegTech for banks, with a primary source on every item. Reviewed regularly.",
+    "What is live, what is being built and what to watch in AI and RegTech for banks, with a primary source on every item. Updated regularly.",
   alternates: { canonical: "/radar" },
   openGraph: {
     title: "RegTech and AI Radar | LorvexAI",
@@ -36,7 +36,7 @@ export default function RadarPage() {
         }}
       />
       <div className="mx-auto w-full max-w-6xl px-6">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Last reviewed {RADAR_REVIEWED}</p>
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Last updated {RADAR_UPDATED}</p>
         <h1 className="mt-3 text-4xl font-bold text-heading md:text-5xl">RegTech and AI Radar</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-secondary/85">
           A short, honest view of what is live, what is being built and what to watch. No vendor rankings. Every item links to
