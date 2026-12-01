@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/newsletter/", "weekly", 0.8],
     ["/awb-build/", "monthly", 0.8],
     ["/articles/", "weekly", 0.8],
+    ["/model-watch/", "weekly", 0.7],
     ["/start-here/", "monthly", 0.8],
     ["/radar/", "monthly", 0.7],
     ["/corrections/", "monthly", 0.3],

@@ -4,11 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import type { PostMeta } from "@/utils/posts";
+import { isModelWatch } from "@/utils/modelWatch";
 
 const SERIES_NAME = "The AWB Build";
 const MODEL_WATCH = "Model Watch";
 const TOPICS = ["All", SERIES_NAME, MODEL_WATCH, "RAG", "Agents", "Governance", "Architecture", "RegTech"] as const;
-const isModelWatch = (p: PostMeta) => /^model watch\b/i.test(p.title) || p.tags.some((t) => t.toLowerCase() === "model watch");
 const inTopic = (p: PostMeta, t: string) =>
   t === "All" ? true : t === SERIES_NAME ? Boolean(p.series) : t === MODEL_WATCH ? isModelWatch(p) : p.topic === t;
 
@@ -83,7 +83,8 @@ export default function ArticleList({ posts }: { posts: PostMeta[] }) {
           {topic === MODEL_WATCH && (
             <p className="mt-6 max-w-2xl text-sm leading-relaxed text-secondary/80">
               Short notes on major model releases and changes from Anthropic, OpenAI and Google, read as a regulated bank would
-              read them: what changed, and what it means for model inventory and revalidation.
+              read them.{" "}
+              <Link href="/model-watch" className="font-semibold text-primary hover:text-heading">About Model Watch</Link>
             </p>
           )}
         <div className="mt-8 grid gap-6 md:grid-cols-2">{shown.map((post) => renderCard(post))}</div>

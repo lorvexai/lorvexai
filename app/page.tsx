@@ -154,11 +154,12 @@ export default function HomePage() {
       <section className="section py-8 md:py-10">
         <div className="mx-auto w-full max-w-6xl px-6">
           <h2 className="text-3xl font-semibold text-heading">Practitioner resources</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {[
               ["/downloads/regulatory-rag-evidence-checklist.pdf", "RAG evidence checklist", "A one-page PDF of what validators and auditors ask for.", "Download the evidence checklist"],
               ["/regulatory-calendar", "Regulatory calendar", "EU, UK and US dates for AI and financial regulation, each with a source.", "Check upcoming deadlines"],
-              ["/radar", "RegTech and AI Radar", "What is live, being built and worth watching, with no vendor rankings.", "Explore the Radar"]
+              ["/radar", "RegTech and AI Radar", "What is live, being built and worth watching, with no vendor rankings.", "Explore the Radar"],
+              ["/model-watch", "Model Watch", "Major model changes from Anthropic, OpenAI and Google, read as a bank's model risk team would.", "Read Model Watch"]
             ].map(([href, title, text, action]) => (
               <Link key={href} href={href} className="card-solid group block p-6">
                 <h3 className="text-lg font-semibold text-heading">{title}</h3>
