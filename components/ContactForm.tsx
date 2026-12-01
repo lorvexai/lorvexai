@@ -36,8 +36,17 @@ const ENQUIRY_TYPES = [
 
 const INPUT = "w-full rounded-lg border border-secondary/20 bg-background/60 px-4 py-2.5 text-sm text-heading outline-none transition placeholder:text-secondary/70 focus:border-primary/60 focus:ring-1 focus:ring-primary/30";
 const LABEL = "mb-1.5 block text-xs font-medium text-secondary/75";
+const CONTACT_EMAIL = "lorvexai@gmail.com";
 const FIELD_ORDER = ["name", "email", "enquiryType", "message", "acknowledgement"] as const;
 const ERR = "mt-1 text-xs text-error";
+
+// Opens the visitor's own email app with their enquiry filled in, used only if the form service fails.
+// The body is trimmed because very long mailto links are not handled reliably by email apps.
+function fallbackMailto(d: FormData) {
+  const subject = d.enquiryType ? `LorvexAI enquiry: ${d.enquiryType}` : "LorvexAI enquiry";
+  const body = `${d.message.slice(0, 1500)}\n\nName: ${d.name}${d.organisation ? `\nOrganisation: ${d.organisation}` : ""}`;
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export default function ContactForm() {
   const [data, setData] = useState<FormData>(INITIAL);
@@ -172,9 +181,15 @@ export default function ContactForm() {
       </p>
 
       {status === "error" && (
-        <div role="alert" className="flex items-center gap-2 rounded-lg border border-error/40 bg-error/10 px-4 py-3 text-sm text-error">
-          <AlertCircle size={14} aria-hidden="true" />
-          Something went wrong. Please try again or email [INSERT CONTACT EMAIL].
+        <div role="alert" className="flex items-start gap-2 rounded-lg border border-error/40 bg-error/10 px-4 py-3 text-sm text-error">
+          <AlertCircle size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
+          <p>
+            Your message could not be sent. Your details are still in the form, so you can try again, or{" "}
+            <a href={fallbackMailto(data)} className="font-semibold underline underline-offset-2">
+              email {CONTACT_EMAIL}
+            </a>{" "}
+            instead.
+          </p>
         </div>
       )}
 
