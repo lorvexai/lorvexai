@@ -1,0 +1,223 @@
+{
+  "number": 4,
+  "slug": "2026-12-07-issue-4",
+  "date": "2026-12-07",
+  "status": "published",
+  "title": "The Fed meets on Thursday to consider final US capital rules. The RBI hikes 50bp, and the FCA and NYDFS both move on AI agents.",
+  "summary": "A possible Fed vote on final capital rules on 10 December, an RBI 50bp hike to 6.00%, new FCA and NYDFS positions on AI agents, and UK Basel 3.1 25 days from go-live.",
+  "headline": {
+    "region": "US",
+    "title": "The Fed meets Thursday to consider final US capital rules",
+    "body": [
+      "The Fed Board will meet in open session on Thursday 10 December at 10am ET for a discussion and possible vote on final rules implementing the three capital proposals the agencies issued on 19 March 2026. Those proposals withdrew the 2023 Basel III endgame text and re-proposed it in a lower-stringency form for Category I and II banks, revised the GSIB surcharge calculation, and changed the standardised approach for most other banks. Comments closed on 18 June.",
+      "The agenda says final rules, but a vote is only possible. Whether the OCC and FDIC act on the same timetable, and the effective dates and transition terms, are not confirmed (unverified)."
+    ],
+    "why": "Author's view: keep current capital plans until the text is published, since a possible vote is not a final rule. Have March-proposal impact runs ready to reconcile within days, expect changes to FR Y-15 and RWA data lines, and compare the final US text with UK Basel 3.1, which starts on 1 January 2027.",
+    "sources": [
+      {
+        "label": "Fed Board open meeting notice, 10 Dec",
+        "url": "https://www.federalreserve.gov/aboutthefed/boardmeetings/20261210open.htm"
+      },
+      {
+        "label": "Fed to hold Dec. 10 meeting (ABA Banking Journal)",
+        "url": "https://bankingjournal.aba.com/2026/12/fed-to-hold-dec-10-meeting-on-bank-capital-rules/"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "finance-regulation",
+      "title": "Finance regulation",
+      "items": [
+        {
+          "region": "US",
+          "title": "CAMELS ratings revised (FFIEC, 4 December)",
+          "body": "The agencies finalised changes that focus ratings on factors materially affecting a bank's financial condition and less on process and documentation. The FFIEC did not release the final text at once, and no effective date was found (unverified). The Comptroller said the OCC expects to propose its own revisions shortly.",
+          "why": "The FDIC chair said emphasis shifts away from risk-management process, so exam findings will carry less rating weight.",
+          "sources": [
+            {
+              "label": "FFIEC release",
+              "url": "https://www.ffiec.gov/news/press-releases/2026/pr-12-26"
+            }
+          ]
+        },
+        {
+          "region": "US",
+          "title": "GENIUS Act starts 18 January; Fed rules may lag (press report)",
+          "body": "At a 1 December House hearing, Fed Vice Chair for Supervision Bowman warned that Fed stablecoin rules may not be final by the 18 January 2027 start. Three other regulators said they are on track, as reported by Cointelegraph. The OCC's final rule takes effect alongside the Act.",
+          "why": "The Act may apply before every implementing rule is final. Issuer and bank plans need that contingency.",
+          "sources": [
+            {
+              "label": "Cointelegraph",
+              "url": "https://cointelegraph.com/news/feds-bowman-warns-stablecoin-rules-may-miss-genius-act-start-date"
+            }
+          ]
+        },
+        {
+          "region": "Global",
+          "title": "Basel Committee crypto standard review runs into 2027",
+          "body": "On 3 December the Basel Committee said it is continuing its targeted review of the prudential standard for banks' cryptoasset exposures, with an update in the first quarter of 2027. Trade press says this misses an earlier year-end target (unverified).",
+          "why": "Banks pricing crypto or stablecoin exposures cannot yet rely on a revised global treatment.",
+          "sources": [
+            {
+              "label": "Basel Committee media release (BIS)",
+              "url": "https://www.bis.org/media-releases/20261203-basel-committee-review-prudential-standard-banks-cryptoasset-exposures"
+            }
+          ]
+        },
+        {
+          "region": "India",
+          "title": "RBI raises repo 50bp to 6.00% and widens debt access (4 December)",
+          "body": "The MPC kept its calibrated tightening stance after CPI hit 6.1% in October. A new single access route replaces the general and voluntary retention routes for fresh foreign portfolio investment in corporate debt. NRIs and OCIs may invest in all FPI-eligible corporate debt without limits. The account aggregator framework extends to joint and legal-entity accounts, and banks may issue general-purpose bonds under conditions. Minutes follow on 18 December.",
+          "why": "Treasury teams get new debt-market routes, and consented data sharing widens to entity accounts.",
+          "sources": [
+            {
+              "label": "RBI monetary policy statement, 4 Dec",
+              "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116"
+            }
+          ]
+        },
+        {
+          "region": "UK",
+          "title": "PRA and EU: no new items verified; status notes",
+          "body": "No new PRA policy was verified in the window. Per the November Digest, the new Pillar 3 disclosure rules apply from 1 January 2027 with a first reference date of 31 December 2026, reporting changes including LVR001, COR002 and PRA111 start on 1 January 2027, and the liquidity framework policy statement (CP5/26) has slipped to Q1 2027. In the EU, the Commission asked the EBA on 25 November to resubmit its CRR3 Pillar 3 ITS later, and its banking competitiveness package is expected in Q1 2027. Nothing new was verified from the HKMA or SFC.",
+          "why": "Background status for UK reporting teams preparing for the 1 January 2027 start.",
+          "sources": [
+            {
+              "label": "PRA Regulatory Digest, Nov 2026",
+              "url": "https://www.bankofengland.co.uk/prudential-regulation/regulatory-digest/2026/november"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-regulation",
+      "title": "Global AI regulation",
+      "items": [
+        {
+          "region": "UK",
+          "title": "FCA sets out its approach to agentic AI",
+          "body": "The FCA applies existing rules rather than writing AI-specific ones, and says accountability cannot be outsourced to an AI system or vendor. It flags payment services, financial promotions, credit broking and advice as activities that can trigger authorisation. It also expects firms to decide how to identify AI agents acting as customers, verify consent and check authority. A Consumer Duty and SM&CR link is explicit, and an Agentic Policy Sprint is planned. The webpage is dated 24 November and the law-firm commentary 3 December (date unverified).",
+          "why": "Senior managers need to be able to explain what each deployed agent can do and who answers for it.",
+          "sources": [
+            {
+              "label": "FCA statement on agentic AI",
+              "url": "https://www.fca.org.uk/firms/innovation/ai-approach/agentic-ai"
+            },
+            {
+              "label": "Lewis Silkin commentary",
+              "url": "https://www.lewissilkin.com/insights/2026/12/03/fca-issues-statement-on-agentic-ai-in-financial-services-102od3g"
+            }
+          ]
+        },
+        {
+          "region": "UK",
+          "title": "Bank of England and FCA AI Consortium 2026 report",
+          "body": "Four areas for action: govern material GenAI as an AI Model System with testable explanations, define failure triggers and safe states for autonomous systems, test switching for concentrated dependencies, and map dependencies to spot AI-accelerated contagion. It reflects members' views and is not Bank of England or FCA policy.",
+          "why": "A practical checklist for SS1/23-style validation of GenAI, even without new rules.",
+          "sources": [
+            {
+              "label": "AI Consortium report 2026 (Bank of England)",
+              "url": "https://www.bankofengland.co.uk/report/2026/artificial-intelligence-consortium-report-2026"
+            }
+          ]
+        },
+        {
+          "region": "US",
+          "title": "NYDFS asks about AI agents",
+          "body": "On 3 December the NYDFS issued a request for information on AI agents used by financial providers, covering use cases and benefits, data use, agent controls and cybersecurity risks. Responses will shape future policy. Comments are due 16 February 2027.",
+          "why": "Responses will inform future New York policy, so agent controls are the place to prepare input.",
+          "sources": [
+            {
+              "label": "NYDFS release",
+              "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261203"
+            }
+          ]
+        },
+        {
+          "region": "EU",
+          "title": "AI Act: Article 50(2) marking deadline passes",
+          "body": "Under the Digital Omnibus, the Article 50(2) duty to mark AI-generated content moved to 2 December 2026. Commentary differs on whether this applies to all providers or only to systems already on the market (scope unverified). Annex III high-risk obligations, which include credit scoring, move to 2 December 2027, and Annex I products to 2 August 2028.",
+          "why": "Check generative tools you build or white-label for output marking now. Credit-scoring work gets another year.",
+          "sources": [
+            {
+              "label": "EU legislators agree delay to high-risk AI rules (Hogan Lovells)",
+              "url": "https://www.hoganlovells.com/en/publications/eu-legislators-agree-to-delay-for-highrisk-ai-rules"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-fintech",
+      "title": "Global AI and fintech technology",
+      "items": [
+        {
+          "region": "US",
+          "title": "JPMorgan and Hyundai test agent payments",
+          "body": "JPMorganChase and Hyundai completed a test transaction involving AI agents and a private blockchain, which the bank says puts controls around processing. Only the summary was read (details unverified).",
+          "why": "Banks are building control layers around agents. Mandate limits and audit trails are the design question.",
+          "sources": [
+            {
+              "label": "American Banker",
+              "url": "https://www.americanbanker.com/payments/news/how-jpmorgan-is-trying-to-keep-agentic-payments-on-point"
+            }
+          ]
+        },
+        {
+          "region": "US",
+          "title": "US agencies press post-quantum migration",
+          "body": "On 2 December the ONCD, NSA and CISA said AI discoveries by frontier developers affect some cryptography in use. They called it not an immediate, widespread threat, and urged faster adoption of NIST post-quantum standards. Eight large tech companies issued a supporting statement.",
+          "why": "Start a cryptographic inventory. It feeds migration plans and third-party reviews.",
+          "sources": [
+            {
+              "label": "Federal News Network",
+              "url": "https://federalnewsnetwork.com/cybersecurity/2026/12/nsas-cryptography-warning-a-strategic-call-to-arms/"
+            }
+          ]
+        },
+        {
+          "region": "UK",
+          "title": "Monument adds investments after tokenised deposits",
+          "body": "UK Monument Bank launched an Investments platform on 1 December. It follows interest-bearing tokenised retail deposits on the Midnight public blockchain, launched in mid-November (reports say 16 or 17 November; unverified). Later phases cover tokenised real-world assets and investment-backed lending.",
+          "why": "A live UK retail case for tokenised deposits on a public chain, to compare with bank-run private ledgers.",
+          "sources": [
+            {
+              "label": "Beinsure",
+              "url": "https://beinsure.com/news/monument-bank-launches-investment-platform/"
+            },
+            {
+              "label": "The Paypers",
+              "url": "https://thepaypers.com/crypto-web3-and-cbdc/news/monument-bank-launches-tokenised-retail-deposits-on-midnight"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Keep current capital plans until the Fed text is published; a possible vote on 10 December is not a final rule.",
+    "Name an owner for each deployed AI agent: what it can do, who answers for it, and how consent and authority are checked (FCA, NYDFS).",
+    "Check generative tools against the 2 December EU marking date; credit scoring (Annex III) moves to December 2027.",
+    "Compare the final US capital text with UK Basel 3.1, which goes live on 1 January 2027, and start a cryptographic inventory."
+  ],
+  "related": [
+    {
+      "label": "What SS1/23 means for LLMs and RAG systems",
+      "href": "/articles/ss1-23-and-llms-what-model-risk-teams-should-do"
+    },
+    {
+      "label": "Human-in-the-loop gates for AI agents in a bank",
+      "href": "/articles/human-in-the-loop-gates-for-ai-agents"
+    },
+    {
+      "label": "AI and financial regulation calendar",
+      "href": "/regulatory-calendar"
+    },
+    {
+      "label": "RegTech and AI Radar",
+      "href": "/radar"
+    }
+  ]
+}

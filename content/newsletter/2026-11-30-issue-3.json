@@ -1,0 +1,192 @@
+{
+  "number": 3,
+  "slug": "2026-11-30-issue-3",
+  "date": "2026-11-30",
+  "status": "published",
+  "title": "The Bank of England closes its capital review with lower requirements and a roughly 13% benchmark. EU AI Act marking deadline lands on 2 December.",
+  "summary": "The FPC completes its bank capital review, the EU AI Act generative-AI marking deadline arrives on 2 December, and UK Basel 3.1 is 32 days from go-live.",
+  "headline": {
+    "region": "UK",
+    "title": "The Bank of England closes its capital review with lower requirements and a roughly 13% benchmark",
+    "body": [
+      "With the November Financial Stability Report on 26 November, the FPC said it has completed its review of the bank capital framework. The PRA will consult on lower minimum requirements tied to domestic lending, reflecting the 2% neutral countercyclical buffer (held at 2%) and geographic concentration risk.",
+      "The FPC says the cut leaves system-wide requirements for major UK banks consistent with its updated benchmark of around 13%. Taken together, the risk-weighted and leverage proposals lower Tier 1 requirements by roughly 50bp of RWAs in normal times, with larger reductions in stress. The leverage-ratio consultation is expected in early 2027, and progress on a single releasable buffer is due for review in 2027 Q4.",
+      "These are proposals. The author had not read the consultation papers when drafting, so scope and deadlines are unconfirmed."
+    ],
+    "why": "Author's view: run capital plans with about 13% and about 50bp as a sensitivity, not a base case, until the consultation closes. Keep Basel 3.1 delivery on the 1 January 2027 date set in PS1/26; nothing read in the FSR moves it. The FPC and PRA say they will examine why banks hold capital above requirements, so review management buffers.",
+    "sources": [
+      {
+        "label": "Financial Stability Report, Nov 2026 (Bank of England)",
+        "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026"
+      },
+      {
+        "label": "PS1/26 Basel 3.1 final rules (PRA)",
+        "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/january/implementation-of-basel-3-1-final-rules-policy-statement"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "finance-regulation",
+      "title": "Finance regulation",
+      "items": [
+        {
+          "region": "UK",
+          "title": "Securitisation rules finalised (PS21/26)",
+          "body": "Joint PRA and FCA final rules published on 25 November simplify due diligence and transparency, add more flexible risk retention (at least 5% kept) and allow some simple, prudent re-securitisations. The wider re-securitisation ban stays. The effective date was not confirmed when drafting (unverified).",
+          "why": "Originators and investors should re-check due diligence files and retention structures.",
+          "sources": [
+            {
+              "label": "PRA and FCA securitisation reforms, PS21/26 (Bank of England)",
+              "url": "https://www.bankofengland.co.uk/news/2026/november/regulators-implement-growth-friendly-securitisation-reforms"
+            }
+          ]
+        },
+        {
+          "region": "UK",
+          "title": "PRA publishes general insurance stress test results (DyGIST 2026)",
+          "body": "On 23 November the PRA published DyGIST 2026 results. A three-week simulated crisis in May 2026 tested how insurers mobilised resources, updated estimates and made decisions under uncertainty.",
+          "why": "Insurers can benchmark their own crisis data and decision processes against it.",
+          "sources": [
+            {
+              "label": "Financial Stability Report, Nov 2026 (Bank of England)",
+              "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026"
+            }
+          ]
+        },
+        {
+          "region": "Global",
+          "title": "Basel 3.1 tracker: UK dates unchanged",
+          "body": "PS1/26 applies Basel 3.1 from 1 January 2027, with market risk internal models (FRTB-IMA) following on 1 January 2028. No new Basel Committee output was found in the window. Elsewhere: the EBA says its final supervisory reporting ITS follows in December 2026, and the US March 2026 Basel III re-proposal is not confirmed final in what the author found (unverified). The OCC GENIUS Act rule and the Act take effect on 18 January 2027.",
+          "why": "UK go-live is 32 days out. Evidence of capital calculation accuracy is the PRA's stated focus.",
+          "sources": [
+            {
+              "label": "PS1/26 Basel 3.1 final rules (PRA)",
+              "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/january/implementation-of-basel-3-1-final-rules-policy-statement"
+            },
+            {
+              "label": "EBA alert, 6 Nov 2026",
+              "url": "https://www.eba.europa.eu/node/20167/simplenews-preview"
+            },
+            {
+              "label": "OCC Bulletin 2026-50, GENIUS Act final rule",
+              "url": "https://occ.gov/news-issuances/bulletins/2026/bulletin-2026-50.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-regulation",
+      "title": "Global AI regulation",
+      "items": [
+        {
+          "region": "EU",
+          "title": "AI Act: Omnibus dates now bite (Art. 50(2), Reg. (EU) 2026/1744, number unverified)",
+          "body": "Providers of generative AI systems already on the market before 2 August 2026 have until 2 December 2026 to meet the Article 50(2) marking duty. Annex III high-risk systems, which include credit scoring, move to 2 December 2027, and Annex I products to 2 August 2028.",
+          "why": "Any generative tool you ship or white-label needs output marking in two days. Credit-scoring compliance gets another year.",
+          "sources": [
+            {
+              "label": "Digital AI Omnibus deadlines (Cooley)",
+              "url": "https://cdp.cooley.com/digital-ai-omnibus-delays-key-deadlines-introduces-new-rules/"
+            }
+          ]
+        },
+        {
+          "region": "UK",
+          "title": "Frontier AI enters the Financial Stability Report",
+          "body": "The FSR says AI agents and open-weight models have grown more capable and that incidents show agents are hard to control. It points firms to the 19 November joint cyber consultation (CP17/26, GC26/9), which closes on 26 February 2027. The accompanying AI and quantum effective practices are not formally consulted on.",
+          "why": "Agent oversight and AI-enabled cyber testing now sit in operational resilience, not only model risk.",
+          "sources": [
+            {
+              "label": "Financial Stability Report, Nov 2026 (Bank of England)",
+              "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026"
+            },
+            {
+              "label": "CP17/26 and GC26/9 (PRA)",
+              "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/november/cyber-risk-and-resilience-management-consultation-paper"
+            }
+          ]
+        },
+        {
+          "region": "Global",
+          "title": "Other jurisdictions: no new items verified",
+          "body": "Nothing new was verified for the US, Hong Kong, India or Singapore in the window. Status: SR 26-2 (17 April) places generative and agentic AI outside its scope; MAS issued AI risk guidelines on 7 October; the RBI draft model risk guidance dates from 24 June and its final status is unconfirmed (unverified).",
+          "why": "Treat these as background status, not new developments this week.",
+          "sources": [
+            {
+              "label": "Financial Stability Report, Nov 2026 (Bank of England)",
+              "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-fintech",
+      "title": "Global AI and fintech technology",
+      "items": [
+        {
+          "region": "Global",
+          "title": "AI financing becomes a stability topic",
+          "body": "The FSR expects hyperscaler bond issuance above $305bn in 2026, about 8% of global investment-grade issuance, and puts total hyperscaler exposure including off-balance-sheet commitments at just over $4tn. The Nasdaq 100 is down about 13% from its October peak.",
+          "why": "Check counterparty, private credit and data-centre exposures for circular financing.",
+          "sources": [
+            {
+              "label": "Financial Stability Report, Nov 2026 (Bank of England)",
+              "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026"
+            }
+          ]
+        },
+        {
+          "region": "Global",
+          "title": "Quantum-resistant cryptography moves up the agenda",
+          "body": "The FSR tells firms to deploy frontier AI for cyber defence safely and to accelerate long-term preparation for quantum-resistant cryptography.",
+          "why": "Start a cryptographic inventory now. It feeds migration plans and third-party reviews.",
+          "sources": [
+            {
+              "label": "Financial Stability Report, Nov 2026 (Bank of England)",
+              "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026"
+            }
+          ]
+        },
+        {
+          "region": "Global",
+          "title": "Agentic payments testing at scale (earlier, outside the 7-day window)",
+          "body": "Visa's Agentic Ready programme launched in Europe on 17 March with 21 named issuers, including Barclays, HSBC UK and Santander, and expanded to 85+ partners in Asia Pacific and Latin America on 29 April. Separately, HKMA's EnsembleTX 24/7 tokenised deposit settlement was announced on 12 November.",
+          "why": "Dispute, consent and liability rules for agent-initiated payments are still open questions for issuers.",
+          "sources": [
+            {
+              "label": "HKMA and SFC tokenisation seminar, 12 Nov",
+              "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261112-3/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Run capital plans with about 13% and about 50bp as a sensitivity until the PRA consultation closes.",
+    "Keep UK Basel 3.1 delivery on the 1 January 2027 date and review management buffers.",
+    "Check generative systems against the 2 December EU marking date; credit scoring (Annex III) moves to December 2027.",
+    "Start a cryptographic inventory, and add the leverage-ratio change and gilt repo roadmap (H1 2027) to funding and liquidity scenarios."
+  ],
+  "related": [
+    {
+      "label": "What SS1/23 means for LLMs and RAG systems",
+      "href": "/articles/ss1-23-and-llms-what-model-risk-teams-should-do"
+    },
+    {
+      "label": "Human-in-the-loop gates for AI agents in a bank",
+      "href": "/articles/human-in-the-loop-gates-for-ai-agents"
+    },
+    {
+      "label": "AI and financial regulation calendar",
+      "href": "/regulatory-calendar"
+    },
+    {
+      "label": "RegTech and AI Radar",
+      "href": "/radar"
+    }
+  ]
+}
