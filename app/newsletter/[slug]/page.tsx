@@ -91,6 +91,19 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
         </div>
       </section>
 
+      {issue.numbers && issue.numbers.length > 0 && (
+        <section className="pb-6" aria-label="Headline numbers">
+          <div className="mx-auto grid w-full max-w-4xl gap-4 px-6 sm:grid-cols-3">
+            {issue.numbers.map((n) => (
+              <div key={n.value} className="card-glow p-5">
+                <p className="text-3xl font-bold text-primary">{n.value}</p>
+                <p className="mt-2 text-sm leading-relaxed text-secondary/75">{n.label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="pb-6">
         <div className="mx-auto w-full max-w-4xl px-6">
           <article className="card-glow p-7 md:p-9">
@@ -131,6 +144,25 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
           </div>
         </section>
       ))}
+
+      {issue.comingUp && issue.comingUp.length > 0 && (
+        <section id="coming-up" className="scroll-mt-28 py-8">
+          <div className="mx-auto w-full max-w-4xl px-6">
+            <h2 className="text-2xl font-semibold md:text-3xl">Coming up</h2>
+            <ol className="mt-5 space-y-3 border-l border-secondary/20 pl-5">
+              {issue.comingUp.map((c) => (
+                <li key={c.date + c.text.slice(0, 20)} className="text-sm leading-relaxed text-secondary/85">
+                  <span className="font-mono text-xs font-semibold text-heading">{c.date}</span>
+                  <span className="mt-0.5 block">{c.text}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 text-xs text-secondary/70">
+              Full list on the <Link href="/regulatory-calendar" className="text-primary hover:text-heading">regulatory calendar</Link>.
+            </p>
+          </div>
+        </section>
+      )}
 
       <section id="takeaways" className="scroll-mt-28 py-8">
         <div className="mx-auto w-full max-w-4xl px-6">

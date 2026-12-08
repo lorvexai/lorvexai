@@ -14,6 +14,8 @@ export type Issue = {
   headline: { region: string; title: string; body: string[]; why: string; sources: Source[] };
   sections: Section[];
   takeaways: string[];
+  numbers?: { value: string; label: string }[];
+  comingUp?: { date: string; text: string }[];
   related?: { label: string; href: string }[];
 };
 

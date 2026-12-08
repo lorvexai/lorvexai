@@ -219,5 +219,49 @@
       "label": "RegTech and AI Radar",
       "href": "/radar"
     }
+  ],
+  "numbers": [
+    {
+      "value": "10 Dec",
+      "label": "Fed Board open meeting on final US capital rules, with a possible vote."
+    },
+    {
+      "value": "6.00%",
+      "label": "RBI repo rate after a 50bp hike on 4 Dec, reported as the first 50bp rise since Sept 2022."
+    },
+    {
+      "value": "25 days",
+      "label": "To UK Basel 3.1 go-live on 1 Jan 2027."
+    }
+  ],
+  "comingUp": [
+    {
+      "date": "10 Dec 2026",
+      "text": "Fed Board open meeting, 10am ET: possible vote on final capital rules."
+    },
+    {
+      "date": "18 Dec 2026",
+      "text": "RBI publishes MPC minutes."
+    },
+    {
+      "date": "31 Dec 2026",
+      "text": "First reference date for new PRA Pillar 3 disclosures. The Bank of England intends to finalise its systemic stablecoin Code of Practice by year-end."
+    },
+    {
+      "date": "1 Jan 2027",
+      "text": "UK Basel 3.1 and restated CRR rules apply, and PRA reporting changes start."
+    },
+    {
+      "date": "18 Jan 2027",
+      "text": "US GENIUS Act takes effect."
+    },
+    {
+      "date": "3-5 Feb 2027",
+      "text": "Next RBI MPC meeting."
+    },
+    {
+      "date": "16 Feb 2027",
+      "text": "NYDFS AI agents request for information: comments due."
+    }
   ]
 }

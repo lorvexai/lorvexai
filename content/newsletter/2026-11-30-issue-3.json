@@ -188,5 +188,49 @@
       "label": "RegTech and AI Radar",
       "href": "/radar"
     }
+  ],
+  "numbers": [
+    {
+      "value": "~50bp",
+      "label": "Cut to major UK banks' Tier 1 requirement (RWA terms, normal times) from the FPC capital review, 26 Nov."
+    },
+    {
+      "value": "2 Dec",
+      "label": "EU AI Act marking deadline for generative systems already on the market."
+    },
+    {
+      "value": "32 days",
+      "label": "To UK Basel 3.1 go-live on 1 Jan 2027."
+    }
+  ],
+  "comingUp": [
+    {
+      "date": "2 Dec 2026",
+      "text": "EU AI Act Art. 50(2) marking grace period ends for pre-existing generative systems."
+    },
+    {
+      "date": "Dec 2026",
+      "text": "EBA final ITS on supervisory reporting simplification due."
+    },
+    {
+      "date": "23 Dec 2026",
+      "text": "Canada's draft stablecoin regulations: comments due."
+    },
+    {
+      "date": "1 Jan 2027",
+      "text": "UK Basel 3.1 and related PRA rules apply (PS1/26)."
+    },
+    {
+      "date": "8 Jan 2027",
+      "text": "FSB consultation on regulatory and supervisory modernisation principles: responses due."
+    },
+    {
+      "date": "18 Jan 2027",
+      "text": "US GENIUS Act and the OCC final rule take effect."
+    },
+    {
+      "date": "End Jan 2027",
+      "text": "EBA launches the 2027 EU-wide stress test, with a new climate module."
+    }
   ]
 }

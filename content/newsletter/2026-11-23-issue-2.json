@@ -215,5 +215,19 @@
       "label": "RegTech and AI Radar",
       "href": "/radar"
     }
+  ],
+  "numbers": [
+    {
+      "value": "26 Feb",
+      "label": "2027. Joint PRA, Bank of England and FCA cyber consultation closes (CP17/26, GC26/9)."
+    },
+    {
+      "value": "2 Dec",
+      "label": "2026. First new EU AI Act dates under the Digital Omnibus apply."
+    },
+    {
+      "value": "60 days",
+      "label": "FinCEN comment period on the revised customer due diligence rule, from Federal Register publication."
+    }
   ]
 }
