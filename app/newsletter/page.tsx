@@ -106,6 +106,11 @@ export default function NewsletterPage() {
                 </div>
                 <h3 className="mt-4 text-2xl font-semibold leading-snug">{i.title}</h3>
                 <p className="mt-2 max-w-3xl text-sm leading-relaxed text-secondary/75">{i.summary}</p>
+                {i.numbers && i.numbers[0] && (
+                  <p className="mt-3 text-sm text-secondary/80">
+                    <span className="font-bold text-primary">{i.numbers[0].value}</span> {i.numbers[0].label}
+                  </p>
+                )}
                 <p className="mt-3 font-mono text-xs text-secondary/70">
                   {i.sections.reduce((n, sec) => n + sec.items.length, 1)} items · {sourceCount(i)} linked sources
                 </p>
