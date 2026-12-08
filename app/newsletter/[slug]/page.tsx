@@ -78,12 +78,25 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
           </div>
           <h1 className="mt-5 text-3xl font-bold leading-tight md:text-5xl">{issue.title}</h1>
           <p className="mt-4 max-w-2xl text-lg text-secondary/75">{issue.summary}</p>
+          {issue.comingUp && issue.comingUp[0] && (
+            <p className="mt-3 text-sm text-secondary/80">
+              <span className="font-mono text-xs font-semibold uppercase tracking-wide text-primary">Next</span>{" "}
+              <a href="#coming-up" className="hover:text-heading">
+                {issue.comingUp[0].date}: {issue.comingUp[0].text}
+              </a>
+            </p>
+          )}
           <nav className="mt-6 flex flex-wrap gap-2 text-xs" aria-label="In this issue">
             {issue.sections.map((s) => (
               <a key={s.id} href={`#${s.id}`} className="btn-outline !px-4 !py-1.5 text-xs">
                 {s.title}
               </a>
             ))}
+            {issue.comingUp && issue.comingUp.length > 0 && (
+              <a href="#coming-up" className="btn-outline !px-4 !py-1.5 text-xs">
+                Coming up
+              </a>
+            )}
             <a href="#takeaways" className="btn-outline !px-4 !py-1.5 text-xs">
               Practitioner takeaways
             </a>
