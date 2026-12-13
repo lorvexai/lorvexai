@@ -1,0 +1,199 @@
+{
+  "number": 5,
+  "slug": "2026-12-13-issue-5",
+  "date": "2026-12-13",
+  "status": "published",
+  "title": "US capital rules are final. The UK sets a tokenisation roadmap, and model shutdowns arrive in January.",
+  "summary": "Final US capital rules take effect on 1 January 2028, the Bank of England and FCA set out 18 tokenisation commitments, the ECB presses banks on AI and cryptography, and OpenAI lists January model shutdowns.",
+  "headline": {
+    "region": "US",
+    "title": "The Fed, OCC and FDIC finalise the capital rules",
+    "body": [
+      "The three agencies issued final capital rules on 10 December. They take effect on 1 January 2028, with transition periods for certain provisions, and complete the remaining Basel III components. They are broadly similar to the March proposals, with changes aimed mainly at risk sensitivity. The largest, internationally active banks will use one set of risk-based calculations instead of two.",
+      "Banks with $100 billion or more in assets must reflect unrealised gains and losses on certain securities in regulatory capital, with a transition for newly covered banks. A second final rule refines the surcharge for the largest bank holding companies. The agencies expect requirements to fall modestly for large banks and moderately for smaller ones."
+    ],
+    "why": "Author's view: the planning question is now about data and calculations. Map the final text against your March impact runs, list the reporting lines that change, and set it beside UK Basel 3.1, which starts almost a year earlier.",
+    "sources": [
+      {
+        "label": "Joint agency press release, 10 Dec",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "finance-regulation",
+      "title": "Finance regulation",
+      "items": [
+        {
+          "region": "UK",
+          "title": "Tokenisation roadmap for wholesale markets (7 December)",
+          "body": "The FCA and Bank of England set out 18 commitments. They include a permanent regime for issuing and settling tokenised securities by mid-2028 and full integration with central bank money in 2028. Further milestones on prudential treatment, safeguarding, collateral and settlement are promised over the next year.",
+          "why": "Treasury, collateral and reporting teams now have a target period to plan against.",
+          "sources": [
+            {
+              "label": "Bank of England news release",
+              "url": "https://www.bankofengland.co.uk/news/2026/december/fca-and-bank-of-england-set-out-path-to-tranform-uk-wholesale-markets-through-tokenisation"
+            }
+          ]
+        },
+        {
+          "region": "UK",
+          "title": "PRA consults on depositor protection (CP18/26, 8 December)",
+          "body": "The consultation covers FSCS-related rule changes. The PRA proposes they apply from 1 July 2027, and responses are due by 8 March 2027.",
+          "why": "Deposit-takers should check effects on depositor data and FSCS processes early.",
+          "sources": [
+            {
+              "label": "Bank of England: CP18/26",
+              "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/december/depositor-protection-and-further-fscs-related-policy-changes-consultation-paper"
+            }
+          ]
+        },
+        {
+          "region": "EU",
+          "title": "EBA proposes fewer supervisory notifications (8 December)",
+          "body": "In an opinion to the European Commission, the EBA proposes removing a number of notifications that competent authorities must send, where they are obsolete, redundant or add little.",
+          "why": "This is aimed at authorities, not firm reporting, so no change to bank templates should be assumed.",
+          "sources": [
+            {
+              "label": "EBA press release",
+              "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-proposes-simplifying-regulatory-notification-requirements-competent-authorities"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-regulation",
+      "title": "Global AI regulation",
+      "items": [
+        {
+          "region": "EU",
+          "title": "ECB: banks must act on AI and cryptography (9 December)",
+          "body": "Frank Elderson, Vice-Chair of the ECB Supervisory Board, focused his remarks on advances in AI and emerging risks to cryptography. The ECB's summary says banks need sound governance and sustained investment to stay resilient.",
+          "why": "Expect AI and cryptography to come up in operational resilience discussions. Know who owns each.",
+          "sources": [
+            {
+              "label": "ECB speech",
+              "url": "https://www.bankingsupervision.europa.eu/press/speeches/date/2026/html/ssm.sp261209~f9285d8a10.en.html"
+            }
+          ]
+        },
+        {
+          "region": "EU",
+          "title": "EBA data: AI agents are already in most banks",
+          "body": "The EBA's December innovation factsheet reports that 99% of EU/EEA banks use AI, 92% use general purpose AI and 65% use AI agents.",
+          "why": "If agents are this common, inventories and controls should already cover them.",
+          "sources": [
+            {
+              "label": "EBA innovation trends factsheet 2026",
+              "url": "https://www.eba.europa.eu/sites/default/files/2026-12/32cc4974-3358-4712-b2ff-2b6b46565e48/EBA%20innovation%20trends%20factsheet.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-fintech",
+      "title": "Global AI and fintech technology",
+      "items": [
+        {
+          "region": "Global",
+          "title": "OpenAI adds GPT-6.3 Astra and lists January shutdowns",
+          "body": "GPT-6.3 Astra arrived in the API on 11 December. OpenAI also lists 14 January 2027 for the shutdown of several GPT-4o and GPT-4.1 models.",
+          "why": "A shutdown forces a model change. Find every use now and book the re-testing.",
+          "sources": [
+            {
+              "label": "OpenAI changelog",
+              "url": "https://developers.openai.com/api/docs/changelog"
+            },
+            {
+              "label": "OpenAI deprecations",
+              "url": "https://developers.openai.com/api/docs/deprecations"
+            }
+          ]
+        },
+        {
+          "region": "Global",
+          "title": "Claude Platform adds agent controls (9 December)",
+          "body": "Custom tools in Claude Managed Agents now have permission policies: one where the server checks each call and one where a person approves each call. Asynchronous tools also launched for slow tool calls. The drafting assistant for this newsletter is made by Anthropic.",
+          "why": "Check which policy your tools run under, and what stops a long-running call.",
+          "sources": [
+            {
+              "label": "Claude Platform release notes",
+              "url": "https://platform.claude.com/docs/en/release-notes/overview"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Map the final US capital text to your March impact runs and to UK Basel 3.1.",
+    "Search for GPT-4o and GPT-4.1 use, including in supplier products, well before 14 January.",
+    "Confirm that your model inventory covers AI agents and the tools they can call.",
+    "Put 24 December (FCA financial crime guide) and 22 January (SM&CR Phase 2) in the response plan."
+  ],
+  "related": [
+    {
+      "label": "Model Watch: GPT-6.3 Astra and January shutdowns",
+      "href": "/articles/model-watch-2026-12-13-gpt-astra-and-january-retirements"
+    },
+    {
+      "label": "From chatbot to agent, without losing control",
+      "href": "/articles/from-chatbot-to-agent"
+    },
+    {
+      "label": "AI and financial regulation calendar",
+      "href": "/regulatory-calendar"
+    },
+    {
+      "label": "RegTech and AI Radar",
+      "href": "/radar"
+    }
+  ],
+  "numbers": [
+    {
+      "value": "1 Jan 2028",
+      "label": "Effective date of the final US capital rules."
+    },
+    {
+      "value": "65%",
+      "label": "EU/EEA banks using AI agents, per the EBA's 2026 factsheet."
+    },
+    {
+      "value": "19 days",
+      "label": "From this issue to UK Basel 3.1 on 1 January 2027."
+    }
+  ],
+  "comingUp": [
+    {
+      "date": "15 Dec 2026",
+      "text": "OpenAI's listed date for the self-serve fine-tuning API and dashboard shutdown."
+    },
+    {
+      "date": "18 Dec 2026",
+      "text": "RBI publishes MPC minutes."
+    },
+    {
+      "date": "24 Dec 2026",
+      "text": "Comments close on FCA CP26/38, Financial Crime Guide."
+    },
+    {
+      "date": "1 Jan 2027",
+      "text": "UK Basel 3.1 rules take effect."
+    },
+    {
+      "date": "14 Jan 2027",
+      "text": "Listed shutdown of several GPT-4o and GPT-4.1 models."
+    },
+    {
+      "date": "19 Jan 2027",
+      "text": "Comments due on FinCEN's customer due diligence proposal."
+    },
+    {
+      "date": "22 Jan 2027",
+      "text": "SM&CR Phase 2 consultations close."
+    }
+  ]
+}
