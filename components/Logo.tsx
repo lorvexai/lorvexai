@@ -11,7 +11,7 @@ export default function Logo({ className = "" }: { className?: string }) {
         <circle cx="112" cy="140" r="14" fill="#19BDB3" />
       </svg>
       <span className="text-xl font-bold tracking-tight text-heading" style={{ fontFamily: "var(--font-space)" }}>
-        Lorvex<span style={{ color: "#19BDB3" }}>AI</span>
+        Lorvex<span className="text-primary">AI</span>
       </span>
     </span>
   );

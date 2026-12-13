@@ -20,6 +20,8 @@
   --on-primary: #FFFFFF;
   --feature-bg: #EAF3F1;
   --line: #E2DED5;
+  --warn: #9A4A07;
+  --mark: #D3ECE8;
   --body-grad-1: #F9FBFD;
   --body-grad-2: #F5F8FC;
   --body-grad-3: #EEF3F9;
@@ -386,6 +388,8 @@ a.card-glow:hover, a.card-solid:hover, .card-solid.group:hover { border-color: r
     --on-primary: #0B0F1C;
     --feature-bg: #131A2B;
     --line: #263048;
+    --warn: #FBBF24;
+    --mark: #14403C;
     --body-grad-1: #0A0F1C;
     --body-grad-2: #0C1222;
     --body-grad-3: #0E1528;
@@ -416,6 +420,8 @@ a.card-glow:hover, a.card-solid:hover, .card-solid.group:hover { border-color: r
   --on-primary: #0B0F1C;
     --feature-bg: #131A2B;
     --line: #263048;
+    --warn: #FBBF24;
+    --mark: #14403C;
   --body-grad-1: #0A0F1C;
   --body-grad-2: #0C1222;
   --body-grad-3: #0E1528;
@@ -449,3 +455,35 @@ a.card-glow:hover, a.card-solid:hover, .card-solid.group:hover { border-color: r
 
 /* Main is only focusable as the skip-link target; it is not interactive, so no ring around the whole page. */
 #main:focus, #main:focus-visible { outline: none; }
+
+/* Evidence flow: illustrative example on the home page */
+.ev { display: grid; grid-template-columns: 1fr 1fr; position: relative; }
+.ev-input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ev-tab { grid-row: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 8px; text-align: center; cursor: pointer; font-size: 14px; font-weight: 600; color: rgb(var(--color-heading-rgb)); border: 1px solid var(--line); border-bottom: 3px solid var(--line); }
+.ev-input:checked + .ev-tab { border-bottom-color: rgb(var(--color-primary-rgb)); color: rgb(var(--color-primary-rgb)); }
+.ev-input:focus-visible + .ev-tab { outline: 2px solid rgb(var(--color-primary-rgb)); outline-offset: 2px; }
+.ev-panel { grid-row: 2; grid-column: 1 / -1; visibility: hidden; padding-top: 14px; }
+.ev-input-found:checked ~ .ev-found, .ev-input-missing:checked ~ .ev-missing { visibility: visible; }
+.ev-step { position: relative; display: flex; gap: 12px; padding-bottom: 14px; }
+.ev-step:last-child { padding-bottom: 0; }
+.ev-step:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 38px; bottom: 2px; border-left: 2px solid var(--line); }
+.ev-node { display: flex; height: 36px; width: 36px; flex: none; align-items: center; justify-content: center; border: 2px solid rgb(var(--color-heading-rgb)); color: rgb(var(--color-heading-rgb)); }
+.ev-step[data-tone="ok"] .ev-node { border-color: rgb(var(--color-primary-rgb)); color: rgb(var(--color-primary-rgb)); }
+.ev-step[data-tone="ok"]::after { border-color: rgb(var(--color-primary-rgb)); }
+.ev-step[data-tone="warn"] .ev-node { border-color: var(--warn); color: var(--warn); }
+/* Escalation branch: the path leaves the main line and steps to the right */
+.ev-missing .ev-step:nth-child(3)::after { border-left: 2px dashed var(--warn); border-bottom: 2px dashed var(--warn); width: 24px; bottom: -18px; }
+.ev-missing .ev-step:nth-child(4) { margin-left: 44px; }
+.ev mark { background: var(--mark); color: inherit; padding: 0 2px; }
+.prose a.az { display: inline-block; min-width: 28px; min-height: 28px; text-align: center; }
+:root .prose {
+  --tw-prose-body: rgb(var(--color-secondary-rgb));
+  --tw-prose-headings: rgb(var(--color-heading-rgb));
+  --tw-prose-bold: rgb(var(--color-heading-rgb));
+  --tw-prose-lead: rgb(var(--color-secondary-rgb));
+  --tw-prose-code: rgb(var(--color-heading-rgb));
+  --tw-prose-quotes: rgb(var(--color-heading-rgb));
+  --tw-prose-captions: rgb(var(--color-secondary-rgb));
+}
+.prose dt { color: rgb(var(--color-heading-rgb)); }
+.prose dd { color: rgb(var(--color-secondary-rgb)); }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getIssues, formatIssueDate } from "@/utils/newsletter";
 import { getAllPosts } from "@/utils/posts";
+import EvidenceFlow from "@/components/EvidenceFlow";
 import { CALENDAR, CALENDAR_REVIEWED } from "@/utils/calendar";
 import { NEWSLETTER_NAME, NEWSLETTER_URL } from "@/utils/site";
 
@@ -28,13 +29,6 @@ const SITE_JSON_LD = {
     }
   ]
 };
-
-const FLOW = [
-  ["Regulatory question", "Scope and entity"],
-  ["Retrieve rule and evidence", "Only versions in force"],
-  ["Verify evidence", "Does the passage support the claim?"],
-  ["Answer with citations", "A reviewer signs off"]
-];
 
 const WRAP = "mx-auto w-full max-w-6xl px-6";
 const RULE = "border-b border-[var(--line)]";
@@ -83,26 +77,7 @@ export default function HomePage() {
               New here? <Link href="/start-here" className={MORE}>Start here</Link>
             </p>
           </div>
-          <figure aria-label="How a question becomes a cited answer">
-            <ol>
-              {FLOW.map(([title, text], i) => (
-                <li key={title} className="relative mb-4 flex gap-4 rounded border border-[var(--line)] bg-surface p-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center border-2 border-primary text-sm font-semibold text-primary">
-                    {i + 1}
-                  </span>
-                  <span>
-                    <span className="block font-semibold leading-snug text-heading">{title}</span>
-                    <span className="block text-sm text-secondary/75">{text}</span>
-                  </span>
-                  {i < FLOW.length - 1 && <span aria-hidden="true" className="absolute left-[27px] top-full h-4 border-l-2 border-primary" />}
-                </li>
-              ))}
-            </ol>
-            <p className="rounded border-2 border-dashed border-amber-700 p-3 text-sm dark:border-amber-400">
-              <strong className="block text-heading">Not enough evidence at step 3?</strong>
-              Refuse and pass to a person, with the reason logged.
-            </p>
-          </figure>
+          <EvidenceFlow />
         </div>
       </section>
 

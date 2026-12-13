@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
+import { MotifRule } from "@/components/Motif";
 import SubscribeForm from "@/components/SubscribeForm";
 import { NEWSLETTER_NAME } from "@/utils/site";
 import { formatIssueDate, getIssues } from "@/utils/newsletter";
@@ -35,6 +36,7 @@ export default function NewsletterPage() {
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 md:grid-cols-[1.2fr_0.8fr] md:items-start">
           <div>
             <h1 className="max-w-3xl text-4xl font-semibold text-heading md:text-5xl">{NEWSLETTER_NAME}</h1>
+            <div className="mt-4"><MotifRule /></div>
             <p className="mt-4 max-w-2xl text-lg text-secondary/75">
               A short weekly briefing on what PRA, FCA, EBA and Federal Reserve changes mean for AI in financial risk and
               regulatory reporting. Written for risk leaders, regulatory reporting heads and RegTech builders.
