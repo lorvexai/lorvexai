@@ -88,7 +88,7 @@ export default function BooksPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="section pb-8 pt-14 md:pt-20">
+      <section className="section feature-band">
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 md:grid-cols-[1.4fr_0.6fr] md:items-center">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Companion repository and book</p>
@@ -128,7 +128,7 @@ export default function BooksPage() {
             alt="Book cover: AI for Financial Risk, Compliance and Regulatory Reporting"
             width={420}
             height={630}
-            className="float-slow mx-auto w-full max-w-[280px] rounded-lg border border-primary/25 shadow-[0_30px_80px_rgba(var(--shadow-glow-rgb),0.25)] md:max-w-none"
+            className="mx-auto w-full max-w-[240px] md:max-w-none"
           />
         </div>
       </section>

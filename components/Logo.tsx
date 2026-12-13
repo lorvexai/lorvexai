@@ -7,7 +7,7 @@ export default function Logo({ className = "" }: { className?: string }) {
         <rect x="20" y="134" width="84" height="36" fill="var(--logo-ink, #0A1535)" />
         <line x1="66" y1="56" x2="112" y2="138" stroke="var(--logo-ink, #0A1535)" strokeWidth="22" />
         <line x1="112" y1="138" x2="176" y2="30" stroke="#19BDB3" strokeWidth="22" />
-        <circle cx="112" cy="140" r="21" fill="#FFFFFF" />
+        <circle cx="112" cy="140" r="21" fill="rgb(var(--color-background-rgb))" />
         <circle cx="112" cy="140" r="14" fill="#19BDB3" />
       </svg>
       <span className="text-xl font-bold tracking-tight text-heading" style={{ fontFamily: "var(--font-space)" }}>

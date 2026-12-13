@@ -1,68 +1,64 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
 import Logo from "@/components/Logo";
-import { usePathname } from "next/navigation";
+import { NEWSLETTER_URL } from "@/utils/site";
 
 const links = [
-  { href: "/books", label: "Books" },
-  { href: "/articles", label: "Articles" },
-  { href: "/newsletter", label: "Newsletter" },
+  { href: "/articles", label: "Insights" },
+  { href: "/newsletter", label: "RegAI Brief" },
+  { href: "/regulatory-calendar", label: "Regulation" },
+  { href: "/books", label: "Book" },
   { href: "/about", label: "About" }
 ];
 
-
 export default function Header() {
-  const pathname = usePathname();
+  const pathname = usePathname() || "/";
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (menu.current) menu.current.open = false;
+  }, [pathname]);
+
+  const items = (className: string) =>
+    links.map((item) => {
+      const active = pathname.startsWith(item.href);
+      return (
+        <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}
+          className={`${className} ${active ? "font-semibold text-primary" : "text-secondary hover:text-primary"}`}>
+          {item.label}
+        </Link>
+      );
+    });
 
   return (
-    <header className="sticky top-0 z-50 px-3 pt-3 md:px-6">
-      <div className="glass mx-auto w-full max-w-6xl rounded-2xl px-5 py-2.5 shadow-lg shadow-black/10">
-        <div className="flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3 text-heading" aria-label="LorvexAI home">
-            <Logo />
-          </Link>
-
-          <div className="flex items-center gap-2">
-            <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
-              {links.map((item) => {
-                const active = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`min-h-10 rounded-full px-3 py-2 text-sm transition ${
-                      active ? "bg-primary/15 text-heading ring-1 ring-primary/30" : "text-secondary/80 hover:bg-secondary/10 hover:text-heading"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-            <ThemeToggle />
-          </div>
-        </div>
-
-        <nav className="mt-3 grid grid-cols-4 gap-1.5 pb-1 lg:hidden" aria-label="Mobile navigation">
-          {links.map((item) => {
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={`mobile-${item.href}`}
-                href={item.href}
-                className={
-                  active
-                    ? "inline-flex min-h-11 items-center justify-center rounded-full border border-primary/45 bg-primary/20 px-1 text-[13px] font-semibold text-heading"
-                    : "inline-flex min-h-11 items-center justify-center rounded-full border border-secondary/35 bg-background/30 px-1 text-[13px] text-secondary/85"
-                }
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+    <header className="relative z-50 border-b border-[var(--line)]">
+      <div className="mx-auto flex min-h-[68px] w-full max-w-6xl items-center gap-4 px-6">
+        <Link href="/" className="mr-auto flex min-h-11 items-center text-heading" aria-label="LorvexAI home">
+          <Logo />
+        </Link>
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
+          {items("inline-flex min-h-11 items-center text-[15px]")}
         </nav>
+        <ThemeToggle />
+        <div className="hidden lg:block">
+          <a href={NEWSLETTER_URL} target="_blank" rel="noopener noreferrer" className="btn-primary min-h-11 py-2 text-sm">
+            Subscribe
+          </a>
+        </div>
+        <details ref={menu} className="lg:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center rounded border border-[var(--line)] px-4 text-sm font-semibold text-heading">
+            Menu
+          </summary>
+          <nav aria-label="Mobile navigation" className="absolute inset-x-0 top-full flex flex-col border-b border-[var(--line)] bg-surface px-6 py-3">
+            {items("flex min-h-11 items-center")}
+            <a href={NEWSLETTER_URL} target="_blank" rel="noopener noreferrer" className="btn-primary mt-2 min-h-11 text-sm">
+              Subscribe
+            </a>
+          </nav>
+        </details>
       </div>
     </header>
   );
