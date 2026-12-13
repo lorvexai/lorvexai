@@ -1,6 +1,6 @@
 ﻿import "./globals.css";
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Source_Serif_4, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Analytics from "@/components/Analytics";
@@ -10,27 +10,32 @@ const siteUrl =
 const normalizedSiteUrl = siteUrl.replace(/\/$/, "");
 const socialImageUrl = `${normalizedSiteUrl}/og-image.png`;
 
-const inter = Inter({
-  subsets: ["latin"],
+// Fonts are served from the repository, so a build never depends on Google Fonts.
+const inter = localFont({
+  src: "./fonts/inter-latin-wght-normal.woff2",
   variable: "--font-inter",
+  weight: "100 900",
   display: "swap"
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
+const mono = localFont({
+  src: "./fonts/jetbrains-mono-latin-wght-normal.woff2",
   variable: "--font-mono",
+  weight: "100 800",
   display: "swap"
 });
 
-const space = Space_Grotesk({
-  subsets: ["latin"],
+const space = localFont({
+  src: "./fonts/space-grotesk-latin-wght-normal.woff2",
   variable: "--font-space",
+  weight: "300 700",
   display: "swap"
 });
 
-const serif = Source_Serif_4({
-  subsets: ["latin"],
+const serif = localFont({
+  src: "./fonts/source-serif-4-latin-wght-normal.woff2",
   variable: "--font-serif",
+  weight: "200 900",
   display: "swap"
 });
 
