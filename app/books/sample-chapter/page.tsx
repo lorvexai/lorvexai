@@ -196,7 +196,7 @@ export default function SampleChapterPage() {
         <p className="mt-3 text-base leading-relaxed text-secondary/85">
           Every tool an agent can call is classed by what it can break, and the class sets the guardrails.
         </p>
-        <div className="mt-5 overflow-x-auto rounded-xl border border-secondary/15">
+        <div tabIndex={0} role="region" aria-label="Tool risk classes table" className="mt-5 overflow-x-auto rounded-xl border border-secondary/15">
           <table className="w-full min-w-[480px] text-left text-sm">
             <thead className="bg-primary/5 text-heading">
               <tr>

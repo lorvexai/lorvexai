@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { accessibleHtml } from "@/utils/a11y";
 
 const SLUGS = ["glossary", "regulatory-reference", "tech-stack", "model-registry"];
 
@@ -49,11 +50,11 @@ export default function AppendixPage({ params }: { params: { slug: string } }) {
             prose-headings:font-semibold prose-headings:text-heading
             prose-h2:mt-10 prose-h2:text-2xl prose-h3:text-xl
             prose-p:leading-relaxed prose-p:text-secondary/80
-            prose-a:text-primary prose-a:no-underline hover:prose-a:text-heading
+            prose-a:text-primary prose-a:underline prose-a:underline-offset-2 hover:prose-a:text-heading
             prose-strong:text-heading prose-li:text-secondary/80
             prose-th:text-heading prose-td:text-secondary/80
             prose-code:text-primary prose-code:before:content-none prose-code:after:content-none"
-          dangerouslySetInnerHTML={{ __html: a.html }}
+          dangerouslySetInnerHTML={{ __html: accessibleHtml(a.html) }}
         />
         <p className="mt-10 text-xs text-secondary/70">
           Avon and Wessex Bank plc is fictional. This content is educational and is not legal or regulatory advice.

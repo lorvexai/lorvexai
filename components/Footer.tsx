@@ -1,29 +1,47 @@
 import Link from "next/link";
 
-const links = [
-  { href: "/start-here", label: "Start here" },
-  { href: "/corrections", label: "Corrections" },
-  { href: "/contact", label: "Contact" },
-  { href: "/disclaimers", label: "Disclaimer" },
-  { href: "/privacy", label: "Privacy" },
-  { href: "/cookies", label: "Cookies" },
-  { href: "/terms", label: "Terms" }
+const columns: [string, [string, string][]][] = [
+  ["Insights", [["/articles", "All articles"], ["/start-here", "Start here"], ["/newsletter", "RegAI Brief"]]],
+  ["Regulation", [["/regulatory-calendar", "Calendar"], ["/radar", "Radar"], ["/downloads/regulatory-rag-evidence-checklist.pdf", "Evidence checklist"]]],
+  ["Book", [["/books", "About the book"], ["/books/sample-chapter", "Sample chapter"]]],
+  ["About", [["/about", "Author"], ["/contact", "Contact"], ["/corrections", "Corrections"]]]
 ];
 
+const legal: [string, string][] = [["/privacy", "Privacy"], ["/cookies", "Cookies"], ["/disclaimers", "Disclaimer"], ["/terms", "Terms"]];
+
+const linkClass = "inline-flex min-h-9 items-center text-sm text-secondary/80 hover:text-primary";
+
 export default function Footer() {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
   return (
-    <footer className="border-t border-secondary/10 bg-background/60">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-6 py-4 md:flex-row md:items-center md:justify-between">
-        <p className="text-sm text-secondary/70">
-          &copy; {new Date().getFullYear()} Sreedhara Reddy Kotha. All rights reserved.
-        </p>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1">
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} className="inline-flex min-h-11 items-center text-sm text-secondary/80 transition hover:text-heading">
-              {link.label}
-            </Link>
+    <footer className="border-t border-[var(--line)]">
+      <div className="mx-auto w-full max-w-6xl px-6 py-10">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-6 md:grid-cols-4">
+          {columns.map(([title, links]) => (
+            <div key={title}>
+              <p className="text-sm font-semibold text-heading">{title}</p>
+              <ul className="mt-1">
+                {links.map(([href, label]) => (
+                  <li key={href}>
+                    {href.endsWith(".pdf") ? (
+                      <a href={`${base}${href}`} className={linkClass}>{label}</a>
+                    ) : (
+                      <Link href={href} className={linkClass}>{label}</Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </nav>
+        <div className="mt-8 flex flex-wrap gap-x-5">
+          {legal.map(([href, label]) => (
+            <Link key={href} href={href} className={linkClass}>{label}</Link>
+          ))}
+        </div>
+        <p className="mt-3 text-sm text-secondary/70">
+          &copy; {new Date().getFullYear()} Sreedhara Reddy Kotha. Educational content, not legal, regulatory or investment advice.
+        </p>
       </div>
     </footer>
   );

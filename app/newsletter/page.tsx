@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
+import { MotifRule } from "@/components/Motif";
+import SubscribeForm from "@/components/SubscribeForm";
 import { NEWSLETTER_NAME } from "@/utils/site";
 import { formatIssueDate, getIssues } from "@/utils/newsletter";
 
@@ -34,6 +36,7 @@ export default function NewsletterPage() {
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 md:grid-cols-[1.2fr_0.8fr] md:items-start">
           <div>
             <h1 className="max-w-3xl text-4xl font-semibold text-heading md:text-5xl">{NEWSLETTER_NAME}</h1>
+            <div className="mt-4"><MotifRule /></div>
             <p className="mt-4 max-w-2xl text-lg text-secondary/75">
               A short weekly briefing on what PRA, FCA, EBA and Federal Reserve changes mean for AI in financial risk and
               regulatory reporting. Written for risk leaders, regulatory reporting heads and RegTech builders.
@@ -43,18 +46,10 @@ export default function NewsletterPage() {
                 <li key={a} className="chip">{a}</li>
               ))}
             </ul>
-            <p className="mt-7 max-w-xl rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm leading-relaxed text-secondary/85">
-              Email subscriptions are opening soon. Until then, every issue is free to read on this site.
-              {issues[0] && (
-                <>
-                  {" "}
-                  <Link href={`/newsletter/${issues[0].slug}`} className="font-semibold text-primary hover:text-heading">
-                    Read Issue {issues[0].number}
-                  </Link>
-                  .
-                </>
-              )}
-            </p>
+            <div className="mt-7">
+              <SubscribeForm />
+              <p className="mt-2 text-sm text-secondary/70">Free. You confirm your address on Substack, which sends the emails.</p>
+            </div>
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-secondary/75">
               Written by Sreedhara Reddy Kotha, author of the book behind this site, with over 20 years in finance, risk and
               regulatory technology. <Link href="/about" className="font-semibold text-primary hover:text-heading">About the author</Link>

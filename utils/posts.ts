@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import html from "remark-html";
+import { accessibleHtml } from "@/utils/a11y";
 
 const postsDirectory = path.join(process.cwd(), "blog");
 
@@ -66,8 +67,7 @@ export async function getPostContent(slug: string) {
   const fileContents = fs.readFileSync(fullPath, "utf8");
   const { content } = matter(fileContents);
   const processed = await remark().use(remarkGfm).use(html).process(content);
-  return processed
-    .toString()
+  return accessibleHtml(processed.toString())
     .replace(/<p>\[\[diagram:([a-z0-9-]+)\]\]<\/p>/g, '<div data-diagram="$1"></div>');
 }
 

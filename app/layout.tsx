@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Source_Serif_4, Space_Grotesk } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import MobileStickyCTA from "@/components/MobileStickyCTA";
 import Analytics from "@/components/Analytics";
 
 const siteUrl =
@@ -87,11 +86,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="relative pb-20 md:pb-0">
+      <body className="relative">
         <a href="#main" className="sr-only-focusable focus:fixed rounded-md bg-primary px-4 py-2 text-[var(--on-primary)]" style={{ left: 8, top: 8, zIndex: 100 }}>Skip to content</a>
         <Header />
         <main id="main" tabIndex={-1}>{children}</main>
-        <MobileStickyCTA />
         {/* Ask launcher hidden until the RAG integration is finished */}
         <Footer />
         <Analytics />

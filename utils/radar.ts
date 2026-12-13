@@ -75,7 +75,7 @@ export const RADAR: RadarItem[] = [
     status: "Watch",
     title: "US bank capital rules",
     summary:
-      "The final Basel III capital rule was submitted for White House review in November 2026. There is no published timeline for completing the review.",
-    sources: [{ label: "reginfo.gov review listing (record fields may not display)", url: "https://www.reginfo.gov/public/do/eoDetails?rrid=1599615" }]
+      "The Federal Reserve, OCC and FDIC issued final capital rules on 10 December 2026, completing the remaining Basel III components. They take effect on 1 January 2028, with transition periods for certain provisions. This entry was updated on 13 December 2026.",
+    sources: [{ label: "Federal Reserve press release", url: "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm" }]
   }
 ];

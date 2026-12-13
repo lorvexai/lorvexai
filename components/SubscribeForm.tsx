@@ -43,7 +43,7 @@ export default function SubscribeForm({ id = "subscribe-email" }: { id?: string 
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="you@company.com"
-        className="min-h-11 flex-1 rounded-full border border-secondary/30 bg-background/60 px-5 text-base text-heading placeholder-secondary/65 outline-none focus:border-primary"
+        className="min-h-11 flex-1 rounded border border-[#8A8578] bg-surface px-5 text-base text-heading placeholder-secondary/65 outline-none focus:border-primary"
       />
       <button type="submit" className="btn-primary min-h-11 text-sm">
         Subscribe

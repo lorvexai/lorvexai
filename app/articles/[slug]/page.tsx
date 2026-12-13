@@ -222,7 +222,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
               prose-h1:text-3xl prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-headings:scroll-mt-28
               prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
               prose-p:text-secondary/80 prose-p:leading-relaxed
-              prose-a:text-primary prose-a:no-underline hover:prose-a:text-heading
+              prose-a:text-primary prose-a:underline prose-a:underline-offset-2 hover:prose-a:text-heading
               prose-strong:text-heading
               prose-li:text-secondary/80
               prose-code:text-primary prose-code:bg-primary/10 prose-code:rounded prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm prose-code:before:content-none prose-code:after:content-none

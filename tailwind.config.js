@@ -1,5 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: ["variant", [
+    "@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) & }",
+    ":root[data-theme='dark'] &"
+  ]],
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
