@@ -31,23 +31,25 @@ export default function SubscribeForm({ id = "subscribe-email" }: { id?: string 
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex w-full max-w-md flex-col gap-3 sm:flex-row">
-      <label htmlFor={id} className="sr-only">
+    <form onSubmit={onSubmit} className="w-full max-w-md">
+      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-heading">
         Email address
       </label>
-      <input
-        id={id}
-        type="email"
-        required
-        autoComplete="email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        placeholder="you@company.com"
-        className="min-h-11 flex-1 rounded-full border border-secondary/30 bg-background/60 px-5 text-base text-heading placeholder-secondary/65 outline-none focus:border-primary"
-      />
-      <button type="submit" className="btn-primary min-h-11 text-sm">
-        Subscribe
-      </button>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <input
+          id={id}
+          type="email"
+          required
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="you@company.com"
+          className="min-h-11 flex-1 rounded-full border border-secondary/30 bg-background/60 px-5 text-base text-heading placeholder:text-secondary/70 outline-none focus:border-primary"
+        />
+        <button type="submit" className="btn-primary min-h-11 text-sm">
+          Subscribe
+        </button>
+      </div>
     </form>
   );
 }
