@@ -94,7 +94,7 @@ function Buy() {
 export default function SampleChapterPage() {
   return (
     <section className="section pt-14 md:pt-20">
-      <div className="mx-auto w-full max-w-3xl px-6">
+      <div className="page-reading">
         <Link href="/books" className="inline-flex items-center gap-2 text-sm text-primary hover:text-heading">
           <ArrowLeft size={14} aria-hidden="true" />
           Back to the book

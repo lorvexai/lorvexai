@@ -105,7 +105,7 @@ export default function FeaturedInsights({ posts }: { posts: InsightPost[] }) {
 
   return (
     <section className="section">
-      <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="page-wide">
         {/* Section header */}
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>

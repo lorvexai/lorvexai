@@ -67,7 +67,7 @@ export default function CorrectionsPage() {
   return (
     <section className="section pt-12 md:pt-16">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", name: "Corrections and updates", url: "https://lorvexai.com/corrections/" }} />
-      <div className="mx-auto w-full max-w-3xl px-6">
+      <div className="page-reading">
         <h1 className="text-4xl font-bold text-heading md:text-5xl">Corrections and updates</h1>
         <p className="mt-5 text-lg leading-relaxed text-secondary/85">
           When a published article or briefing changes in a way that matters, it is recorded here. If you spot an error,

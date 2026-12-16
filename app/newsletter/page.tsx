@@ -31,7 +31,7 @@ export default function NewsletterPage() {
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: NEWSLETTER_NAME, url: "https://lorvexai.com/newsletter/", description: "A weekly briefing on AI and financial regulation." }} />
       <section className="section pb-8 pt-14 md:pt-20">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 md:grid-cols-[1.2fr_0.8fr] md:items-start">
+        <div className="page-wide grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-start">
           <div>
             <h1 className="max-w-3xl text-4xl font-semibold text-heading md:text-5xl">{NEWSLETTER_NAME}</h1>
             <p className="mt-4 max-w-2xl text-lg text-secondary/75">
@@ -89,7 +89,7 @@ export default function NewsletterPage() {
       </section>
 
       <section className="section pt-4">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <h2 className="text-2xl font-semibold text-heading">All issues</h2>
           <div className="mt-6 grid gap-5">
             {issues.map((i) => (
@@ -119,7 +119,7 @@ export default function NewsletterPage() {
       </section>
 
       <section className="section pt-4">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <h2 className="text-2xl font-semibold text-heading">What is in each issue</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {FORMAT.map(([title, text]) => (

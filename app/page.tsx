@@ -17,7 +17,7 @@ const SITE_JSON_LD = {
       "@type": "WebSite",
       name: "LorvexAI",
       url: "https://lorvexai.com/",
-      description: "Books, articles and a weekly briefing on governed AI for banking, finance and risk."
+      description: "Books, articles and a weekly briefing on governed AI for banking, risk and regulatory reporting."
     },
     {
       "@type": "Person",
@@ -41,19 +41,19 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }} />
       <section className="relative overflow-hidden">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 pb-10 pt-12 md:grid-cols-[1.1fr_0.9fr] md:items-center md:pb-14 md:pt-16">
+        <div className="page-wide grid gap-10 pb-10 pt-12 md:grid-cols-[1.1fr_0.9fr] md:items-center md:pb-14 md:pt-16">
           <div>
             <p className="chip">
               <Sparkles size={13} aria-hidden="true" />
-              Governed AI for banking, finance and risk
+              Governed AI for banking, risk and regulatory reporting
             </p>
             <h1 className="mt-5 max-w-3xl text-5xl font-bold leading-[1.03] md:text-6xl">
               <span className="text-heading">AI you can govern, audit and defend.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-secondary/85">
-              Follow a fictional UK bank as it builds a regulatory AI assistant. Explore the architecture, controls and audit
-              evidence behind each design decision, and read a weekly briefing on the regulatory changes that matter to
-              banking teams.
+              For model risk, compliance and regulatory reporting teams in banking. Follow a fictional UK bank as it builds a
+              regulatory AI assistant, explore the architecture, controls and audit evidence behind each design decision, and
+              read a weekly briefing on the regulatory changes that matter.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href={`/articles/${seriesParts[0]?.slug ?? ""}`} className="btn-primary min-h-11 text-sm">
@@ -87,7 +87,7 @@ export default function HomePage() {
       </section>
 
       <section className="section py-8 md:py-10">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-primary">The AWB Build</p>
@@ -121,7 +121,7 @@ export default function HomePage() {
       </section>
 
       <section className="section py-8 md:py-10">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <div className="card-glow grid gap-8 border-primary/30 bg-primary/5 p-8 md:grid-cols-[1.3fr_0.7fr] md:items-center">
             <div>
               <p className="chip">
@@ -152,10 +152,11 @@ export default function HomePage() {
       </section>
 
       <section className="section py-8 md:py-10">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <h2 className="text-3xl font-semibold text-heading">Practitioner resources</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {[
+              ["/toolkit", "AI governance toolkit", "Three free Excel templates with sample rows for a fictional bank: model inventory, risk tiering and vendor changes.", "Download the Excel templates"],
               ["/downloads/regulatory-rag-evidence-checklist.pdf", "RAG evidence checklist", "A one-page PDF of what validators and auditors ask for.", "Download the evidence checklist"],
               ["/regulatory-calendar", "Regulatory calendar", "EU, UK and US dates for AI and financial regulation, each with a source.", "Check upcoming deadlines"],
               ["/radar", "RegTech and AI Radar", "What is live, being built and worth watching, with no vendor rankings.", "Explore the Radar"],
@@ -174,7 +175,7 @@ export default function HomePage() {
       </section>
 
       <section className="section py-8 md:py-10">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-8 px-6 md:grid-cols-[200px_1fr]">
+        <div className="page-wide grid items-center gap-8 md:grid-cols-[200px_1fr]">
           <Link href="/books" className="mx-auto block w-40 md:w-full">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -208,7 +209,7 @@ export default function HomePage() {
       </section>
 
       <section className="section py-8 md:py-10">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 md:flex-row md:items-center md:justify-between">
+        <div className="page-wide flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-lg font-semibold text-heading">Written by Sreedhara Reddy Kotha</p>
             <p className="mt-1 max-w-2xl text-base leading-relaxed text-secondary/80">

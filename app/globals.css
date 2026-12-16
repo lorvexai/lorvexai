@@ -112,6 +112,17 @@ h1 { letter-spacing: -0.035em; }
   @apply relative py-11 md:py-16;
 }
 
+/* Page containers. Use these instead of repeating max-w classes so every page
+   starts at the same left edge. page-wide: hubs and landing pages (matches the
+   header). page-reading: single-column reading pages (articles, issues, legal). */
+.page-wide {
+  @apply mx-auto w-full max-w-6xl px-6;
+}
+
+.page-reading {
+  @apply mx-auto w-full max-w-4xl px-6;
+}
+
 .glass {
   background: var(--glass-bg);
   border: 1px solid var(--hairline);

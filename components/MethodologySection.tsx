@@ -42,7 +42,7 @@ const phases = [
 export default function MethodologySection() {
   return (
     <section className="section">
-      <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="page-wide">
         <p className="mb-3 text-xs uppercase tracking-[0.14em] text-secondary/70">
           Methodology
         </p>

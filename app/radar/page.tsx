@@ -35,7 +35,7 @@ export default function RadarPage() {
           description: "Status of AI and RegTech developments relevant to banks."
         }}
       />
-      <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="page-wide">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Last updated {RADAR_UPDATED}</p>
         <h1 className="mt-3 text-4xl font-bold text-heading md:text-5xl">RegTech and AI Radar</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-secondary/85">

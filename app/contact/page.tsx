@@ -47,7 +47,7 @@ export default function ContactPage() {
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact LorvexAI", url: "https://lorvexai.com/contact/" }} />
       <section className="section pb-6 pt-14 md:pt-20">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <div className="glass rounded-lg border border-primary/30 p-8 md:p-12">
             <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr]">
               <div>
@@ -102,7 +102,7 @@ export default function ContactPage() {
       </section>
 
       <section id="form" className="section pt-4">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <div className="grid gap-10 md:grid-cols-[1.35fr_0.65fr]">
             <div className="glass rounded-lg border border-secondary/20 p-8">
               <p className="mb-1 font-mono text-xs uppercase tracking-[0.14em] text-primary">Contact Form</p>

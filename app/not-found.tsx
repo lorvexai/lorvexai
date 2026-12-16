@@ -4,7 +4,7 @@ import { ArrowRight, Home, BookOpen } from "lucide-react";
 export default function NotFound() {
   return (
     <section className="section flex min-h-[70vh] items-center">
-      <div className="mx-auto w-full max-w-3xl px-6 text-center">
+      <div className="page-reading text-center">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">404</p>
         <h1 className="mt-4 text-4xl font-semibold text-heading md:text-5xl">
           Page not found

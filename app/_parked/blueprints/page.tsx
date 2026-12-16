@@ -66,7 +66,7 @@ export default function BlueprintsPage() {
       <MermaidRenderer refreshKey={selected} />
 
       <section className="section pb-10 pt-14 md:pt-20">
-        <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="page-wide">
           <div className="glass rounded-lg border border-primary/30 p-8 md:p-12">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Blueprints</p>
             <h1 className="mt-3 text-4xl font-semibold md:text-5xl">
