@@ -8,7 +8,7 @@ export type CalendarEntry = {
   source: { label: string; url: string };
 };
 
-export const CALENDAR_REVIEWED = "13 December 2026";
+export const CALENDAR_REVIEWED = "23 December 2026";
 
 export const CALENDAR: CalendarEntry[] = [
   {
@@ -26,9 +26,9 @@ export const CALENDAR: CalendarEntry[] = [
   {
     date: "1 January 2027", sort: "2027-01-01", area: "US, Colorado",
     status: "Final",
-    text: "SB 26-189 on automated decision-making technology takes effect.",
-    note: "One law-firm note says pending litigation could delay it.",
-    source: { label: "Holland & Knight", url: "https://www.hklaw.com/en/insights/publications/2026/05/colorado-governor-signs-sb-189" }
+    text: "Key duties under SB 26-189 on automated decision-making technology begin, including developer documentation.",
+    note: "The act was signed on 14 May 2026. One law-firm note says pending litigation could delay these dates; this is not confirmed on an official page.",
+    source: { label: "Colorado General Assembly: SB26-189", url: "https://leg.colorado.gov/bills/sb26-189" }
   },
   {
     date: "19 January 2027", sort: "2027-01-19", area: "US, FinCEN",
@@ -43,6 +43,18 @@ export const CALENDAR: CalendarEntry[] = [
     source: { label: "Bank of England: CP14/26", url: "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/october/review-of-the-smcr-phase-two-consultation-paper" }
   },
   {
+    date: "1 February 2027", sort: "2027-02-01", area: "EU, EBA",
+    status: "Consultation",
+    text: "Feedback due on technical package v4.4 for the revised supervisory reporting framework.",
+    source: { label: "EBA press release, 18 December 2026", url: "https://www.eba.europa.eu/publications-and-media/press-releases/eba-delivers-simpler-smarter-and-more-proportionate-reporting-requirements" }
+  },
+  {
+    date: "16 February 2027", sort: "2027-02-16", area: "US, New York DFS",
+    status: "Consultation",
+    text: "Responses due on the request for information on consumer-facing agentic AI.",
+    source: { label: "NYDFS industry letter, 3 December 2026", url: "https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI" }
+  },
+  {
     date: "18 February 2027", sort: "2027-02-18", area: "UK, PRA",
     status: "Consultation",
     text: "Responses due on CP16/26, proposed changes to the PRA's O-SII buffer statement of policy.",
@@ -55,6 +67,18 @@ export const CALENDAR: CalendarEntry[] = [
     source: { label: "Bank of England: CP17/26", url: "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/november/cyber-risk-and-resilience-management-consultation-paper" }
   },
   {
+    date: "19 March 2027", sort: "2027-03-19", area: "EU, AMLA",
+    status: "Consultation",
+    text: "Responses due, by 23:59 CET, on the draft guidelines on money laundering and terrorist financing risk factors.",
+    source: { label: "AMLA consultation", url: "https://www.amla.europa.eu/policy/public-consultations/consultation-draft-guidelines-risk-factors_en" }
+  },
+  {
+    date: "First half of 2027", sort: "2027-06-30", area: "EU, Commission",
+    status: "Expected",
+    text: "Commission expected to adopt the revised supervisory reporting ITS. First revised reference date is 31 December 2027.",
+    source: { label: "EBA press release, 18 December 2026", url: "https://www.eba.europa.eu/publications-and-media/press-releases/eba-delivers-simpler-smarter-and-more-proportionate-reporting-requirements" }
+  },
+  {
     date: "First half of 2027", sort: "2027-06-30", area: "UK, FCA",
     status: "Expected",
     text: "Final cyber risk and resilience guidance expected, as a joint PRA and Bank of England supervisory statement and FCA finalised guidance.",
@@ -64,7 +88,7 @@ export const CALENDAR: CalendarEntry[] = [
     date: "2 December 2027", sort: "2027-12-02", area: "EU AI Act",
     status: "Final",
     text: "Obligations for high-risk AI systems listed in Annex III apply.",
-    source: { label: "EUR-Lex: Regulation (EU) 2026/1744", url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng" }
+    source: { label: "EUR-Lex: Regulation (EU) 2026/1744", url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/xhtml" }
   },
   {
     date: "1 January 2028", sort: "2028-01-01", area: "US, Fed, OCC and FDIC",
@@ -76,6 +100,6 @@ export const CALENDAR: CalendarEntry[] = [
     date: "2 August 2028", sort: "2028-08-02", area: "EU AI Act",
     status: "Final",
     text: "Obligations for high-risk AI systems covered by the sectoral legislation in Annex I apply.",
-    source: { label: "EUR-Lex: Regulation (EU) 2026/1744", url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng" }
+    source: { label: "EUR-Lex: Regulation (EU) 2026/1744", url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/xhtml" }
   }
 ];
