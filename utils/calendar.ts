@@ -26,9 +26,9 @@ export const CALENDAR: CalendarEntry[] = [
   {
     date: "1 January 2027", sort: "2027-01-01", area: "US, Colorado",
     status: "Final",
-    text: "Key duties under SB 26-189 on automated decision-making technology begin, including developer documentation.",
-    note: "The act was signed on 14 May 2026. One law-firm note says pending litigation could delay these dates; this is not confirmed on an official page.",
-    source: { label: "Colorado General Assembly: SB26-189", url: "https://leg.colorado.gov/bills/sb26-189" }
+    text: "SB 26-189 on automated decision-making technology takes effect.",
+    note: "The Attorney General's page states no delay. One law-firm note says pending litigation could delay it.",
+    source: { label: "Colorado Attorney General", url: "https://coag.gov/resources/ai/" }
   },
   {
     date: "19 January 2027", sort: "2027-01-19", area: "US, FinCEN",
