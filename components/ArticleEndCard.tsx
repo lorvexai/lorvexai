@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BOOK_KINDLE_URL, BOOK_PAPERBACK_URL, NEWSLETTER_NAME, NEWSLETTER_URL } from "@/utils/site";
+import { BOOK_LEANPUB_URL, BOOK_PAPERBACK_URL, NEWSLETTER_NAME, NEWSLETTER_URL } from "@/utils/site";
 
 /** End-of-article prompts: the book first, then the newsletter. Shown on every article. */
 export default function ArticleEndCard() {
@@ -18,8 +18,8 @@ export default function ArticleEndCard() {
             <a href={BOOK_PAPERBACK_URL} target="_blank" rel="noopener noreferrer" className="btn-primary min-h-11 text-sm">
               Paperback
             </a>
-            <a href={BOOK_KINDLE_URL} target="_blank" rel="noopener noreferrer" className="btn-outline min-h-11 text-sm">
-              Kindle
+            <a href={BOOK_LEANPUB_URL} target="_blank" rel="noopener noreferrer" className="btn-outline min-h-11 text-sm">
+              Leanpub (PDF)
             </a>
             <Link href="/books/sample-chapter" className="btn-outline min-h-11 text-sm">
               Read a sample chapter

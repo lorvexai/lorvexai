@@ -4,6 +4,7 @@ export const NEWSLETTER_URL: string = process.env.NEXT_PUBLIC_NEWSLETTER_URL || 
 export const NEWSLETTER_NAME = "RegAI Brief";
 export const BOOK_PAPERBACK_URL = "https://www.amazon.co.uk/dp/B0HBR8JG9V";
 export const BOOK_KINDLE_URL = "https://www.amazon.co.uk/dp/B0HD2KSJJB";
+export const BOOK_LEANPUB_URL = "https://leanpub.com/aibankingriskplatform";
 
 // Cloudflare Web Analytics (cookieless). Paste the site token from Cloudflare dashboard > Analytics & Logs > Web Analytics,
 // or set NEXT_PUBLIC_CF_ANALYTICS_TOKEN at build time. While empty, no analytics script is loaded.
