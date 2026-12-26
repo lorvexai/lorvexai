@@ -8,6 +8,7 @@ import DiagramMounter from "@/components/DiagramMounter";
 import BlogCard from "@/components/BlogCard";
 import ReadingProgress from "@/components/ReadingProgress";
 import { NEWSLETTER_NAME } from "@/utils/site";
+import ArticleEndCard from "@/components/ArticleEndCard";
 import { ArrowLeft, Calendar, Clock, Tag, Linkedin } from "lucide-react";
 
 const siteUrl =
@@ -299,6 +300,8 @@ export default async function BlogPost({ params }: { params: { slug: string } })
               </>
             );
           })()}
+
+          <ArticleEndCard />
 
           <p className="mt-10 text-xs leading-relaxed text-secondary/70" id="how-to-cite">
             How to cite: Kotha, S. R. ({post.publishedAt.slice(0, 4)}). {post.title}. LorvexAI. {normalizedSiteUrl}/articles/{params.slug}/
