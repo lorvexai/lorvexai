@@ -1,0 +1,294 @@
+{
+  "number": 6,
+  "slug": "2026-12-21-issue-6",
+  "date": "2026-12-21",
+  "status": "published",
+  "title": "The EBA proposes a net 53% cut in reporting data points. UK Basel 3.1 goes live on 1 January, and HSBC closes its channels to outside AI agents.",
+  "summary": "The EBA proposes a net 53% cut in supervisory reporting data points, AMLA consults on risk-factor guidelines, the OCC opens GENIUS Act applications, NYDFS asks how consumer AI agents should be controlled, and HSBC does not permit third-party AI agents to access accounts or transact.",
+  "headline": {
+    "region": "EU",
+    "title": "The EBA sends Brussels a leaner supervisory reporting rulebook",
+    "body": [
+      "The EBA has finalised proposals to revise the supervisory reporting ITS, Implementing Regulation (EU) 2024/3117. It reports a net 53% cut in data points, fewer templates, changed frequencies and more proportionality for small, non-complex banks. Stress test and supervisory benchmarking collections would fold into the main framework, and national add-ons would be harmonised.",
+      "Cuts are not even. Stress test data points fall 55% and benchmarking volume about 65%, mainly credit risk and IFRS 9. The package has ten sections, including liquidity, asset encumbrance, FRTB market risk, operational risk losses, own funds and ESG. The Commission is expected to adopt in the first half of 2027. Feedback on technical package v4.4 is due 1 February 2027."
+    ],
+    "why": "Author's view: map every live return and internal extract to the ten sections and mark what shrinks, what moves and what stays. Plan to 31 December 2027 for the first revised reference date and 31 December 2028 for liquidity, encumbrance, benchmarking and ESG. Switch nothing off yet, because nothing changes until the Commission adopts.",
+    "sources": [
+      {
+        "label": "EBA press release, 18 Dec",
+        "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-delivers-simpler-smarter-and-more-proportionate-reporting-requirements"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "finance-regulation",
+      "title": "Finance regulation",
+      "items": [
+        {
+          "region": "EU",
+          "title": "EBA proposes targeted simplifications to remuneration rules (17 December)",
+          "body": "The EBA proposes changes in five areas: harmonised deferral and pay-out in instruments, recalibrated derogation thresholds, a recalibrated bonus cap, simpler identification of material risk takers and lighter notifications. The press release gives no cap figures.",
+          "why": "HR, risk and reporting teams share this data. Expect fewer high-earner returns if adopted.",
+          "sources": [
+            {
+              "label": "EBA press release, 17 Dec",
+              "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-proposes-targeted-simplifications-eu-remuneration-rules"
+            }
+          ]
+        },
+        {
+          "region": "EU",
+          "title": "AMLA consults on risk-factor guidelines (opened 18 December)",
+          "body": "Draft guidelines under Regulation (EU) 2024/1624 cover risk factors, politically exposed persons, crypto-asset services and suspicious activity indicators. The public hearing is on 5 February 2027 (09:30 to 12:30 CET). Responses are due by 19 March 2027, 23:59 CET.",
+          "why": "Your monitoring scenarios and risk assessment will be read against these indicators.",
+          "sources": [
+            {
+              "label": "AMLA consultation",
+              "url": "https://www.amla.europa.eu/policy/public-consultations/consultation-draft-guidelines-risk-factors_en"
+            }
+          ]
+        },
+        {
+          "region": "EU",
+          "title": "Eurosystem backs macroprudential reform (16 December)",
+          "body": "The ECB Governing Council approved a Eurosystem position paper on reforming the macroprudential framework and coordinating capital requirements. The ECB says it will publish the paper shortly. It had not been seen at the time of writing. The ECB also reports that, for significant institutions, it intends to comply by 1 January 2027 with the revised EBA SREP guidelines (EBA/GL/2026/06).",
+          "why": "Buffer design is in play. Read the paper when it lands.",
+          "sources": [
+            {
+              "label": "ECB Governing Council decisions",
+              "url": "https://www.ecb.europa.eu/press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html"
+            }
+          ]
+        },
+        {
+          "region": "EU",
+          "title": "SFDR 2.0 compromise text reported agreed (unconfirmed)",
+          "body": "Member state representatives are reported to have agreed the final compromise text. Parliament still has to adopt its position in that wording. I could not confirm the application date or open a primary source.",
+          "why": "Do not rebuild product disclosures until the date is clear.",
+          "sources": [
+            {
+              "label": "Regulation Tomorrow (secondary)",
+              "url": "https://www.regulationtomorrow.com/2026/12/final-compromise-text-of-proposed-sfdr-2-0/"
+            }
+          ]
+        },
+        {
+          "region": "UK",
+          "title": "JMLSG opens an AML guidance consultation",
+          "body": "The consultation page lists three documents: paragraphs 5.3.29 to 5.3.53B, a Direct2Fund extract of Part II Sector 8 and a crypto extract of Part II Sector 22. Responses must arrive by 26 February 2027. The substance of the changes has not been reviewed here.",
+          "why": "Check whether the changes touch your onboarding or crypto-related controls.",
+          "sources": [
+            {
+              "label": "JMLSG consultation",
+              "url": "https://www.jmlsg.org.uk/consultations/jmlsg-consultation-december-2026/"
+            }
+          ]
+        },
+        {
+          "region": "US",
+          "title": "Fed proposes to index more than 20 fixed-dollar thresholds (17 December)",
+          "body": "The proposal would update more than 20 dollar thresholds in Fed regulations and adjust them every five years. Comments are due 60 days after Federal Register publication, which has not been confirmed.",
+          "why": "Threshold-driven obligations, from reporting to planning, could move.",
+          "sources": [
+            {
+              "label": "Federal Reserve press release",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm"
+            }
+          ]
+        },
+        {
+          "region": "US",
+          "title": "GENIUS Act: the OCC is taking stablecoin issuer applications (14 December)",
+          "body": "OCC Bulletin 2026-65 says the OCC is now accepting applications and waiver requests. It gives 18 January 2027 as the date the Prior Approval Requirement begins. Law-firm trackers also report an FDIC final rule dated 10 December. That could not be found on an FDIC page, so treat it as unconfirmed.",
+          "why": "Stablecoin issuer and partner timelines now have dates.",
+          "sources": [
+            {
+              "label": "OCC Bulletin 2026-65",
+              "url": "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-65.html"
+            }
+          ]
+        },
+        {
+          "region": "HK, IN, Basel Committee",
+          "title": "Not covered this week",
+          "body": "No new HKMA, SFC, RBI, SEBI, IFSCA or Basel Committee item was verified in the window. UK Basel 3.1 goes live on 1 January 2027 and FRTB-IMA follows on 1 January 2028.",
+          "why": "Silence is not a clean bill. Check the regulator feeds yourself.",
+          "sources": [
+            {
+              "label": "Bank of England PS1/26",
+              "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/january/implementation-of-the-basel-3-1-final-rules-policy-statement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-regulation",
+      "title": "Global AI regulation",
+      "items": [
+        {
+          "region": "US",
+          "title": "New York DFS asks how consumer AI agents should be controlled (3 December)",
+          "body": "The industry letter poses 26 questions on consumer-facing agentic AI: use, data and training, agent actions and controls, and cybersecurity. Responses are due by 16 February 2027.",
+          "why": "An early state view on delegated authority. Worth answering if you build or host agents.",
+          "sources": [
+            {
+              "label": "NYDFS industry letter",
+              "url": "https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-Request-for-Information-Regarding-Consumer-Facing-Agentic-AI"
+            }
+          ]
+        },
+        {
+          "region": "UK",
+          "title": "Bank of England AI Consortium report (3 December)",
+          "body": "Members suggest governing material GenAI as an AI model system, with dynamic inventories, defined failure triggers, action limits and tested fallbacks, and mapping provider concentration. The report says it should not be taken as Bank or FCA policy, guidance or future regulatory intent.",
+          "why": "A practical checklist that pairs with SS1/23, though it is not guidance.",
+          "sources": [
+            {
+              "label": "Bank of England AI Consortium report",
+              "url": "https://www.bankofengland.co.uk/report/2026/artificial-intelligence-consortium-report-2026"
+            }
+          ]
+        },
+        {
+          "region": "EU, HK, IN, SG",
+          "title": "Not covered this week",
+          "body": "No new EU AI Act, HKMA, RBI or MAS item was verified in the window.",
+          "why": "Keep classification and inventory work moving without waiting for news.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "ai-fintech",
+      "title": "Global AI and fintech technology",
+      "items": [
+        {
+          "region": "UK",
+          "title": "HSBC does not permit third-party AI agents to access accounts or transact (16 December)",
+          "body": "The bank says it does not permit third-party AI agents to access customers' accounts or transact. Trade press reports further detail, which was not confirmed on the bank's page.",
+          "why": "Your banking terms need a stance on delegated agents before customers ask.",
+          "sources": [
+            {
+              "label": "HSBC",
+              "url": "https://www.hsbc.com/ai-agents"
+            }
+          ]
+        },
+        {
+          "region": "Open access",
+          "title": "Wise opens a read-only server for AI assistants (17 December, trade press)",
+          "body": "Customers can reportedly link Wise to ChatGPT and Claude to check balances, track transfers and get quotes, while creating recipients, funding or cancelling transfers stays in Wise's own app. Wise's own page was not opened.",
+          "why": "A concrete pattern: assistants can read, humans authorise.",
+          "sources": [
+            {
+              "label": "The Paypers (secondary)",
+              "url": "https://thepaypers.com/fintech/news/wise-launches-mcp-server-to-connect-accounts-with-chatgpt-and-claude"
+            }
+          ]
+        },
+        {
+          "region": "US",
+          "title": "SEC staff clear a tokenised share class of an ETF (15 December)",
+          "body": "Staff would not recommend enforcement if WisdomTree 500 Digital ETF tokenised shares trade as described, including on tokenised venues under the Commission's Innovation Exemption dated 17 September 2026. Staff view only, with no legal force.",
+          "why": "Custody, reconciliation and reporting for dual-format shares become real work.",
+          "sources": [
+            {
+              "label": "SEC staff letter",
+              "url": "https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters/division-investment-management-staff-no-action-interpretive-letters/wt-tok-etf-response-121526"
+            }
+          ]
+        },
+        {
+          "region": "US",
+          "title": "SEC staff: most on-chain lending pools need no registration (16 December)",
+          "body": "Corporation Finance staff say participants in covered permissionless lending pools generally need not register those transactions, depending on how much control privileged contracts give. The statement is non-binding.",
+          "why": "Counterparty and exposure policy for DeFi still sits with you.",
+          "sources": [
+            {
+              "label": "SEC staff statement",
+              "url": "https://www.sec.gov/newsroom/speeches-statements/corpfin-statement-onchain-lending-pools-121626"
+            }
+          ]
+        },
+        {
+          "region": "Japan",
+          "title": "Japan's three megabanks reportedly seek stablecoin registrations (unconfirmed)",
+          "body": "MUFG, Mizuho and SMBC are reported to be applying to trade and hold stablecoins, aiming at a joint yen coin for commercial use by March 2027. No filing or approval was confirmed.",
+          "why": "Watch for the first bank-issued yen rail. Treat as unconfirmed.",
+          "sources": [
+            {
+              "label": "Cryptonomist (secondary)",
+              "url": "https://en.cryptonomist.ch/2026/12/18/japan-stablecoin-approval/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Map every live return and internal extract to the ten sections of the EBA reporting package, and send technical feedback by 1 February 2027.",
+    "Decide what outside AI agents may do on your platforms before customers ask. HSBC's published position is that it does not permit them to access accounts or transact.",
+    "If you plan stablecoin work in the US, note the OCC applications window and the 18 January 2027 date in Bulletin 2026-65.",
+    "Consider answering the NYDFS request for information on consumer-facing agentic AI by 16 February 2027."
+  ],
+  "numbers": [
+    {
+      "value": "53%",
+      "label": "Net cut in EU supervisory reporting data points proposed by the EBA."
+    },
+    {
+      "value": "1 Jan 2027",
+      "label": "UK Basel 3.1 goes live."
+    },
+    {
+      "value": "31 Dec 2027",
+      "label": "First reference date for the new EU reporting framework, subject to adoption."
+    }
+  ],
+  "comingUp": [
+    {
+      "date": "1 Jan 2027",
+      "text": "UK Basel 3.1 goes live. The ECB intends to comply with the revised SREP guidelines for significant institutions from this date."
+    },
+    {
+      "date": "18 Jan 2027",
+      "text": "OCC GENIUS Act Prior Approval Requirement begins (OCC Bulletin 2026-65)."
+    },
+    {
+      "date": "1 Feb 2027",
+      "text": "EBA technical package v4.4 feedback due."
+    },
+    {
+      "date": "5 Feb 2027",
+      "text": "AMLA public hearing on risk-factor guidelines, 09:30 to 12:30 CET."
+    },
+    {
+      "date": "16 Feb 2027",
+      "text": "NYDFS agentic AI request for information closes."
+    },
+    {
+      "date": "26 Feb 2027",
+      "text": "JMLSG guidance consultation closes."
+    },
+    {
+      "date": "19 Mar 2027",
+      "text": "AMLA consultation closes, 23:59 CET."
+    }
+  ],
+  "related": [
+    {
+      "label": "Model Watch: GPT-6.3 Astra and January shutdowns",
+      "href": "/articles/model-watch-2026-12-13-gpt-astra-and-january-retirements"
+    },
+    {
+      "label": "AI and financial regulation calendar",
+      "href": "/regulatory-calendar"
+    },
+    {
+      "label": "RegTech and AI Radar",
+      "href": "/radar"
+    }
+  ]
+}
