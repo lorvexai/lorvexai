@@ -16,6 +16,8 @@ When a bank first deploys a RAG assistant, someone in Risk asks the same questio
 
 SS1/23 sets out the PRA's expectations for model risk management at banks as five principles. It was published on 17 May 2023 and has applied since 17 May 2024. Its stated aim is that banks treat model risk management as a risk discipline in its own right.
 
+**April 2026 clarification.** The current version of SS1/23 took effect on 23 April 2026. The PRA added two points: the expectations are not conditions for internal model approval, and a firm that receives its first permission to use an internal model for regulatory capital has 12 months from that date to comply. The PRA describes this as [clarifying existing policy, not changing it](https://www.bankofengland.co.uk/prudential-regulation/publication/2026/april/low-impact-amendments-finalisation-april-2026). The five principles below still apply.
+
 Two scoping points matter:
 
 - **The definition of a model is broad.** The consultation proposed a very broad definition, and the final statement kept the five principles. Language models and retrieval pipelines sit comfortably inside a broad definition.
@@ -56,6 +58,7 @@ The PRA's own policy statement ([PS6/23](https://www.bankofengland.co.uk/prudent
 ## Sources
 
 - [PRA SS1/23: Model risk management principles for banks](https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss) (primary)
+- [PRA LIAF01/26: April 2026 amendments, including SS1/23](https://www.bankofengland.co.uk/prudential-regulation/publication/2026/april/low-impact-amendments-finalisation-april-2026) (primary)
 - [PRA PS6/23: policy statement](https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks) (primary)
 - [KPMG: PRA model risk management principles](https://home.kpmg/xx/en/home/insights/2023/05/pra-model-risk-management-principles.html) (commentary)
 
