@@ -1,16 +1,21 @@
 ---
 title: "Context engineering for a regulated bank"
 date: 2026-12-27
-excerpt: A good prompt cannot rescue the wrong evidence. Here is how to control what an AI assistant sees, with tested Python for dates, access rights, token limits and an audit record.
+excerpt: A good prompt cannot rescue the wrong evidence. Here is how to control what an AI assistant sees, with tested Python for dates, access rights, token limits and an audit record. Part 3 of a series on engineering the AWB assistant.
+series: Engineering the AWB assistant
+seriesPart: 3
+seriesTotal: 5
 topic: RAG
 tags:
   - Context engineering
   - RAG
   - Python
-  - Controls
+  - Series
 ---
 
-An analyst at Avon & Wessex Bank plc (AWB), the fictional UK bank used across this site, asks the regulatory assistant a simple question: how should we treat this exposure? The answer is fluent, cites a real document and is wrong. The model was given last year's rule.
+*Part 3 of "Engineering the AWB assistant". [Part 1](/articles/five-layers-of-an-ai-assistant/) set out the five layers, and [Part 2](/articles/prompt-engineering-a-validator-can-test/) covered the prompt. This part covers what the model is allowed to see.*
+
+An analyst at Avon & Wessex Bank plc (AWB), a fictional UK bank, asks the regulatory assistant a simple question: how should we treat this exposure? The answer is fluent, cites a real document and is wrong. The model was given last year's rule.
 
 Rewriting the prompt will not fix that. The model did what it was asked with what it was shown. The fault is in the context, so that is the part to engineer.
 
@@ -235,6 +240,10 @@ The hash in the record shows whether a stored context has changed. It does not s
 ## Where to start
 
 Take ten wrong answers from your own assistant. For each one, find out exactly what the model was shown. If you cannot, build the record first. If you can, sort the failures using the table above. You may find that few of them need a better prompt.
+
+## What comes next
+
+The next part moves out again, to the harness: the code around the model that checks replies, limits tools and keeps the record.
 
 > **Go deeper in the book.** Chapter 4 covers AWB's Regulatory Knowledge Assistant, including retrieval and citations. [See the book](/books/) or [follow the Building AI systems path](/learn/building-ai-systems/).
 

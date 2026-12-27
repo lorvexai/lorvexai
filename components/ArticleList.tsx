@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import type { PostMeta } from "@/utils/posts";
+import { AWB_BUILD_SERIES } from "@/utils/site";
 
 const TOPICS = ["All", "Series", "RAG", "Agents", "Governance", "RegTech"] as const;
 
@@ -16,8 +17,14 @@ export default function ArticleList({ posts }: { posts: PostMeta[] }) {
     topic === "All" ? true : topic === "Series" ? Boolean(p.series) : p.topic === topic
   );
   const shown =
-    topic === "Series" ? [...filtered].sort((a, b) => (a.seriesPart ?? 0) - (b.seriesPart ?? 0)) : filtered;
-  const startHere = posts.find((p) => p.series && p.seriesPart === 1);
+    topic === "Series" ? [...filtered].sort(
+          (a, b) =>
+            // The AWB Build first, then any other series, each in reading order.
+            Number(b.series === AWB_BUILD_SERIES) - Number(a.series === AWB_BUILD_SERIES) ||
+            (a.series ?? "").localeCompare(b.series ?? "") ||
+            (a.seriesPart ?? 0) - (b.seriesPart ?? 0)
+        ) : filtered;
+  const startHere = posts.find((p) => p.series === AWB_BUILD_SERIES && p.seriesPart === 1);
 
   return (
     <>
@@ -55,7 +62,7 @@ export default function ArticleList({ posts }: { posts: PostMeta[] }) {
             className="group block border-t border-[var(--line)] py-6"
           >
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-primary">
-              {post.series ? `Series · Part ${post.seriesPart} of ${post.seriesTotal}${post.seriesPart === 1 ? " · Start here" : ""}` : post.topic || post.tags[0]}
+              {post.series ? `${post.series === AWB_BUILD_SERIES ? "Series" : post.series} · Part ${post.seriesPart} of ${post.seriesTotal}${post.series === AWB_BUILD_SERIES && post.seriesPart === 1 ? " · Start here" : ""}` : post.topic || post.tags[0]}
             </p>
             <h2 className="mt-2 text-2xl leading-snug group-hover:underline">{post.title}</h2>
             <p className="mt-2 max-w-3xl text-base leading-relaxed text-secondary/80">{post.excerpt}</p>

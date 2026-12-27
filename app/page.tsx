@@ -6,7 +6,7 @@ import BookCard from "@/components/BookCard";
 import EvidenceFlow from "@/components/EvidenceFlow";
 import { BOOK_READERS, BOOK_SUMMARY } from "@/utils/book-readers";
 import { CALENDAR, CALENDAR_REVIEWED } from "@/utils/calendar";
-import { NEWSLETTER_NAME, NEWSLETTER_URL } from "@/utils/site";
+import { AWB_BUILD_SERIES, NEWSLETTER_NAME, NEWSLETTER_URL } from "@/utils/site";
 
 
 export const metadata: Metadata = {
@@ -51,7 +51,7 @@ export default function HomePage() {
   const issue = getIssues().find((i) => i.status === "published");
   const posts = getAllPosts();
   const seriesParts = posts
-    .filter((p) => p.series && p.seriesPart)
+    .filter((p) => p.series === AWB_BUILD_SERIES && p.seriesPart)
     .sort((x, y) => (x.seriesPart ?? 0) - (y.seriesPart ?? 0));
   const watch = posts.find((p) => p.title.startsWith("Model Watch"));
   const article = posts.find((p) => p.slug === "ss1-23-and-llms-what-model-risk-teams-should-do") ?? posts.find((p) => p !== watch);
