@@ -15,6 +15,10 @@ type Path = {
   audience: string;
   /** Matching reader entry on /books/, from utils/book-readers.ts */
   bookAnchor: string;
+  /** Optional diagram under the introduction. `src` is a path under /public. */
+  diagram?: { src: string; alt: string; width: number; height: number };
+  /** Optional line under the steps, for example about parts still to come. */
+  note?: string;
   steps: (Source & { why: string })[];
 };
 
@@ -82,6 +86,34 @@ export const LEARN_PATHS: Path[] = [
       {
         article: "evaluating-and-monitoring-agents-in-production",
         why: "Launch is not the finish. This covers testing, live monitoring and when to revalidate."
+      }
+    ]
+  },
+  {
+    slug: "ai-engineering",
+    title: "AI engineering",
+    summary: "How to build and test each layer of an AI assistant, with small Python examples you can download.",
+    audience: "Engineers and technical leads who want to see how the controls work in code.",
+    bookAnchor: "for-developers",
+    diagram: {
+      src: "/diagrams/five-layers-ai-assistant.svg",
+      alt: "Five nested layers of an AI assistant: the prompt sits inside the context, inside the harness, inside the loop, inside the graph, with a typical fault for each",
+      width: 1200,
+      height: 614
+    },
+    note: "Two more parts are on the way: harness engineering, then loop and graph engineering.",
+    steps: [
+      {
+        article: "five-layers-of-an-ai-assistant",
+        why: "Start here. It helps you find which layer is at fault before you change anything."
+      },
+      {
+        article: "prompt-engineering-a-validator-can-test",
+        why: "Shows how to version a prompt, test it and stop a change that breaks something."
+      },
+      {
+        article: "context-engineering-for-regulated-banks",
+        why: "Controls what the model may see, so an outdated or restricted document stays out."
       }
     ]
   },

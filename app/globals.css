@@ -278,6 +278,16 @@ a.card-glow:hover, a.card-solid:hover, .card-solid.group:hover { border-color: r
 }
 
 /* ─── Prose code block ─── */
+.prose pre code {
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: rgb(var(--color-heading-rgb)) !important;
+  font-weight: 400 !important;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem !important;
+  font-variant-ligatures: none;
+}
 .prose pre {
   background: var(--code-bg) !important;
   border: 1px solid var(--hairline);

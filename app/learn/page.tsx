@@ -24,7 +24,7 @@ export default function LearnPage() {
           Short reading paths on AI that a bank can govern, audit and defend. Pick the one closest to your job and follow the
           steps in order. Everything is free, with no sign-up.
         </p>
-        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+        <ul className="mt-8 grid gap-4 md:grid-cols-2">
           {LEARN_PATHS.map((p) => (
             <li key={p.slug}>
               <Link href={`/learn/${p.slug}`} className="card-solid group flex h-full flex-col p-6">

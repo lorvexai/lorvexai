@@ -1,0 +1,66 @@
+<svg width="1200" height="610" viewBox="0 0 1200 610" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prompt release check: change the prompt, give it a version, run the fixed test set on both versions, then release only if nothing that worked is broken and every critical case passes">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0E6982"/></marker>
+    <style>
+      .t{font:700 26px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .s{font:500 15px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .h{font:700 17px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .b{font:500 13px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .k{font:700 12px Inter,'Segoe UI',Arial,sans-serif;fill:#0E6982;letter-spacing:.08em}
+      .box{fill:#FFFFFF;stroke:#CBD5E1;stroke-width:1.5}
+      .gate{fill:#F1F5F9;stroke:#0E6982;stroke-width:2}
+      .ln{stroke:#0E6982;stroke-width:2;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="610" fill="#F8FAFC"/>
+  <text x="40" y="48" class="t">How a prompt change gets released</text>
+  <text x="40" y="74" class="s">Five steps between an edit and the version people use.</text>
+  <rect x="40" y="100" width="1120" height="70" rx="14" class="box"/>
+  <text x="58" y="127" class="k">RECORDED WITH EVERY ANSWER</text>
+  <text x="58" y="152" class="h">Prompt version, model version and fingerprint</text>
+  <rect x="40" y="220" width="192" height="160" rx="14" class="box"/>
+  <text x="56" y="248" class="k">1  CHANGE</text>
+  <text x="56" y="274" class="h">Edit the prompt</text>
+  <text x="56" y="298" class="b">One change at a time,</text>
+  <text x="56" y="316" class="b">with a reason and</text>
+  <text x="56" y="334" class="b">an owner</text>
+  <rect x="272" y="220" width="192" height="160" rx="14" class="box"/>
+  <text x="288" y="248" class="k">2  VERSION</text>
+  <text x="288" y="274" class="h">New fingerprint</text>
+  <text x="288" y="298" class="b">The text and the model</text>
+  <text x="288" y="316" class="b">version together make</text>
+  <text x="288" y="334" class="b">the identity</text>
+  <path d="M232 300 H270" class="ln" marker-end="url(#a)"/>
+  <rect x="504" y="220" width="192" height="160" rx="14" class="box"/>
+  <text x="520" y="248" class="k">3  TEST</text>
+  <text x="520" y="274" class="h">Old against new</text>
+  <text x="520" y="298" class="b">The same real questions,</text>
+  <text x="520" y="316" class="b">each run several times,</text>
+  <text x="520" y="334" class="b">including refusals</text>
+  <path d="M464 300 H502" class="ln" marker-end="url(#a)"/>
+  <rect x="736" y="220" width="192" height="160" rx="14" class="box"/>
+  <text x="752" y="248" class="k">4  CHECK REPLIES</text>
+  <text x="752" y="274" class="h">Format and citations</text>
+  <text x="752" y="298" class="b">Every citation must</text>
+  <text x="752" y="316" class="b">match a passage the</text>
+  <text x="752" y="334" class="b">model was shown</text>
+  <path d="M696 300 H734" class="ln" marker-end="url(#a)"/>
+  <rect x="968" y="220" width="192" height="160" rx="14" class="gate"/>
+  <text x="984" y="248" class="k">5  RELEASE GATE</text>
+  <text x="984" y="274" class="h">Nothing broken</text>
+  <text x="984" y="298" class="b">No case that worked</text>
+  <text x="984" y="316" class="b">now fails, and every</text>
+  <text x="984" y="334" class="b">critical case passes</text>
+  <path d="M928 300 H966" class="ln" marker-end="url(#a)"/>
+  <rect x="968" y="440" width="192" height="90" rx="14" class="box"/>
+  <text x="984" y="468" class="k">RELEASED</text>
+  <text x="984" y="494" class="h">Approved version</text>
+  <text x="984" y="518" class="b">Approver recorded</text>
+  <path d="M1064 380 V438" class="ln" marker-end="url(#a)"/>
+  <rect x="504" y="440" width="424" height="90" rx="14" class="box"/>
+  <text x="520" y="468" class="k">BLOCKED</text>
+  <text x="520" y="494" class="h">Back to the owner</text>
+  <text x="520" y="518" class="b">With the names of the questions that broke</text>
+  <path d="M1000 380 V410 H716 V438" class="ln" marker-end="url(#a)"/>
+  <text x="40" y="575" class="s">The gate names the question that broke, so a better average cannot hide it.</text>
+</svg>

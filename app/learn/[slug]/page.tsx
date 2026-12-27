@@ -62,6 +62,16 @@ export default function LearnPathPage({ params }: Props) {
           <p className="mt-3">
             <span className="font-semibold text-heading">Who it is for:</span> {path.audience}
           </p>
+          {path.diagram && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={`${base}${path.diagram.src}`}
+              alt={path.diagram.alt}
+              width={path.diagram.width}
+              height={path.diagram.height}
+              className="mt-8 h-auto w-full rounded border border-[var(--line)]"
+            />
+          )}
           <ol className="mt-8">
             {steps.map((s, i) => (
               <li key={s.href} className="grid grid-cols-[2.5rem_1fr] gap-x-3 border-t border-[var(--line)] py-5">
@@ -82,6 +92,7 @@ export default function LearnPathPage({ params }: Props) {
               </li>
             ))}
           </ol>
+          {path.note && <p className="border-t border-[var(--line)] pt-5 text-secondary/80">{path.note}</p>}
           {sheet && (
             <Link href={`/learn/cheatsheets/${sheet.slug}`} className="card-solid group block p-5">
               <p className="chip">Cheatsheet for this path</p>
