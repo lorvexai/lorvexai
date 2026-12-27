@@ -10,6 +10,13 @@ export const metadata: Metadata = {
 
 const LOG: { date: string; page: string; href: string; change: string }[] = [
   {
+    date: "27 December 2026",
+    page: "What SS1/23 means for LLMs and RAG systems",
+    href: "/articles/ss1-23-and-llms-what-model-risk-teams-should-do",
+    change:
+      "Added the PRA's April 2026 clarification of SS1/23, which the original article did not mention: the expectations are not conditions for internal model approval, and firms with a first internal model permission have 12 months to comply. Added the PRA source."
+  },
+  {
     date: "28 November 2026",
     page: "Regulatory reference and glossary (book appendices)",
     href: "/books",
