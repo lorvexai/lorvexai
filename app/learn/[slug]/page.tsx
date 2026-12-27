@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import BookCard from "@/components/BookCard";
 import JsonLd from "@/components/JsonLd";
 import { BOOK_SUMMARY } from "@/utils/book-readers";
+import { CHEATSHEETS } from "@/utils/cheatsheets";
 import { LEARN_PATHS, getLearnSteps } from "@/utils/learn";
 
 type Props = { params: { slug: string } };
@@ -31,6 +32,7 @@ export default function LearnPathPage({ params }: Props) {
   if (!path) notFound();
   const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
   const steps = getLearnSteps(path);
+  const sheet = CHEATSHEETS.find((c) => c.path === path.slug);
   const others = LEARN_PATHS.filter((p) => p !== path);
   const link = "text-xl leading-snug text-heading underline-offset-4 hover:underline";
 
@@ -80,6 +82,13 @@ export default function LearnPathPage({ params }: Props) {
               </li>
             ))}
           </ol>
+          {sheet && (
+            <Link href={`/learn/cheatsheets/${sheet.slug}`} className="card-solid group block p-5">
+              <p className="chip">Cheatsheet for this path</p>
+              <h2 className="mt-1 text-xl group-hover:underline">{sheet.title}</h2>
+              <p className="mt-1">{sheet.summary}</p>
+            </Link>
+          )}
         </div>
       </section>
       <section className="feature-band">
