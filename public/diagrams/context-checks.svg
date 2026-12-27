@@ -1,0 +1,67 @@
+<svg width="1200" height="500" viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="What the model is allowed to see: each candidate passage must pass checks on access, date, strength and size before it enters the context, and every passage left out is recorded with a reason">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0E6982"/></marker>
+    <style>
+      .t{font:700 26px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .s{font:500 15px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .h{font:700 17px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .b{font:500 13px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .k{font:700 12px Inter,'Segoe UI',Arial,sans-serif;fill:#0E6982;letter-spacing:.08em}
+      .box{fill:#FFFFFF;stroke:#CBD5E1;stroke-width:1.5}
+      .gate{fill:#F1F5F9;stroke:#0E6982;stroke-width:2}
+      .ln{stroke:#0E6982;stroke-width:2;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="500" fill="#F8FAFC"/>
+  <text x="40" y="48" class="t">What the model is allowed to see</text>
+  <text x="40" y="74" class="s">Four checks between a search result and the model.</text>
+  <rect x="40" y="110" width="176" height="150" rx="14" class="box"/>
+  <text x="56" y="138" class="k">CANDIDATES</text>
+  <text x="56" y="164" class="h">Ranked passages</text>
+  <text x="56" y="188" class="b">From search and</text>
+  <text x="56" y="206" class="b">reranking</text>
+  <rect x="256" y="110" width="164" height="150" rx="14" class="gate"/>
+  <text x="272" y="138" class="k">1  ACCESS</text>
+  <text x="272" y="164" class="h">May they see it?</text>
+  <text x="272" y="188" class="b">The user’s rights</text>
+  <text x="272" y="206" class="b">are checked first</text>
+  <path d="M216 185 H254" class="ln" marker-end="url(#a)"/>
+  <path d="M338 260 V328" class="ln" marker-end="url(#a)"/>
+  <rect x="440" y="110" width="164" height="150" rx="14" class="gate"/>
+  <text x="456" y="138" class="k">2  DATE</text>
+  <text x="456" y="164" class="h">Was it in force?</text>
+  <text x="456" y="188" class="b">On the date the</text>
+  <text x="456" y="206" class="b">question is about</text>
+  <path d="M420 185 H438" class="ln" marker-end="url(#a)"/>
+  <path d="M522 260 V328" class="ln" marker-end="url(#a)"/>
+  <rect x="624" y="110" width="164" height="150" rx="14" class="gate"/>
+  <text x="640" y="138" class="k">3  STRENGTH</text>
+  <text x="640" y="164" class="h">Good evidence?</text>
+  <text x="640" y="188" class="b">Weak matches are</text>
+  <text x="640" y="206" class="b">left out</text>
+  <path d="M604 185 H622" class="ln" marker-end="url(#a)"/>
+  <path d="M706 260 V328" class="ln" marker-end="url(#a)"/>
+  <rect x="808" y="110" width="164" height="150" rx="14" class="gate"/>
+  <text x="824" y="138" class="k">4  SIZE</text>
+  <text x="824" y="164" class="h">Does it fit?</text>
+  <text x="824" y="188" class="b">In whole, or</text>
+  <text x="824" y="206" class="b">not at all</text>
+  <path d="M788 185 H806" class="ln" marker-end="url(#a)"/>
+  <path d="M890 260 V328" class="ln" marker-end="url(#a)"/>
+  <rect x="1000" y="110" width="160" height="150" rx="14" class="box"/>
+  <text x="1016" y="138" class="k">CONTEXT</text>
+  <text x="1016" y="164" class="h">To the model</text>
+  <text x="1016" y="188" class="b">Up to five whole</text>
+  <text x="1016" y="206" class="b">passages, labelled</text>
+  <path d="M972 185 H998" class="ln" marker-end="url(#a)"/>
+  <rect x="256" y="330" width="716" height="90" rx="14" class="box"/>
+  <text x="274" y="358" class="k">LEFT OUT, WITH A REASON</text>
+  <text x="274" y="384" class="h">No access, not in force, weak match, over budget</text>
+  <text x="274" y="406" class="b">Kept in the audit log and never shown to the user</text>
+  <rect x="1000" y="330" width="160" height="90" rx="14" class="box"/>
+  <text x="1016" y="358" class="k">NOTHING LEFT</text>
+  <text x="1016" y="384" class="h">Refuse</text>
+  <text x="1016" y="408" class="b">To a person</text>
+  <path d="M972 375 H998" class="ln" marker-end="url(#a)"/>
+  <text x="40" y="465" class="s">If nothing passes, the model is not asked. The question goes to a person.</text>
+</svg>

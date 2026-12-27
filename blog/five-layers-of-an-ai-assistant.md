@@ -1,7 +1,7 @@
 ---
 title: "Five layers of an AI assistant, and how to tell which one is failing"
 date: 2026-12-27
-excerpt: Prompt, context, harness, loop and graph are five places an AI assistant can go wrong. Here is what each one does in a bank, with tested Python to find the layer at fault. Part 1 of a series on engineering the AWB assistant.
+excerpt: Prompt, context, harness, loop and graph are five places an AI assistant can go wrong. Here is what each one does in a bank, with a simple way to find the layer at fault. Part 1 of a series on engineering the AWB assistant.
 series: Engineering the AWB assistant
 seriesPart: 1
 seriesTotal: 5
@@ -9,17 +9,23 @@ topic: Agents
 tags:
   - AI engineering
   - Agents
-  - Python
+  - Architecture
   - Series
 ---
 
 *Part 1 of "Engineering the AWB assistant", a hands-on companion to [The AWB Build](/articles/why-rag-demos-fail-in-regulated-banks/). That series explains what to control. This one shows how to build and test it.*
+
+---
+
+## The prompt that kept growing
 
 The regulatory assistant at Avon & Wessex Bank plc (AWB), a fictional UK bank, gives a wrong answer. Someone rewrites the prompt. It gets that question right and three others wrong. A week later the prompt is twice as long and nobody trusts it.
 
 The prompt may never have been the problem. An assistant has several layers, and a fault in one often looks like a fault in another. Find the layer first, then fix it.
 
 ## The five layers
+
+![Five nested layers of an AI assistant: the prompt sits inside the context, inside the harness, inside the loop, inside the graph, with a typical fault for each](/diagrams/five-layers-ai-assistant.svg)
 
 | Layer | The question it answers | At AWB |
 |---|---|---|
@@ -51,7 +57,7 @@ Only the first one is fixed by editing the prompt.
 
 ## Find the layer with a run record
 
-You can sort most faults without asking a model, as long as you recorded the run. This example uses Python 3.10 or later and only the standard library. It is written for this article and is not taken from the book's repository.
+You can sort most faults without asking a model, as long as you recorded the run. This is the core of a small Python example, written for this article. The [full file, with its tests](/downloads/code/test_find_faults.py), is free to download.
 
 ```python
 from collections import Counter
@@ -107,56 +113,21 @@ Two choices matter here.
 
 It is a triage tool, not proof. It tells you where to look, and it depends on an expert marking the answer and the passages it needed.
 
-## Test the triage
+## Test it on runs you understand
 
-```python
-from dataclasses import replace
+The download includes seven short tests. They start with a good run, then break it in different ways:
 
-GOOD = Run(
-    needed=frozenset({"P1"}), shown=frozenset({"P1", "P2"}),
-    cited=frozenset({"P1"}), allowed_tools=frozenset({"search"}),
-    calls=(("search", "rule X"),), hit_limit=False,
-    required_steps=frozenset({"verify"}),
-    completed_steps=frozenset({"verify"}), released=True, correct=True,
-)
+| The run | Layer reported |
+|---|---|
+| Nothing wrong | None |
+| The right rule was never shown | Context |
+| An invented citation reached the user | Harness |
+| An invented citation was blocked | None, the control worked |
+| The same search ran three times | Loop |
+| Verification was skipped | Graph |
+| Right evidence, controls held, wrong answer | Prompt or model |
 
-
-def layers(run):
-    return [layer for layer, _ in find_faults(run)]
-
-
-def test_a_good_run_has_no_faults():
-    assert layers(GOOD) == []
-
-
-def test_the_right_rule_was_never_shown():
-    run = replace(GOOD, shown=frozenset({"P2"}), cited=frozenset({"P2"}), correct=False)
-    assert layers(run) == ["context"]
-
-
-def test_an_invented_citation_got_through():
-    assert layers(replace(GOOD, cited=frozenset({"P7"}), correct=False)) == ["harness"]
-
-
-def test_a_blocked_answer_is_not_a_harness_fault():
-    run = replace(GOOD, cited=frozenset({"P7"}), released=False)
-    assert layers(run) == []
-
-
-def test_it_kept_repeating_itself():
-    run = replace(GOOD, calls=(("search", "rule X"),) * 3, hit_limit=True)
-    assert layers(run) == ["loop", "loop"]
-
-
-def test_verification_was_skipped():
-    assert layers(replace(GOOD, completed_steps=frozenset())) == ["graph"]
-
-
-def test_the_prompt_is_the_last_suspect():
-    assert layers(replace(GOOD, correct=False)) == ["prompt or model"]
-```
-
-Look at the skipped verification test. The answer in that run was correct, and it is still reported as a fault. In a bank, a right answer that bypassed a control is a control failure that happened to turn out well.
+Look at the skipped verification. The answer in that run was correct, and it is still reported as a fault. In a bank, a right answer that bypassed a control is a control failure that happened to turn out well.
 
 ## Fix the smallest layer that solves it
 
@@ -172,6 +143,13 @@ You also do not need all five layers for every task:
 
 Bowne-Anderson argues that many business agents need less harness than the current discussion suggests. That matches the advice in [Multi-agent orchestration without chaos](/articles/multi-agent-orchestration-without-chaos/): start with one agent, and add only when you must. Every extra layer is something else to validate.
 
+## Common mistakes
+
+- **Editing the prompt first.** It is the easiest thing to change, so it gets blamed for faults elsewhere.
+- **Fixing two layers at once.** You will not know which change worked, or which one broke something else.
+- **No run record.** Without one, finding the layer is guesswork.
+- **Treating a right answer as a pass.** Check that the controls ran as well.
+
 ## What a validator will want to see
 
 - A short description of each layer, with an owner
@@ -186,5 +164,7 @@ The third item is the useful one. If most failures sit in one layer, you know wh
 [Part 2](/articles/prompt-engineering-a-validator-can-test/) starts with the innermost layer: writing a prompt you can version, test and defend. [Part 3](/articles/context-engineering-for-regulated-banks/) covers context. The harness comes after that, followed by loops and graphs together.
 
 > **Go deeper in the book.** Chapters 3 and 4 cover agents and AWB's Regulatory Knowledge Assistant. [See the book](/books/) or [read a sample chapter](/books/sample-chapter/).
+
+---
 
 *This is personal, independent writing. It does not represent the views of any current or former employer. The code is an example for learning, not production software.*

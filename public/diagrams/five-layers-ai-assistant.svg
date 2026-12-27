@@ -1,0 +1,39 @@
+<svg width="1200" height="614" viewBox="0 0 1200 614" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five nested layers of an AI assistant: the prompt sits inside the context, inside the harness, inside the loop, inside the graph, with a typical fault for each">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0E6982"/></marker>
+    <style>
+      .t{font:700 26px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .s{font:500 15px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .h{font:700 17px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .b{font:500 13px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .k{font:700 12px Inter,'Segoe UI',Arial,sans-serif;fill:#0E6982;letter-spacing:.08em}
+      .box{fill:#FFFFFF;stroke:#CBD5E1;stroke-width:1.5}
+      .gate{fill:#F1F5F9;stroke:#0E6982;stroke-width:2}
+      .ln{stroke:#0E6982;stroke-width:2;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="614" fill="#F8FAFC"/>
+  <text x="40" y="48" class="t">Five layers, five kinds of fault</text>
+  <text x="40" y="74" class="s">Each layer wraps the one inside it. The same wrong answer can start in any of them.</text>
+  <rect x="40" y="104" width="1120" height="444" rx="14" class="box"/>
+  <text x="58" y="132" class="k">5  GRAPH</text>
+  <text x="58" y="158" class="h">How steps, agents and people connect</text>
+  <text x="1142" y="146" class="b" text-anchor="end">Fault: an approval step was skipped</text>
+  <rect x="80" y="178" width="1040" height="354" rx="14" class="gate"/>
+  <text x="98" y="206" class="k">4  LOOP</text>
+  <text x="98" y="232" class="h">When it tries again, and when it stops</text>
+  <text x="1102" y="220" class="b" text-anchor="end">Fault: it repeated the same search</text>
+  <rect x="120" y="252" width="960" height="264" rx="14" class="box"/>
+  <text x="138" y="280" class="k">3  HARNESS</text>
+  <text x="138" y="306" class="h">The code that enforces the rules</text>
+  <text x="1062" y="294" class="b" text-anchor="end">Fault: an invented citation got through</text>
+  <rect x="160" y="326" width="880" height="174" rx="14" class="gate"/>
+  <text x="178" y="354" class="k">2  CONTEXT</text>
+  <text x="178" y="380" class="h">What the model sees</text>
+  <text x="1022" y="368" class="b" text-anchor="end">Fault: it was shown last year’s rule</text>
+  <rect x="200" y="400" width="800" height="84" rx="14" class="box"/>
+  <text x="218" y="428" class="k">1  PROMPT</text>
+  <text x="218" y="454" class="h">What the model is told to do</text>
+  <text x="982" y="442" class="b" text-anchor="end">Fault: nothing said what to do if rules conflict</text>
+  <text x="40" y="584" class="s">Find the layer at fault first. Only one of these five faults is fixed by editing the prompt.</text>
+</svg>

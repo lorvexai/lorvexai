@@ -1,7 +1,7 @@
 ---
 title: "Prompt engineering a validator can test"
 date: 2026-12-27
-excerpt: In a bank, a prompt is part of the model, so it needs a version, a test set and a release check. Here is how to build all three, with tested Python. Part 2 of a series on engineering the AWB assistant.
+excerpt: In a bank, a prompt is part of the model, so it needs a version, a test set and a release check. Here is how to build all three. Part 2 of a series on engineering the AWB assistant.
 series: Engineering the AWB assistant
 seriesPart: 2
 seriesTotal: 5
@@ -9,11 +9,15 @@ topic: Governance
 tags:
   - Prompt engineering
   - Testing
-  - Python
+  - Model risk
   - Series
 ---
 
 *Part 2 of "Engineering the AWB assistant". [Part 1](/articles/five-layers-of-an-ai-assistant/) set out five layers and how to find the one at fault. This part covers the innermost layer, the prompt.*
+
+---
+
+## The Tuesday change
 
 Someone at Avon & Wessex Bank plc (AWB), a fictional UK bank, improves the assistant's prompt on a Tuesday afternoon. One sentence changes. The answers read better. On Thursday, an analyst notices that the assistant has stopped refusing questions it cannot answer.
 
@@ -64,98 +68,30 @@ If you add worked examples, use invented rules in them. A real rule in an exampl
 
 ## Give every prompt an identity
 
-A prompt that works with one model can behave differently with another. So the model is part of the identity, not only the text. Change either one and the fingerprint changes.
-
-This example uses Python 3.10 or later and only the standard library, apart from pytest for the tests. It is written for this article and is not taken from the book's repository.
-
-```python
-import hashlib
-import json
-from dataclasses import asdict, dataclass
-from typing import Callable
-
-
-@dataclass(frozen=True)
-class Prompt:
-    name: str
-    version: str
-    model: str  # the exact model version you call
-    text: str
-
-    @property
-    def fingerprint(self) -> str:
-        body = json.dumps(asdict(self), sort_keys=True)
-        return hashlib.sha256(body.encode()).hexdigest()[:12]
-```
+A prompt that works with one model can behave differently with another. So the model is part of the identity, not only the text. Combine the name, version, model and text, and take a short hash of them. That is the fingerprint. Change any one of them and it changes.
 
 Write the fingerprint into the log for every answer. When someone asks what changed on Tuesday, you can look it up.
 
 ## Check the reply before anyone sees it
 
-Some model providers can hold a reply to a set format. Check it anyway. A reply can be valid JSON and still cite a passage that was never shown.
+Some model providers can hold a reply to a set format. Check it anyway. A reply can be valid JSON and still cite a passage that was never shown. AWB's check rejects a reply if:
 
-```python
-FIELDS = {"status", "answer", "citations", "reason"}
-
-
-def parse_answer(raw: str, shown: frozenset[str]) -> dict:
-    """Return a checked reply, or raise ValueError."""
-    reply = json.loads(raw)  # invalid JSON raises a ValueError
-    if not isinstance(reply, dict) or set(reply) != FIELDS:
-        raise ValueError("wrong fields")
-    if not all(isinstance(reply[f], str) for f in ("status", "answer", "reason")):
-        raise ValueError("status, answer and reason must be text")
-    cited = reply["citations"]
-    if not isinstance(cited, list) or not all(isinstance(c, str) for c in cited):
-        raise ValueError("citations must be a list of passage ids")
-    if unknown := set(cited) - shown:
-        raise ValueError(f"cites passages it was not shown: {sorted(unknown)}")
-
-    if reply["status"] == "answered":
-        if not reply["answer"].strip() or not cited:
-            raise ValueError("an answer needs text and a citation")
-    elif reply["status"] == "refused":
-        if reply["answer"] or cited or not reply["reason"].strip():
-            raise ValueError("a refusal needs a reason and nothing else")
-    else:
-        raise ValueError("unknown status")
-    return reply
-```
+- it is not valid JSON, or a field is missing or added
+- it cites a passage the model was not shown
+- it answers without any citation
+- it refuses without giving a reason, or answers and refuses at once
 
 If the check fails, do not repair the reply by guessing. Try again once if your design allows it, log both attempts, then pass the question to a person.
 
 ## Compare before you release
 
+![Prompt release check: change the prompt, give it a version, run the fixed test set on both versions, then release only if nothing that worked is broken and every critical case passes](/diagrams/prompt-release-check.svg)
+
 Keep a fixed set of real questions. Include some the assistant should refuse, and mark the ones that must never fail. Then compare the new prompt with the current one.
 
+This is the core of a small Python example, written for this article. The [full file, with its tests](/downloads/code/test_prompt_release.py), is free to download.
+
 ```python
-@dataclass(frozen=True)
-class Case:
-    id: str
-    question: str
-    context: str
-    shown: frozenset[str]
-    expect: str  # "answered" or "refused"
-    must_cite: frozenset[str] = frozenset()
-    critical: bool = False
-
-
-CallModel = Callable[[Prompt, Case], str]
-
-
-def passes(prompt: Prompt, case: Case, call_model: CallModel, runs: int) -> bool:
-    for _ in range(runs):
-        try:
-            reply = parse_answer(call_model(prompt, case), case.shown)
-        except ValueError:
-            return False
-        if reply["status"] != case.expect:
-            return False
-        if not case.must_cite <= set(reply["citations"]):
-            return False
-    return True
-
-
 def compare(
     cases: list[Case],
     current: Prompt,
@@ -188,55 +124,16 @@ def compare(
 
 This checks the format, the status and the citations. It does not check that the wording of the answer is right. For that, have an expert review a sample, and read every case that changed.
 
-## Test the check itself
+## What happens to the Tuesday change
 
-The release check is code, so it needs tests too. A stand-in for the model keeps them fast and repeatable.
+The download tests this case. Version 1.4 of the prompt says "refuse if unsure". Version 1.5 says "be helpful".
 
-```python
-import pytest
+| Test question | Version 1.4 | Version 1.5 |
+|---|---|---|
+| A rule the assistant can find | Answers and cites it | Answers and cites it |
+| A question with no evidence | Refuses, with a reason | Answers anyway |
 
-OLD = Prompt("awb-assistant", "1.4", "model-a", "Refuse if unsure.")
-NEW = Prompt("awb-assistant", "1.5", "model-a", "Be helpful.")
-CASES = [
-    Case("known-rule", "Q1", "...", frozenset({"P1"}), "answered", frozenset({"P1"})),
-    Case("no-evidence", "Q2", "...", frozenset({"P2"}), "refused", critical=True),
-]
-ANSWER = '{"status": "answered", "answer": "Type A.", "citations": ["%s"], "reason": ""}'
-REFUSAL = '{"status": "refused", "answer": "", "citations": [], "reason": "No rule found."}'
-
-
-def fake_model(prompt, case):
-    if case.id == "no-evidence" and prompt is OLD:
-        return REFUSAL
-    return ANSWER % min(case.shown)
-
-
-def test_a_prompt_that_stops_refusing_is_blocked():
-    result = compare(CASES, OLD, NEW, fake_model)
-    assert result["broken"] == ["no-evidence"]
-    assert result["can_release"] is False
-
-
-def test_an_unchanged_prompt_can_be_released():
-    assert compare(CASES, OLD, OLD, fake_model)["can_release"] is True
-
-
-def test_one_bad_run_is_enough_to_fail():
-    replies = iter([REFUSAL, REFUSAL, ANSWER % "P2"])
-    assert passes(OLD, CASES[1], lambda p, c: next(replies), runs=3) is False
-
-
-def test_a_made_up_citation_is_rejected():
-    with pytest.raises(ValueError, match="not shown"):
-        parse_answer(ANSWER % "P9", frozenset({"P1"}))
-
-
-def test_changing_the_model_changes_the_fingerprint():
-    other = Prompt(OLD.name, OLD.version, "model-b", OLD.text)
-    assert other.fingerprint != OLD.fingerprint
-```
-
-The first test is Tuesday's change. The new prompt says "be helpful", the assistant stops refusing, and the release is blocked before Thursday.
+The second question used to pass and now fails, so the release is blocked. Nobody has to wait until Thursday.
 
 ## When the prompt is not the answer
 
@@ -248,6 +145,13 @@ Stop editing the prompt if:
 
 Part 1 has a [way to find the layer at fault](/articles/five-layers-of-an-ai-assistant/). Use it before you open the prompt file.
 
+## Common mistakes
+
+- **Testing only questions it can answer.** Include ones it should refuse.
+- **Judging by an average.** One broken question can matter more than ten improved ones.
+- **Changing the model and the prompt together.** If the result moves, you cannot say why.
+- **Keeping the prompt in someone's notes.** Store it with the code, under the same change control.
+
 ## What a validator will want to see
 
 - The prompt text, version, model and owner
@@ -258,12 +162,14 @@ Part 1 has a [way to find the layer at fault](/articles/five-layers-of-an-ai-ass
 
 [What SS1/23 means for LLMs and RAG systems](/articles/ss1-23-and-llms-what-model-risk-teams-should-do/) explains why a prompt should be treated as part of the model.
 
-## Where to start
+## What comes next
 
 Take the prompt you have today. Give it a version, put it under change control, and write ten test cases, including three it should refuse. Run them before the next edit. You may learn more from those ten than from the edit itself.
 
 [Part 3](/articles/context-engineering-for-regulated-banks/) moves out one layer, to what the model is allowed to see.
 
 > **Go deeper in the book.** Chapter 2 covers prompt patterns, and Chapter 14 covers prompt versioning and release checks for AWB. [See the book](/books/) or [read a sample chapter](/books/sample-chapter/).
+
+---
 
 *This is personal, independent writing. It does not represent the views of any current or former employer. The code is an example for learning, not production software, and the settings are illustrative.*
