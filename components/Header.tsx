@@ -9,6 +9,7 @@ import { NEWSLETTER_URL } from "@/utils/site";
 
 const links = [
   { href: "/articles", label: "Insights" },
+  { href: "/learn", label: "Learn" },
   { href: "/newsletter", label: "RegAI Brief" },
   { href: "/regulatory-calendar", label: "Regulation" },
   { href: "/books", label: "Book" },
