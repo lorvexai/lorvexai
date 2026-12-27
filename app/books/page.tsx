@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Folder, Github } from "lucide-react";
 import { PARTS, REPO } from "@/utils/book-data";
+import { BOOK_READERS, BOOK_SUMMARY } from "@/utils/book-readers";
 import { BOOK_KINDLE_URL, BOOK_PAPERBACK_URL } from "@/utils/site";
 
 export const metadata: Metadata = {
@@ -45,14 +46,6 @@ const JOURNEY = [
   ["Integrated Platform", "Every system unified into one CRO/CFO dashboard the bank runs on Monday morning.", "Ch. 16"]
 ];
 
-const AUDIENCE = [
-  ["Risk & Compliance Professionals", "Start with the regulatory map in Chapter 1, then the governance platform (Ch. 5), model risk framework (Ch. 10) and regulatory reporting automation (Ch. 11).", "Ch. 1, 5, 10, 11"],
-  ["Software Developers & ML Engineers", "Chapters 2–4 and 14 are the technical core: document extraction, the LangGraph agentic pattern, RAG evaluation with RAGAS and the CI/CD gates.", "Ch. 2, 3, 4, 14"],
-  ["Enterprise & Solution Architects", "Chapters 13, 15 and 16 cover the shared awb_commons library, multi-cloud DORA resilience, the BCBS 239-aligned data platform and the orchestration layer.", "Ch. 13, 15, 16"],
-  ["Model Risk Managers & Validators", "Chapters 1, 5 and 10 walk through the full PRA SS1/23 lifecycle: registration, independent validation and ongoing monitoring.", "Ch. 1, 5, 10"],
-  ["CROs, CCOs, CTOs & Transformation Leaders", "Chapter 1 for the business case, the risk-domain chapters (6–10) for what each system saves, and Chapter 16 for the integrated CRO/CFO dashboard.", "Ch. 1, 6–10, 16"]
-];
-
 const APPENDICES = [
   ["A", "Glossary of Terms", "/books/appendices/glossary/"],
   ["B", "UK/EU Regulatory Reference Guide", "/books/appendices/regulatory-reference/"],
@@ -74,6 +67,8 @@ const jsonLd = {
   sameAs: [BOOK_PAPERBACK_URL, BOOK_KINDLE_URL, LEANPUB]
 };
 
+const QUIET = "inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4";
+
 function Ext({ href, children, primary = false }: { href: string; children: React.ReactNode; primary?: boolean }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={`${primary ? "btn-primary" : "btn-outline"} text-sm`}>
@@ -89,38 +84,14 @@ export default function BooksPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section className="section feature-band">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 md:grid-cols-[1.4fr_0.6fr] md:items-center">
+        {/* Phones read title, cover, description, buying options. From md up the cover sits in its own column. */}
+        <div className="mx-auto grid w-full max-w-6xl gap-x-10 gap-y-5 px-6 md:grid-cols-[1.4fr_0.6fr] md:grid-rows-[auto_1fr]">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Companion repository and book</p>
-            <h1 className="mt-3 text-4xl font-semibold text-heading md:text-5xl">
+            <h1 className="mt-3 text-3xl font-semibold text-heading sm:text-4xl md:text-5xl">
               AI for Financial Risk, Compliance and Regulatory Reporting
             </h1>
             <p className="mt-3 text-lg text-secondary/70">Production Systems and Architecture for Modern Banking</p>
-            <p className="mt-5 max-w-2xl text-secondary/75">
-              Built around Avon &amp; Wessex Bank plc (AWB), a fictional £40 billion UK bank regulated by the PRA and FCA, this
-              book follows the complete AWB-AI-2026 transformation from business case to production operation. It shows how
-              LLMs, AI agents, RAG and predictive models apply across credit, market, liquidity and operational risk, AML/KYC,
-              regulatory reporting and model governance.
-            </p>
-            <p className="mt-4 max-w-2xl text-secondary/75">
-              The companion repository provides working, tested Python reference implementations, not pseudocode. Governance is
-              engineered into every solution through PRA SS1/23 controls, EU AI Act human-oversight checkpoints, auditable
-              decision trails, validation gates and DORA-aligned operational resilience.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Ext href={BOOK_PAPERBACK_URL} primary>
-                Paperback
-              </Ext>
-              <Ext href={BOOK_KINDLE_URL}>Kindle</Ext>
-              <Ext href={LEANPUB}>Leanpub (ebook)</Ext>
-              <Link href="/books/sample-chapter" className="btn-outline text-sm">
-                Read a sample chapter
-              </Link>
-              <a href={REPO} target="_blank" rel="noopener noreferrer" className="btn-outline text-sm">
-                <Github size={14} aria-hidden="true" />
-                View on GitHub
-              </a>
-            </div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -128,8 +99,27 @@ export default function BooksPage() {
             alt="Book cover: AI for Financial Risk, Compliance and Regulatory Reporting"
             width={420}
             height={630}
-            className="mx-auto w-full max-w-[240px] md:max-w-none"
+            className="w-full max-w-[150px] md:col-start-2 md:row-span-2 md:row-start-1 md:max-w-none"
           />
+          <div>
+            <p className="max-w-2xl text-lg">{BOOK_SUMMARY}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Ext href={BOOK_PAPERBACK_URL} primary>
+                Paperback
+              </Ext>
+              <Ext href={BOOK_KINDLE_URL}>Kindle</Ext>
+              <Ext href={LEANPUB}>Leanpub (ebook)</Ext>
+            </div>
+            <p className="mt-3 flex flex-wrap gap-x-6 text-sm">
+              <Link href="/books/sample-chapter" className={QUIET}>
+                Read a sample chapter
+              </Link>
+              <a href={REPO} target="_blank" rel="noopener noreferrer" className={QUIET}>
+                <Github size={14} aria-hidden="true" />
+                View on GitHub
+              </a>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -138,8 +128,8 @@ export default function BooksPage() {
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Who it&apos;s for</p>
           <h2 className="mt-3 text-3xl font-semibold text-heading">Which path is yours?</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {AUDIENCE.map(([who, text, chapters]) => (
-              <article key={who} className="card-glow p-6">
+            {BOOK_READERS.map(({ id, who, text, chapters }) => (
+              <article key={id} id={id} className="card-glow scroll-mt-6 p-6 target:ring-2 target:ring-primary">
                 <h3 className="font-semibold text-heading">{who}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-secondary/75">{text}</p>
                 <p className="mt-3 font-mono text-xs text-primary">{chapters}</p>
@@ -162,6 +152,23 @@ export default function BooksPage() {
           <p className="mt-4 max-w-3xl text-xs leading-relaxed text-secondary/70">
             Figures reflect the book&apos;s full AI Model Registry Index (Appendix D): 31 primary systems plus 11 agentic
             governance pipelines built on top of them. Savings are those of the fictional AWB case study.
+          </p>
+        </div>
+      </section>
+
+      <section className="section pt-0" id="about-the-book">
+        <div className="mx-auto w-full max-w-6xl px-6">
+          <h2 className="text-3xl font-semibold text-heading">About the book</h2>
+          <p className="mt-4 max-w-3xl text-secondary/75">
+            Built around Avon &amp; Wessex Bank plc (AWB), a fictional £40 billion UK bank regulated by the PRA and FCA, this
+            book follows the complete AWB-AI-2026 transformation from business case to production operation. It shows how
+            LLMs, AI agents, RAG and predictive models apply across credit, market, liquidity and operational risk, AML/KYC,
+            regulatory reporting and model governance.
+          </p>
+          <p className="mt-4 max-w-3xl text-secondary/75">
+            The companion repository provides working, tested Python reference implementations, not pseudocode. Governance is
+            engineered into every solution through PRA SS1/23 controls, EU AI Act human-oversight checkpoints, auditable
+            decision trails, validation gates and DORA-aligned operational resilience.
           </p>
         </div>
       </section>

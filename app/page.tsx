@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getIssues, formatIssueDate } from "@/utils/newsletter";
 import { getAllPosts } from "@/utils/posts";
+import BookCard from "@/components/BookCard";
 import EvidenceFlow from "@/components/EvidenceFlow";
+import { BOOK_READERS, BOOK_SUMMARY } from "@/utils/book-readers";
 import { CALENDAR, CALENDAR_REVIEWED } from "@/utils/calendar";
 import { NEWSLETTER_NAME, NEWSLETTER_URL } from "@/utils/site";
 
@@ -33,6 +35,16 @@ const SITE_JSON_LD = {
 const WRAP = "mx-auto w-full max-w-6xl px-6";
 const RULE = "border-b border-[var(--line)]";
 const MORE = "text-sm font-semibold text-primary underline underline-offset-4";
+
+const GOALS = [
+  { href: "/books", title: "Read the book", text: "See what is inside, who it is for and where to buy it." },
+  {
+    href: "/articles/why-rag-demos-fail-in-regulated-banks",
+    title: "Follow the AWB Build",
+    text: "Six articles on building a regulatory AI assistant at a fictional UK bank."
+  },
+  { href: "/regulatory-calendar", title: "Track regulation", text: "EU, UK and US dates for AI and financial regulation, each with a source." }
+];
 
 export default function HomePage() {
   const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -66,11 +78,11 @@ export default function HomePage() {
               By Sreedhara Reddy Kotha, author and practitioner with over 20 years in banking and financial technology.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href={issue ? `/newsletter/${issue.slug}` : "/newsletter"} className="btn-primary min-h-11 text-sm">
-                Read this week&apos;s Brief
+              <Link href="/books" className="btn-primary min-h-11 text-sm">
+                Explore the book
               </Link>
-              <Link href={seriesParts[0] ? `/articles/${seriesParts[0].slug}` : "/articles"} className="btn-outline min-h-11 text-sm font-semibold">
-                Explore the AWB Build
+              <Link href={issue ? `/newsletter/${issue.slug}` : "/newsletter"} className="btn-outline min-h-11 text-sm font-semibold">
+                Read this week&apos;s Brief
               </Link>
             </div>
             <p className="mt-4 text-sm">
@@ -78,6 +90,22 @@ export default function HomePage() {
             </p>
           </div>
           <EvidenceFlow />
+        </div>
+      </section>
+
+      <section className={RULE}>
+        <div className={`${WRAP} py-10`}>
+          <h2 className="text-2xl md:text-3xl">What would you like to do?</h2>
+          <ul className="mt-5 grid gap-4 md:grid-cols-3">
+            {GOALS.map((g) => (
+              <li key={g.href}>
+                <Link href={g.href} className="card-solid group block h-full p-5">
+                  <h3 className="text-xl group-hover:underline">{g.title}</h3>
+                  <p className="mt-1 text-base">{g.text}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -115,23 +143,28 @@ export default function HomePage() {
       </section>
 
       <section className="feature-band">
-        <div className={`${WRAP} grid grid-cols-[90px_1fr] items-start gap-4 py-7 md:grid-cols-[120px_1fr] md:items-center md:gap-7`}>
-          <Link href="/books" aria-label="About the book">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${base}/books/title_page.jpg`} alt="Cover of AI for Financial Risk, Compliance and Regulatory Reporting" width={240} height={360} className="w-full" />
-          </Link>
-          <div>
-            <p className="chip">The book</p>
-            <h2 className="mt-1 text-xl md:text-2xl">AI for Financial Risk, Compliance and Regulatory Reporting</h2>
-            <p className="mt-1 text-base">Production Systems and Architecture for Modern Banking.</p>
-            <p className="mt-2 hidden text-base md:block">
-              16 chapters covering 31 AI systems across financial risk, compliance, regulatory reporting and model governance.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link href="/books/sample-chapter" className="btn-primary min-h-11 text-sm">Read a sample chapter</Link>
-              <Link href="/books" className="btn-outline min-h-11 text-sm font-semibold">Explore the book</Link>
-            </div>
-          </div>
+        <div className={`${WRAP} py-10 md:py-12`}>
+          <BookCard
+            title="AI for Financial Risk, Compliance and Regulatory Reporting"
+            cover={{ src: "/books/title_page.jpg", alt: "Cover of AI for Financial Risk, Compliance and Regulatory Reporting" }}
+            audience="Risk, compliance and model risk teams, engineers, architects and senior leaders in banking."
+            inside={BOOK_SUMMARY}
+            formats="Paperback, Kindle and Leanpub (ebook)."
+            action={{ href: "/books", label: "Explore the book" }}
+            secondary={{ href: "/books/sample-chapter", label: "Read a sample chapter" }}
+          />
+          <h3 className="mt-9 text-xl md:text-2xl">Which path is yours?</h3>
+          <ul className="mt-3 grid gap-x-8 md:grid-cols-2">
+            {BOOK_READERS.map((r) => (
+              <li key={r.id} className="border-t border-[var(--line)]">
+                {/* A plain link, so the browser scrolls to the matching entry and highlights it. */}
+                <a href={`${base}/books/#${r.id}`} className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 py-2 text-base hover:underline">
+                  <span className="font-semibold text-heading">{r.who}</span>
+                  <span className="text-sm text-primary">{r.chapters}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
