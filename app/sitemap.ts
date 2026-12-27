@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { getAllPosts } from "@/utils/posts";
 import { getIssues } from "@/utils/newsletter";
+import { LEARN_PATHS } from "@/utils/learn";
 
 export const dynamic = "force-static";
 
@@ -37,6 +38,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...statics.map(([p, changeFrequency, priority]) => ({ url: url(p), changeFrequency, priority })),
     ...appendices.map((slug) => ({ url: url(`/books/appendices/${slug}/`), changeFrequency: "monthly" as const, priority: 0.6 })),
+    { url: url("/learn/"), changeFrequency: "monthly" as const, priority: 0.8 },
+    ...LEARN_PATHS.map((p) => ({ url: url(`/learn/${p.slug}/`), changeFrequency: "monthly" as const, priority: 0.8 })),
     ...getIssues()
       .filter((i) => i.status === "published")
       .map((i) => ({ url: url(`/newsletter/${i.slug}/`), lastModified: new Date(i.date), priority: 0.7 })),

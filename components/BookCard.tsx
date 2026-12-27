@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 type BookCardProps = {
+  /** The book title, or a heading that leads to it when the cover already shows the title. */
   title: string;
   cover: { src: string; alt: string };
   audience: string;
