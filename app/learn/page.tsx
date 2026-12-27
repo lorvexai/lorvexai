@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
+import { CHEATSHEETS } from "@/utils/cheatsheets";
 import { LEARN_PATHS } from "@/utils/learn";
 
 const DESCRIPTION =
@@ -30,6 +31,18 @@ export default function LearnPage() {
                 <h2 className="text-2xl group-hover:underline">{p.title}</h2>
                 <p className="mt-2 text-base">{p.summary}</p>
                 <p className="mt-auto pt-4 text-sm font-semibold text-primary">{p.steps.length} steps</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <h2 className="mt-12 text-3xl">Cheatsheets</h2>
+        <p className="mt-2 max-w-2xl">One page each, to read online or download as a PDF.</p>
+        <ul className="mt-5 grid gap-4 md:grid-cols-3">
+          {CHEATSHEETS.map((c) => (
+            <li key={c.slug}>
+              <Link href={`/learn/cheatsheets/${c.slug}`} className="card-solid group block h-full p-6">
+                <h3 className="text-xl group-hover:underline">{c.title}</h3>
+                <p className="mt-2 text-base">{c.summary}</p>
               </Link>
             </li>
           ))}

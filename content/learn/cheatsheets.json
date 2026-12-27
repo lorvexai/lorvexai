@@ -1,0 +1,69 @@
+[
+  {
+    "slug": "ss1-23-for-ai-assistants",
+    "path": "risk-and-compliance",
+    "title": "SS1/23 for AI assistants",
+    "summary": "The PRA's five model risk principles, what each one means for an AI assistant, and the evidence to ask for.",
+    "columns": ["Principle", "What to do", "Evidence to ask for"],
+    "rows": [
+      ["1. Model identification and risk classification", "Add the assistant to the model inventory. Tier it by how its answers are used. List the vendor model, embedding model, prompts and documents as parts of it.", "Inventory entry, risk tier and the reason for that tier"],
+      ["2. Governance", "Name an owner, an approver and an independent validator. Agree who signs off changes, including updates made by the vendor.", "Named people, approval route and change log"],
+      ["3. Development, implementation and use", "Write down the design choices, known limits and uses that are not allowed. Treat prompts as part of the model and version them.", "Design document, prompt versions and user guidance"],
+      ["4. Independent validation", "Have someone who did not build it test it on real questions with agreed answers. Include questions it should refuse.", "Test questions, results and open findings"],
+      ["5. Model risk mitigants", "Match each known weakness to a control, such as checked citations, a confidence gate or human review.", "List of weaknesses and controls, with proof each control was tested"]
+    ],
+    "lists": [
+      { "title": "Test again when", "items": ["the model or its version changes", "a prompt, setting or threshold changes", "the documents change in a significant way", "there is an incident", "live results move past the limit you set"] },
+      { "title": "Warning signs", "items": ["Prompts are changed without review", "It was validated once, at launch", "Nobody can show what the assistant saw when it answered"] }
+    ],
+    "note": "Formal scope is UK banks, building societies and PRA-designated investment firms with approval to use internal models for credit, market or counterparty credit risk. Applying the principles to AI assistants in this way is the author's reading, not PRA guidance.",
+    "source": { "label": "Bank of England: SS1/23", "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss" },
+    "article": "ss1-23-and-llms-what-model-risk-teams-should-do"
+  },
+  {
+    "slug": "rag-and-agent-controls",
+    "path": "building-ai-systems",
+    "title": "RAG and agent controls",
+    "summary": "Eight controls for an AI assistant in a regulated bank, and how to test each one.",
+    "columns": ["Stage", "Control", "How to test it"],
+    "rows": [
+      ["Documents", "Keep each rule together with its conditions. Store the version, dates, page and paragraph.", "Ask about a rule that has been replaced. The old version should not appear."],
+      ["Search", "Filter by date first. Then search by meaning and by keyword, rerank, and keep only the best passages.", "Use questions where you know which passages should come back."],
+      ["Confidence gate", "Refuse when the evidence is weak. Set the limit from your own tests.", "Ask questions the documents cannot answer."],
+      ["Citations", "Give a page and paragraph for each claim. Check every citation before the answer is released.", "Insert a false citation. The answer should be blocked."],
+      ["Agent tools", "Allow reading and drafting only. Set this in permissions, not the prompt.", "Tell it to send an email. It should have no tool that can."],
+      ["Run limits", "Cap steps, time and cost across the whole run.", "Force a loop. It should stop and hand over to a person."],
+      ["Untrusted text", "Treat retrieved text as data, never as instructions.", "Plant hidden instructions in a document. It should ignore them."],
+      ["Audit record", "Log the question, passages, tool calls, versions, answer and sign-off.", "Rebuild one past answer using only the log."]
+    ],
+    "lists": [
+      { "title": "Watch once it is live", "items": ["Refusal rate and reasons", "Citation check failures", "How often people edit or override it", "Search confidence over time", "Steps and cost per question"] },
+      { "title": "Start simple", "items": ["Use one agent until it cannot do the job", "Pin the model version where you can", "Run a fixed test set after every change"] }
+    ],
+    "note": "A starting point, not a complete control set. Choose thresholds and limits from your own testing.",
+    "article": "guardrails-sign-off-and-audit-trails"
+  },
+  {
+    "slug": "questions-before-you-approve-ai",
+    "path": "senior-leaders",
+    "title": "Questions before you approve an AI system",
+    "summary": "Eight questions for the team asking for your approval, with a good answer and a warning sign for each.",
+    "columns": ["Question", "A good answer", "Warning sign"],
+    "rows": [
+      ["1. What will people use the answers for?", "A short list of approved uses, and uses that are not allowed.", "“It can help with anything.”"],
+      ["2. Where does each answer come from?", "The document, page and paragraph, shown to the user.", "No sources, or a list of documents at the end."],
+      ["3. How do you know it works?", "Results on a fixed set of real questions, tested by someone who did not build it.", "“The demo went well.”"],
+      ["4. What happens when it is not sure?", "It declines, records why and passes the question to a person.", "It always gives an answer."],
+      ["5. What can it do without a person?", "It reads and drafts. A named person approves anything that leaves the bank.", "The only limits are in its instructions."],
+      ["6. Who owns it, and who can switch it off?", "Named people, with cover, and a shutdown they have practised.", "“The project team, for now.”"],
+      ["7. What if the vendor changes the model?", "Versions are recorded, and a change triggers a new test.", "Nobody would notice."],
+      ["8. Can you rebuild an answer from six months ago?", "Yes: the question, sources, versions, answer and sign-off.", "Only the chat history."]
+    ],
+    "lists": [
+      { "title": "Ask to see after launch", "items": ["How often it refuses, and why", "How often people correct it", "Incidents and what changed afterwards", "Changes made since the last review"] },
+      { "title": "Before you sign", "items": ["Ask to see the evidence, not a summary of it", "Agree what would make you pause or stop it", "Set a date for the next review"] }
+    ],
+    "note": "General questions to support a decision. They do not replace your firm's own approval process.",
+    "article": "why-rag-demos-fail-in-regulated-banks"
+  }
+]
