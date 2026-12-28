@@ -74,20 +74,22 @@ export default function CorrectionsPage() {
   return (
     <section className="section pt-12 md:pt-16">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", name: "Corrections and updates", url: "https://lorvexai.com/corrections/" }} />
-      <div className="mx-auto w-full max-w-reading px-6">
+      <div className="mx-auto w-full max-w-6xl px-6">
         <h1 className="text-4xl font-bold text-heading md:text-5xl">Corrections and updates</h1>
-        <p className="mt-5 text-lg leading-relaxed text-secondary/85">
+        <p className="mt-5 max-w-text text-lg leading-relaxed text-secondary/85">
           When a published article or briefing changes in a way that matters, it is recorded here. If you spot an error,
           please <Link href="/contact" className="text-primary underline underline-offset-2">get in touch</Link>.
         </p>
-        <ol className="mt-10 space-y-4">
+        <ol className="mt-10 border-t border-[var(--line)]">
           {LOG.map((e, i) => (
-            <li key={i} className="card-solid p-6">
-              <p className="font-mono text-xs text-primary">{e.date}</p>
-              <p className="mt-2 font-semibold text-heading">
+            <li key={i} className="grid gap-1 border-b border-[var(--line)] py-5 md:grid-cols-[180px_minmax(0,1fr)] md:gap-6">
+              <p className="font-semibold text-heading">{e.date}</p>
+              <div className="max-w-text">
+              <p className="font-semibold text-heading">
                 <Link href={e.href} className="hover:text-primary">{e.page}</Link>
               </p>
               <p className="mt-2 text-sm leading-relaxed text-secondary/80">{e.change}</p>
+              </div>
             </li>
           ))}
         </ol>

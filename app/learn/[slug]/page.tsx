@@ -53,13 +53,13 @@ export default function LearnPathPage({ params }: Props) {
         }}
       />
       <section className="section">
-        <div className="mx-auto w-full max-w-reading px-6">
+        <div className="mx-auto w-full max-w-6xl px-6">
           <Link href="/learn" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">
             All learning paths
           </Link>
           <h1 className="mt-2 text-4xl md:text-5xl">{path.title}</h1>
-          <p className="mt-4 text-lg leading-relaxed">{path.summary}</p>
-          <p className="mt-3">
+          <p className="mt-4 max-w-text text-lg leading-relaxed">{path.summary}</p>
+          <p className="mt-3 max-w-text">
             <span className="font-semibold text-heading">Who it is for:</span> {path.audience}
           </p>
           {path.diagram && (
@@ -72,7 +72,9 @@ export default function LearnPathPage({ params }: Props) {
               className="mt-8 h-auto w-full rounded border border-[var(--line)]"
             />
           )}
-          <ol className="mt-8">
+          <div className="mt-8 grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,45rem)_minmax(0,1fr)]">
+          <div>
+          <ol>
             {steps.map((s, i) => (
               <li key={s.href} className="grid grid-cols-[2.5rem_1fr] gap-x-3 border-t border-[var(--line)] py-5">
                 <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full border border-primary text-sm font-semibold text-primary">
@@ -93,6 +95,8 @@ export default function LearnPathPage({ params }: Props) {
             ))}
           </ol>
           {path.note && <p className="border-t border-[var(--line)] pt-5 text-secondary/80">{path.note}</p>}
+          </div>
+          <aside aria-label="More to use with this path">
           {sheets.map((sheet) => (
             <Link key={sheet.slug} href={`/learn/cheatsheets/${sheet.slug}`} className="card-solid group mb-4 block p-5">
               <p className="chip">{cheatsheetKind(sheet)}</p>
@@ -100,10 +104,22 @@ export default function LearnPathPage({ params }: Props) {
               <p className="mt-1">{sheet.summary}</p>
             </Link>
           ))}
+            <h2 className="text-xl">Other paths</h2>
+            <ul className="mt-1">
+              {others.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/learn/${p.slug}`} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
+                    {p.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+          </div>
         </div>
       </section>
       <section className="feature-band">
-        <div className="mx-auto w-full max-w-reading px-6 py-10 md:py-12">
+        <div className="mx-auto w-full max-w-6xl px-6 py-10 md:py-12">
           <BookCard
             title="Go further with the book"
             cover={{ src: "/books/title_page.jpg", alt: "Cover of AI for Financial Risk, Compliance and Regulatory Reporting" }}
@@ -112,18 +128,6 @@ export default function LearnPathPage({ params }: Props) {
             formats="Paperback, Kindle and Leanpub (ebook)."
             action={{ href: `/books/#${path.bookAnchor}`, label: "Explore the book" }}
           />
-        </div>
-      </section>
-      <section>
-        <div className="mx-auto w-full max-w-reading px-6 py-8">
-          <h2 className="text-xl">Other paths</h2>
-          <p className="mt-1 flex flex-wrap gap-x-6">
-            {others.map((p) => (
-              <Link key={p.slug} href={`/learn/${p.slug}`} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
-                {p.title}
-              </Link>
-            ))}
-          </p>
         </div>
       </section>
     </>

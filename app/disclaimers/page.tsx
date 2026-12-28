@@ -48,10 +48,10 @@ const sections = [
 export default function DisclaimersPage() {
   return (
     <section className="section">
-      <div className="mx-auto w-full max-w-reading px-6">
+      <div className="mx-auto w-full max-w-6xl px-6">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Legal</p>
         <h1 className="mt-3 text-4xl font-semibold text-heading md:text-5xl">Disclaimers &amp; Independence</h1>
-        <div className="mt-10 space-y-8">
+        <div className="mt-10 grid gap-5 lg:grid-cols-2">
           {sections.map((section) => (
             <article key={section.title} className="rounded-lg border border-secondary/15 bg-background/35 p-6">
               <h2 className="text-xl font-semibold text-heading">{section.title}</h2>

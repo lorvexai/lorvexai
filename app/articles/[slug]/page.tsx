@@ -115,7 +115,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* Article hero */}
       <section className="border-b border-secondary/10 bg-background/60 py-10 md:py-14">
-        <div className="mx-auto w-full max-w-reading px-6">
+        <div className="mx-auto w-full max-w-6xl px-6">
           {/* Back link */}
           <Link
             href="/articles"
@@ -190,8 +190,10 @@ export default async function BlogPost({ params }: { params: { slug: string } })
 
       {/* Article body */}
       <section className="py-12 md:py-16">
-        <div className="mx-auto w-full max-w-reading px-6">
-          <aside className="card-glow mb-8 p-6" aria-label="At a glance">
+        <div className="mx-auto w-full max-w-6xl px-6">
+          {/* From lg up the contents panel sits beside the text and stays in view. On phones it comes first. */}
+          <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,45rem)_minmax(0,1fr)]">
+          <aside className="card-glow self-start p-6 lg:sticky lg:top-24 lg:order-2 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto" aria-label="At a glance">
             <p className="text-sm font-semibold text-primary">At a glance</p>
             <p className="mt-2 text-sm text-secondary/80">
               {readingTime} min read · Published {post.date}
@@ -200,7 +202,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
             {toc.filter((t) => t.level === 2).length >= 3 && (
               <nav className="mt-4 border-t border-secondary/15 pt-4" aria-label="Table of contents">
                 <p className="text-sm font-semibold text-heading">In this article</p>
-                <ol className="mt-2 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
+                <ol className="mt-2 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2 lg:grid-cols-1">
                   {toc
                     .filter((t) => t.level === 2)
                     .map((t) => (
@@ -214,6 +216,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
               </nav>
             )}
           </aside>
+          <div className="min-w-0">
           <CopyCodeButton />
           {rawHtml.includes("language-mermaid") && <MermaidRenderer />}
           {rawHtml.includes("data-diagram") && <DiagramMounter />}
@@ -306,13 +309,15 @@ export default async function BlogPost({ params }: { params: { slug: string } })
           <p className="mt-10 text-xs leading-relaxed text-secondary/70" id="how-to-cite">
             How to cite: Kotha, S. R. ({post.publishedAt.slice(0, 4)}). {post.title}. LorvexAI. {normalizedSiteUrl}/articles/{params.slug}/
           </p>
+          </div>
+          </div>
         </div>
       </section>
 
       {/* Related articles */}
       {relatedPosts.length > 0 && (
         <section className="border-t border-secondary/10 bg-background/40 py-12">
-          <div className="mx-auto w-full max-w-reading px-6">
+          <div className="mx-auto w-full max-w-6xl px-6">
             <div className="mb-6 flex items-center justify-between">
               <div>
                 <p className="mb-1 font-mono text-xs uppercase tracking-[0.14em] text-secondary/70">
