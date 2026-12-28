@@ -6,7 +6,7 @@ type Step = { icon: MotifName; title: string; body: React.ReactNode; tone?: "ok"
 const FOUND: Step[] = [
   { icon: "page", title: "Regulatory question", body: "Can a material model change go live before independent validation?" },
   { icon: "page", title: "Applicable rule", body: "AWB Model Risk Policy §4.2, version 3, in force" },
-  { icon: "passage", title: "Evidence verified", body: <mark>“Material changes must be independently validated before use.”</mark>, tone: "ok" },
+  { icon: "passage", title: "Evidence verified", body: <>Quoted from the policy: <mark>“Material changes must be independently validated before use.”</mark></>, tone: "ok" },
   { icon: "check", title: "Cited answer", body: "No. It must be validated first. [§4.2, v3]", tone: "ok" }
 ];
 
