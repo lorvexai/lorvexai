@@ -1,0 +1,373 @@
+{
+  "number": 7,
+  "slug": "2026-12-28-issue-7",
+  "date": "2026-12-28",
+  "status": "published",
+  "title": "UK Basel 3.1 goes live on 1 January, the EBA bridges a 31 December sovereign-exposure cliff, and the RBI issues voluntary AI guidance.",
+  "summary": "UK Basel 3.1 applies from Friday 1 January 2027, the EBA covers the end of the Article 500a CRR transitional treatment with a no-action letter, the RBI issues voluntary AI guidance, and JCB and Google Cloud Japan sign an MOU on agent payments.",
+  "masthead": {
+    "strapline": "Weekly for risk & regulatory reporting",
+    "ticker": ["Issue 7", "Mon 28 Dec 2026", "Window 21–28 Dec", "UK · EU · US · IN · Global"]
+  },
+  "headline": {
+    "label": "Lead story · UK · EU · 31 Dec to 1 Jan",
+    "region": "UK · EU",
+    "title": "Two cliffs this week: UK Basel 3.1 go-live and the EU sovereign-exposure gap",
+    "body": [
+      "UK Basel 3.1 applies from Friday 1 January 2027. The PRA's last low-impact amendments, LIAF03/26 (16 December), tidy definitions, liquidity references and templates, with some taking effect on 31 December. Operational incident templates follow on 18 March 2027.",
+      "In the EU, the Article 500a CRR transitional treatment for euro exposures to non-euro member states expires on 31 December. On 21 December the EBA told supervisors not to act on the resulting risk weights and large exposure limits until the new treatment applies. The no-action letter is a staff position, so it does not change the law."
+    ],
+    "refs": ["PS1/26", "LIAF03/26", "CRR Art. 500a"],
+    "soWhatTitle": "So what for you",
+    "sources": [
+      {
+        "label": "PRA LIAF03/26",
+        "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/december/low-impact-amendments-finalisation-december-2026"
+      },
+      {
+        "label": "EBA, 21 Dec",
+        "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-no-action-letter-transitional-treatment-sovereign-exposures-issued-non-domestic"
+      },
+      {
+        "label": "PRA PS1/26",
+        "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/january/implementation-of-basel-3-1-final-rules-policy-statement"
+      }
+    ]
+  },
+  "takeaways": [
+    "Walk LIAF03/26 against your Day-1 rule mapping. Check the 31 December template changes first.",
+    "For EU groups with euro exposures to non-euro states, document the calculation basis you will use from 1 January and who signed it off.",
+    "Re-run shadow banking entity classification against Tier 1 capital ahead of 1 April.",
+    "Keep a holiday-week watch rota. A bad Day-1 run in reporting is cheaper to catch on 4 January than at month end."
+  ],
+  "numbers": [
+    {
+      "value": "4 days",
+      "label": "Until UK Basel 3.1 goes live on 1 January 2027"
+    },
+    {
+      "value": "1 Apr 2027",
+      "label": "EBA amended shadow banking exposure guidelines start to apply"
+    },
+    {
+      "value": "26",
+      "label": "FREE-AI recommendations reportedly behind the RBI's new voluntary AI guidance"
+    }
+  ],
+  "sections": [
+    {
+      "id": "finance-regulation",
+      "title": "Finance regulation",
+      "intro": "Capital, reporting, resolution. Week to 28 December. A holiday week, so thin.",
+      "items": [
+        {
+          "region": "EU · EBA · 21 Dec",
+          "title": "No-action letter bridges a 31 December cliff",
+          "refs": ["CRR Art. 500a", "CRR Art. 114(2)"],
+          "body": "The transitional treatment for euro exposures to non-euro EU states under Article 500a CRR ends on 31 December. The EBA asks supervisors not to act on risk weights or large exposure limits for these exposures until the new treatment applies. Legislators have provisionally agreed one, but it will not be in force by 1 January.",
+          "why": "Staff view, not law. Hold your calculation approach steady and record the assumption.",
+          "sources": [
+            {
+              "label": "EBA press release",
+              "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-no-action-letter-transitional-treatment-sovereign-exposures-issued-non-domestic"
+            }
+          ]
+        },
+        {
+          "region": "EU · EBA · 22 Dec",
+          "title": "Shadow banking exposure guidelines are amended",
+          "refs": ["CRR Art. 395(2)"],
+          "body": "Guidelines apply from 1 April 2027. They align with CRR3 and harmonised criteria for identifying shadow banking entities. The 0.25% materiality threshold stays but is now measured against Tier 1 capital, not eligible capital. The EBA expects limited impact.",
+          "why": "Re-run entity classification and large exposure data against Tier 1 before April.",
+          "sources": [
+            {
+              "label": "EBA press release",
+              "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-amended-guidelines-limits-exposures-shadow-banking-entities"
+            }
+          ]
+        },
+        {
+          "region": "EU · EBA · 22 Dec",
+          "title": "Consultation: faster prior permission for own funds cuts",
+          "refs": ["RTS own funds / eligible liabilities"],
+          "body": "Draft RTS amendments would shorten the timeframe, trim the information authorities need and ease general prior permission for eligible liabilities. A companion Opinion urges the Commission to replace some authorisations with notifications in the CRR. Comments by 19 March 2027. Hearing 23 February, registration by 16 February.",
+          "why": "Capital planning and buyback timetables could shorten if adopted.",
+          "sources": [
+            {
+              "label": "EBA press release",
+              "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-consults-streamlining-prior-permission-process-reducing-own-funds-and-eligible-liabilities-and"
+            }
+          ]
+        },
+        {
+          "region": "EU · EBA · 21 Dec",
+          "title": "Pillar 3: SNCI publication and ESG ITS [verify]",
+          "body": "A legal-update digest lists a methodology for central publication of disclosures by small non-complex institutions and a revised final draft ITS on ESG Pillar 3. I did not open the EBA pages for this item.",
+          "why": "Check your Pillar 3 owners have seen it before relying on this summary.",
+          "sources": [
+            {
+              "label": "Paul Hastings digest (secondary)",
+              "url": "https://www.paulhastings.com/thought-leadership/daily-financial-regulation-update-tuesday-december-22-2026"
+            }
+          ]
+        },
+        {
+          "region": "US · Fed · 21 Dec",
+          "title": "Large-bank capital requirement frozen at 2026 levels",
+          "body": "The Board will keep the additional requirement for the largest banks at 2026 levels through 31 December 2027. Changes finalised earlier in December take effect 1 January 2028. The release page does not use the term GSIB; trade press calls it the GSIB surcharge [verify].",
+          "why": "No step-up in 2027, so plan on the 2028 recalibration.",
+          "sources": [
+            {
+              "label": "Federal Reserve",
+              "url": "https://federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm"
+            }
+          ]
+        },
+        {
+          "region": "UK · BoE · 22 Dec",
+          "title": "Persia International Bank petitions for administration",
+          "body": "The Bank and PRA say they are minded not to object. If the court approves, the FSCS would pay eligible deposits up to £120,000 (£240,000 joint). The bank is a UK subsidiary of two Iranian banks, sanctioned again since 29 September 2025. The Bank calls the wider sector safe and well capitalised.",
+          "why": "Sanctions-driven wind-down, not a system signal. Check any exposure and FSCS data readiness.",
+          "sources": [
+            {
+              "label": "Bank of England statement",
+              "url": "https://www.bankofengland.co.uk/news/2026/december/bank-of-england-statement-persia-international-bank-plc"
+            }
+          ]
+        },
+        {
+          "region": "UK · PRA · 16 Dec · catch-up",
+          "title": "Final low-impact amendments before Basel 3.1",
+          "refs": ["LIAF03/26", "LIAC02/26", "PS7/26"],
+          "body": "Finalises LIAC02/26. It fixes Basel 3.1 and CRR definitions, LCR treatment of non-UK covered bonds and reporting templates, and deletes 28 EU-derived guidelines from SoP1/19. Some changes apply 31 December 2026, most on 1 January 2027, and operational incident templates on 18 March 2027.",
+          "why": "Last chance to align rulebook mapping and templates before go-live.",
+          "sources": [
+            {
+              "label": "PRA LIAF03/26",
+              "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/december/low-impact-amendments-finalisation-december-2026"
+            }
+          ]
+        },
+        {
+          "region": "HK · IN · BCBS · SEC · CFPB",
+          "title": "Not covered this week",
+          "body": "No new HKMA, SFC, RBI banking, SEBI, IFSCA or Basel Committee item was verified in the window. A quiet holiday week.",
+          "why": "Silence is not a clean bill. Check regulator feeds yourself.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "ai-regulation",
+      "title": "Global AI regulation",
+      "intro": "Two catch-up items. Nothing binding landed in the window.",
+      "items": [
+        {
+          "region": "IN · RBI · 10 Dec · catch-up",
+          "title": "RBI issues voluntary AI guidance for finance",
+          "refs": ["RAAI Guidance 2026"],
+          "body": "Guidance on Responsible Adoption of AI covers banks, NBFCs, fintechs and AI providers. It asks for board-approved AI policies, risk tolerances, human oversight of significant decisions, customer disclosure and human fallback, kill-switch safeguards and accountability for third-party AI. Press reports say it builds on the FREE-AI committee's 26 recommendations. The RBI says it will consider formal rules later.",
+          "why": "Voluntary today, but a likely template for supervisory questions. Map it to your model inventory. Circular reference number unconfirmed [verify].",
+          "sources": [
+            {
+              "label": "RBI notifications",
+              "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx"
+            },
+            {
+              "label": "The Tribune",
+              "url": "https://www.tribuneindia.com/news/business/rbi-issues-ai-framework-for-financial-sector-signals-possible-regulations-as-adoption-grows"
+            }
+          ]
+        },
+        {
+          "region": "US · FINRA · Dec",
+          "title": "2027 oversight report extends to agentic AI [verify]",
+          "body": "Firms are pointed to governance, human oversight, validation before deployment, vendor review of embedded AI, and limits on agent authority, with firm-deployed agents kept away from trading, payment and account-change systems. These are observed practices, not new rules. Customer-directed agents are not addressed. I did not open FINRA's own page.",
+          "why": "A usable control checklist for any broker-dealer or bank affiliate running agents.",
+          "sources": [
+            {
+              "label": "Morgan Lewis summary, 23 Dec",
+              "url": "https://www.morganlewis.com/pubs/2026/12/finras-2027-regulatory-oversight-report-ai-23-5-trading-private-credit-event-contracts-and-more"
+            }
+          ]
+        },
+        {
+          "region": "EU · UK · HK · SG · BCBS",
+          "title": "Not covered this week",
+          "body": "No new EU AI Act or digital omnibus step, PRA/FCA, HKMA, MAS or international standard-setter item was verified in the window.",
+          "why": "Keep inventories and classification moving without waiting for news.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "ai-fintech",
+      "title": "AI and fintech technology",
+      "intro": "Agent payments, quantum readiness and payments rails.",
+      "items": [
+        {
+          "region": "JP · Agentic payments · 23 Dec",
+          "title": "JCB and Google Cloud Japan sign an MOU",
+          "body": "The card network will explore agentic commerce, including a proof of concept on verifying and recording that an agent-initiated transaction reflects the user's real intent, plus Google Wallet integration. Specific initiatives and timing are still to be set. Source is Japanese trade press.",
+          "why": "Consent evidence for agent payments is becoming a product requirement, not a research topic.",
+          "sources": [
+            {
+              "label": "Payment Navi",
+              "url": "https://paymentnavi.com/paymentnews/188752.html"
+            }
+          ]
+        },
+        {
+          "region": "US · Quantum · 22 Dec",
+          "title": "House leaders press finance to move to post-quantum cryptography",
+          "body": "Chairs and ranking members of the House Intelligence and Financial Services committees wrote to financial trade associations urging urgency, including help for smaller institutions. It sets no timetable or legal requirement.",
+          "why": "A signal for supervisory interest. Start a cryptographic inventory now.",
+          "sources": [
+            {
+              "label": "Consumer Finance Monitor",
+              "url": "https://www.consumerfinancemonitor.com/2026/12/23/house-intelligence-and-financial-services-leaders-urge-financial-institutions-to-accelerate-transition-to-post-quantum-cryptography/"
+            }
+          ]
+        },
+        {
+          "region": "Payments · Peru · India [verify]",
+          "title": "Peru pilots a UPI-style system built with NPCI",
+          "body": "A daily digest reports a pilot of TAPP, with eight institutions and fewer than 1,000 accounts, running to March 2027. The same digest says India's proposed 0.4% merchant fee on UPI payments above INR 2,000 remains on hold. Both are unconfirmed against primary pages.",
+          "why": "Digital public infrastructure keeps exporting. Watch for the next adopter.",
+          "sources": [
+            {
+              "label": "Behind Fintech digest, 24 Dec (secondary)",
+              "url": "https://behindfintech.substack.com/p/behind-fintech-daily-24-december"
+            }
+          ]
+        },
+        {
+          "region": "EU · France · tokenisation [verify]",
+          "title": "French authorities back euro stablecoins and tokenised deposits",
+          "body": "The same digest says the Treasury, Banque de France and AMF recommended euro stablecoins, tokenised deposits and a European clearing mechanism for 24/7 markets. I could not open the primary document.",
+          "why": "Treat as direction of travel. Do not plan against it yet.",
+          "sources": [
+            {
+              "label": "Behind Fintech digest (secondary)",
+              "url": "https://behindfintech.substack.com/p/behind-fintech-daily-24-december"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "radar": [
+    {
+      "status": "Now",
+      "title": "Day-1 Basel 3.1 data",
+      "text": "Final lineage checks on templates and definitions before Friday."
+    },
+    {
+      "status": "Now",
+      "title": "Agent authority limits",
+      "text": "Cap what firm-run agents may touch. FINRA practices are a start."
+    },
+    {
+      "status": "Building",
+      "title": "Agent consent evidence",
+      "text": "Record user intent for agent payments, per the JCB pilot."
+    },
+    {
+      "status": "Building",
+      "title": "Crypto inventory",
+      "text": "List where quantum-vulnerable cryptography sits."
+    },
+    {
+      "status": "Watch",
+      "title": "Payments-rail exports",
+      "text": "TAPP-style pilots built on India's UPI model. Unconfirmed."
+    },
+    {
+      "status": "Watch",
+      "title": "Euro tokenised deposits",
+      "text": "French recommendation. Direction only."
+    }
+  ],
+  "comingUpTitle": "Dates ahead",
+  "comingUp": [
+    {
+      "date": "31 Dec 2026",
+      "text": "EBA Art. 500a transitional treatment ends (no-action letter applies). PRA IMO and third-country branch template changes take effect.",
+      "major": true
+    },
+    {
+      "date": "1 Jan 2027",
+      "text": "UK Basel 3.1 goes live (PS1/26). Basel 3.1/CRR definition fixes and liquidity consequential amendments apply.",
+      "major": true
+    },
+    {
+      "date": "18 Jan 2027",
+      "text": "OCC GENIUS Act Prior Approval Requirement begins (OCC Bulletin 2026-65, per Issue 6)."
+    },
+    {
+      "date": "1 Feb 2027",
+      "text": "EBA technical package v4.4 feedback due (per Issue 6)."
+    },
+    {
+      "date": "5 Feb 2027",
+      "text": "AMLA hearing on risk-factor guidelines (per Issue 6)."
+    },
+    {
+      "date": "16 Feb 2027",
+      "text": "NYDFS agentic AI RFI closes (per Issue 6). Registration for the EBA own funds hearing closes."
+    },
+    {
+      "date": "23 Feb 2027",
+      "text": "EBA public hearing on own funds and eligible liabilities RTS."
+    },
+    {
+      "date": "Beyond 8 weeks",
+      "text": "19 Mar: EBA own funds RTS and AMLA consultations close. 1 Apr: EBA shadow banking guidelines apply."
+    }
+  ],
+  "sourceList": [
+    {
+      "label": "Federal Reserve: capital requirement, 21 Dec",
+      "url": "https://federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm"
+    },
+    {
+      "label": "EBA: Art. 500a no-action letter, 21 Dec",
+      "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-no-action-letter-transitional-treatment-sovereign-exposures-issued-non-domestic"
+    },
+    {
+      "label": "EBA: shadow banking guidelines, 22 Dec",
+      "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-amended-guidelines-limits-exposures-shadow-banking-entities"
+    },
+    {
+      "label": "EBA: own funds prior permission consultation, 22 Dec",
+      "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-consults-streamlining-prior-permission-process-reducing-own-funds-and-eligible-liabilities-and"
+    },
+    {
+      "label": "PRA: LIAF03/26, 16 Dec",
+      "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/december/low-impact-amendments-finalisation-december-2026"
+    },
+    {
+      "label": "Bank of England: Persia International Bank, 22 Dec",
+      "url": "https://www.bankofengland.co.uk/news/2026/december/bank-of-england-statement-persia-international-bank-plc"
+    },
+    {
+      "label": "RBI: notifications (RAAI Guidance, 10 Dec)",
+      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx"
+    },
+    {
+      "label": "Morgan Lewis: FINRA 2027 report",
+      "url": "https://www.morganlewis.com/pubs/2026/12/finras-2027-regulatory-oversight-report-ai-23-5-trading-private-credit-event-contracts-and-more"
+    },
+    {
+      "label": "Consumer Finance Monitor: post-quantum letter",
+      "url": "https://www.consumerfinancemonitor.com/2026/12/23/house-intelligence-and-financial-services-leaders-urge-financial-institutions-to-accelerate-transition-to-post-quantum-cryptography/"
+    },
+    {
+      "label": "Payment Navi: JCB and Google Cloud Japan",
+      "url": "https://paymentnavi.com/paymentnews/188752.html"
+    }
+  ],
+  "method": "Primary pages were opened for the Fed, EBA (three items), PRA, Bank of England and RBI notifications index. The RBI and FINRA items rest partly on press and law-firm summaries. Items marked verify are not confirmed against a primary page. Items marked catch-up were published before 21 December and not covered earlier. Last week's Issue 6 items were not repeated except as calendar dates.",
+  "teaser": "Basel 3.1 goes live in the UK on Friday, and the EBA has bridged its 31 December sovereign-exposure cliff with a no-action letter.\nThe RBI has issued voluntary AI guidance and FINRA's 2027 report sets out agent controls, while JCB and Google test proof of user intent for agent payments.\nRegAI Brief 7: what risk and reporting leaders should do before 1 January.",
+  "disclaimer": "Personal opinion and a summary of public sources by Sree. Not legal, financial or regulatory advice. Check the regulator's text before acting. Dates and figures are as reported on the linked pages on 28 December 2026."
+}
