@@ -20,7 +20,7 @@ export default function ArticlesPage() {
         <h1 className="text-4xl font-bold leading-tight text-heading md:text-5xl">
           AI systems a regulated bank can defend
         </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-secondary/85">
+        <p className="mt-5 max-w-text text-lg leading-relaxed text-secondary/85">
           Practical writing on RAG, agents and orchestration in finance, risk and regulatory reporting. Most pieces build
           on the AWB case study from the book.
         </p>

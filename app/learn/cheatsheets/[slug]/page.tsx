@@ -39,11 +39,11 @@ export default function CheatsheetPage({ params }: Props) {
 
   return (
     <section className="section">
-      <div className="mx-auto w-full max-w-5xl px-6">
+      <div className="mx-auto w-full max-w-6xl px-6">
         <p><Link href="/learn" className={`${LINK} inline-flex min-h-11 items-center text-sm`}>Back to Learn</Link></p>
         <p className="chip mt-2">{cheatsheetKind(sheet)}</p>
         <h1 className="mt-2 text-4xl md:text-5xl">{sheet.title}</h1>
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed">{sheet.summary}</p>
+        <p className="mt-4 max-w-text text-lg leading-relaxed">{sheet.summary}</p>
         <a href={`${base}${cheatsheetDownload(sheet)}`} className="btn-primary mt-6 min-h-11 text-sm">
           {sheet.template ? "Download the Excel template" : "Download the PDF (1 page)"}
         </a>
@@ -83,7 +83,7 @@ export default function CheatsheetPage({ params }: Props) {
           ))}
         </div>
 
-        <p className="mt-6 max-w-3xl text-sm text-secondary/80">
+        <p className="mt-6 max-w-text text-sm text-secondary/80">
           {sheet.note}{" "}
           {sheet.source && (
             <>Source: <a href={sheet.source.url} target="_blank" rel="noopener noreferrer" className={LINK}>{sheet.source.label}</a>.{" "}</>

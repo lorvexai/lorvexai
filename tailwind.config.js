@@ -11,6 +11,12 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // Two rules for the whole site. Wide pages use max-w-6xl with running text at max-w-text.
+      // Reading pages (articles, issues, legal) use max-w-reading, which is the same text width plus side padding.
+      maxWidth: {
+        text: "45rem",
+        reading: "48rem"
+      },
       colors: {
         background: "rgb(var(--color-background-rgb) / <alpha-value>)",
         primary: "rgb(var(--color-primary-rgb) / <alpha-value>)",

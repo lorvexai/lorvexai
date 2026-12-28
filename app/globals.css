@@ -380,7 +380,7 @@ a.card-glow:hover, a.card-solid:hover, .card-solid.group:hover { border-color: r
 
 /* ── Article reading comfort ──────────────────────────────── */
 .prose { font-size: 1.125rem; line-height: 1.75; }
-.prose :where(p, li) { max-width: 70ch; }
+.prose :where(p, li) { max-width: 45rem; }
 .prose h2 { letter-spacing: -0.03em; }
 
 /* ── Dark theme ────────────────────────────────────────────────

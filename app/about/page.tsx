@@ -49,15 +49,15 @@ export default function AboutPage() {
             <h1 className="text-4xl font-bold leading-tight md:text-5xl">
               <span className="text-heading">From regulatory reporting at global banks to AI that stands up to the same scrutiny.</span>
             </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-secondary/85">
+            <p className="mt-5 max-w-text text-lg leading-relaxed text-secondary/85">
               I work where finance meets AI. I have led and contributed to large finance, risk and regulatory reporting
               programmes at global banks, and I work hands-on with the AI that is changing them.
             </p>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-secondary/80">
+            <p className="mt-4 max-w-text text-base leading-relaxed text-secondary/80">
               In regulatory reporting, every number needs a source, an owner and an explanation. I hold AI to the same
               standard: useful day to day, clear about how it reached an answer, and ready to be questioned.
             </p>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-secondary/80">
+            <p className="mt-4 max-w-text text-base leading-relaxed text-secondary/80">
               LorvexAI is where I publish that perspective, through a book, practical reference material and the weekly
               briefing.
             </p>
@@ -86,7 +86,7 @@ export default function AboutPage() {
       <section className="section py-8 md:py-10">
         <div className="mx-auto w-full max-w-6xl px-6">
           <h2 className="text-3xl font-semibold text-heading">What I bring</h2>
-          <div className="mt-5 max-w-3xl space-y-5">
+          <div className="mt-5 max-w-text space-y-5">
             {PERSPECTIVE.map(([t, d]) => (
               <p key={t} className="text-base leading-relaxed text-secondary/85">
                 <strong className="text-heading">{t}. </strong>
@@ -129,7 +129,7 @@ export default function AboutPage() {
         <div className="mx-auto w-full max-w-6xl px-6">
           <div className="rounded-2xl border border-primary/25 bg-primary/10 p-6 md:p-8">
             <h2 className="text-xl font-semibold text-heading">Independence</h2>
-            <p className="mt-2 max-w-3xl text-base leading-relaxed text-secondary/85">
+            <p className="mt-2 max-w-text text-base leading-relaxed text-secondary/85">
               LorvexAI is personal, independent research and publishing. It does not represent the views of any current or
               former employer, client, regulator or other organisation. The material is educational and informational only;
               it is not legal, financial, regulatory, compliance or professional advice.

@@ -57,9 +57,9 @@ export default function StartHerePage() {
   return (
     <section className="section pt-12 md:pt-16">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", name: "Start here", url: "https://lorvexai.com/start-here/" }} />
-      <div className="mx-auto w-full max-w-5xl px-6">
+      <div className="mx-auto w-full max-w-6xl px-6">
         <h1 className="text-4xl font-bold text-heading md:text-5xl">Start here</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-secondary/85">
+        <p className="mt-5 max-w-text text-lg leading-relaxed text-secondary/85">
           LorvexAI is an independent publication on AI that banks can govern, audit and defend, written by Sreedhara Reddy
           Kotha. Pick the path that matches what you need.
         </p>
@@ -80,7 +80,7 @@ export default function StartHerePage() {
             </article>
           ))}
         </div>
-        <p className="mt-10 max-w-3xl text-xs leading-relaxed text-secondary/70">
+        <p className="mt-10 max-w-text text-xs leading-relaxed text-secondary/70">
           Independent, educational writing. Not legal, regulatory or investment advice, and not the view of any employer.
           Spotted a mistake? See the <Link href="/corrections" className="text-primary underline underline-offset-2">corrections log</Link>.
         </p>

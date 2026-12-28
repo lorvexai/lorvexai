@@ -101,7 +101,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
         }}
       />
       <section className="section pb-6 pt-12 md:pt-16">
-        <div className="mx-auto w-full max-w-4xl px-6">
+        <div className="mx-auto w-full max-w-reading px-6">
           <Link href="/newsletter" className="inline-flex items-center gap-2 text-sm text-primary hover:text-heading">
             <ArrowLeft size={14} aria-hidden="true" /> All issues
           </Link>
@@ -121,7 +121,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
             )}
           </div>
           <h1 className="mt-5 text-3xl font-bold leading-tight md:text-5xl">{issue.title}</h1>
-          <p className="mt-4 max-w-2xl text-lg text-secondary/75">{issue.summary}</p>
+          <p className="mt-4 max-w-text text-lg text-secondary/75">{issue.summary}</p>
           {issue.masthead && (
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1 border-y border-[var(--line)] py-3 font-mono text-xs uppercase tracking-wide text-secondary" aria-label="Issue details">
               {issue.masthead.ticker.map((t) => (
@@ -161,7 +161,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
 
       {issue.numbers && issue.numbers.length > 0 && (
         <section className="pb-6" aria-label="Headline numbers">
-          <div className="mx-auto grid w-full max-w-4xl gap-4 px-6 sm:grid-cols-3">
+          <div className="mx-auto grid w-full max-w-reading gap-4 px-6 sm:grid-cols-3">
             {issue.numbers.map((n) => (
               <div key={n.value} className="card-glow p-5">
                 <p className="text-3xl font-bold text-primary">{n.value}</p>
@@ -173,7 +173,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
       )}
 
       <section className="pb-6">
-        <div className="mx-auto w-full max-w-4xl px-6">
+        <div className="mx-auto w-full max-w-reading px-6">
           <article className="card-glow p-7 md:p-9">
             {issue.headline.label ? (
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">{issue.headline.label}</p>
@@ -212,7 +212,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
 
       {issue.sections.map((section) => (
         <section key={section.id} id={section.id} className="scroll-mt-28 py-8">
-          <div className="mx-auto w-full max-w-4xl px-6">
+          <div className="mx-auto w-full max-w-reading px-6">
             <h2 className="text-2xl font-semibold md:text-3xl">{section.title}</h2>
             {section.intro && <p className="mt-2 text-sm text-secondary/75">{section.intro}</p>}
             <div className="mt-5 space-y-5">
@@ -236,7 +236,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
 
       {issue.radar && issue.radar.length > 0 && (
         <section id="radar" className="scroll-mt-28 py-8">
-          <div className="mx-auto w-full max-w-4xl px-6">
+          <div className="mx-auto w-full max-w-reading px-6">
             <h2 className="text-2xl font-semibold md:text-3xl">Technology radar</h2>
             <ul className="mt-5 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
               {issue.radar.map((t) => (
@@ -255,7 +255,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
 
       {issue.comingUp && issue.comingUp.length > 0 && (
         <section id="coming-up" className="scroll-mt-28 py-8">
-          <div className="mx-auto w-full max-w-4xl px-6">
+          <div className="mx-auto w-full max-w-reading px-6">
             <h2 className="text-2xl font-semibold md:text-3xl">{issue.comingUpTitle ?? "Coming up"}</h2>
             <ol className="mt-5 space-y-3 border-l border-secondary/20 pl-5">
               {issue.comingUp.map((c) => (
@@ -274,7 +274,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
 
       {issue.sourceList && issue.sourceList.length > 0 && (
         <section id="sources" className="scroll-mt-28 py-8">
-          <div className="mx-auto w-full max-w-4xl px-6">
+          <div className="mx-auto w-full max-w-reading px-6">
             <h2 className="text-2xl font-semibold md:text-3xl">Sources</h2>
             <ol className="mt-5 list-decimal space-y-2 pl-6 text-sm leading-relaxed text-secondary/85">
               {issue.sourceList.map((s) => (
@@ -291,7 +291,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
       )}
 
       <section id={issue.headline.soWhatTitle ? undefined : "takeaways"} className="scroll-mt-28 py-8">
-        <div className="mx-auto w-full max-w-4xl px-6">
+        <div className="mx-auto w-full max-w-reading px-6">
           {!issue.headline.soWhatTitle && (
             <div className="card-glow p-7">
               <h2 className="text-2xl font-semibold">Practitioner takeaways</h2>

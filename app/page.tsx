@@ -197,7 +197,7 @@ export default function HomePage() {
       <section className={RULE}>
         <div className={`${WRAP} py-12`}>
           <h2 className="text-3xl md:text-4xl">The AWB Build</h2>
-          <p className="mt-3 max-w-2xl text-secondary/80">
+          <p className="mt-3 max-w-text text-secondary/80">
             Follow a fictional UK bank as it develops a regulatory AI assistant, from an early prototype to a controlled system
             with citations, permissions, human oversight and audit evidence.
           </p>
@@ -231,7 +231,7 @@ export default function HomePage() {
       <section>
         <div className={`${WRAP} py-12`}>
           <h2 className="text-2xl md:text-3xl">Who writes this</h2>
-          <p className="mt-3 max-w-3xl">
+          <p className="mt-3 max-w-text">
             Sreedhara Reddy Kotha has led and contributed to finance, risk and regulatory reporting programmes at global banks, and wrote the book above.
           </p>
           <p className="mt-1 text-sm text-secondary/70">LorvexAI is independent and does not represent any employer, client or regulator.</p>

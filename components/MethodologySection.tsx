@@ -49,7 +49,7 @@ export default function MethodologySection() {
         <h2 className="text-3xl font-semibold text-heading md:text-4xl">
           AI Methodology & Design Framework
         </h2>
-        <p className="mt-4 max-w-2xl text-secondary/80">
+        <p className="mt-4 max-w-text text-secondary/80">
           A structured design model that aligns education, architecture, governance,
           and educational prototyping for controlled AI systems.
         </p>

@@ -20,7 +20,7 @@ export default function LearnPage() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Learn", description: DESCRIPTION, url: "https://lorvexai.com/learn/" }} />
       <div className="mx-auto w-full max-w-6xl px-6">
         <h1 className="text-4xl md:text-5xl">Learn</h1>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed">
+        <p className="mt-4 max-w-text text-lg leading-relaxed">
           Short reading paths on AI that a bank can govern, audit and defend. Pick the one closest to your job and follow the
           steps in order. Everything is free, with no sign-up.
         </p>
@@ -36,7 +36,7 @@ export default function LearnPage() {
           ))}
         </ul>
         <h2 className="mt-12 text-3xl">Cheatsheets and templates</h2>
-        <p className="mt-2 max-w-2xl">Read each one online. Three come as a one-page PDF, and three come with an Excel template you can adapt.</p>
+        <p className="mt-2 max-w-text">Read each one online. Three come as a one-page PDF, and three come with an Excel template you can adapt.</p>
         <ul className="mt-5 grid gap-4 md:grid-cols-3">
           {CHEATSHEETS.map((c) => (
             <li key={c.slug}>
