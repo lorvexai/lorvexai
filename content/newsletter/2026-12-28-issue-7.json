@@ -286,7 +286,7 @@
     {
       "status": "Building",
       "title": "Agent consent evidence",
-      "text": "Record user intent for agent payments, per the JCB pilot."
+      "text": "Record user intent for agent payments, as JCB plans to explore."
     },
     {
       "status": "Building",
@@ -404,6 +404,6 @@
     }
   ],
   "method": "Official sources are linked for the Fed, EBA, PRA, Bank of England, RBI, FINRA and AMF items. The Peru, India, JCB and post-quantum items rest on press or law-firm reports. Items marked catch-up were published before 21 December and not covered earlier. Last week's Issue 6 items were not repeated except as calendar dates. Updated later on 28 December 2026: sources were added, and the number of institutions in Peru's pilot was corrected from eight to seven.",
-  "teaser": "Basel 3.1 goes live in the UK on Friday, and the EBA has bridged its 31 December sovereign-exposure cliff with a no-action letter.\nThe RBI has issued voluntary AI guidance and FINRA's 2027 report sets out agent controls, while JCB and Google test proof of user intent for agent payments.\nRegAI Brief 7: what risk and reporting leaders should do before 1 January.",
+  "teaser": "Basel 3.1 goes live in the UK on Friday, and the EBA has bridged its 31 December sovereign-exposure cliff with a no-action letter.\nThe RBI has issued voluntary AI guidance and FINRA's 2027 report sets out agent controls, while JCB and Google Cloud Japan agree to explore proof of user intent for agent payments.\nRegAI Brief 7: what risk and reporting leaders should do before 1 January.",
   "disclaimer": "Personal opinion and a summary of public sources by Sree. Not legal, financial or regulatory advice. Check the regulator's text before acting. Dates and figures are as reported on the linked pages on 28 December 2026."
 }
