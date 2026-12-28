@@ -41,6 +41,7 @@ FICTION = (
     "The sample rows describe Avon & Wessex Bank (AWB), a fictional UK bank, and fictional vendors. "
     "They are illustrations, not real institutions, systems or vendor notices. Delete them before you use the sheet."
 )
+USE = "You may adapt and use this template within your own organisation. You may not resell it."
 SOURCE = "Source: LorvexAI, https://lorvexai.com/learn/"
 VERSION = "1.1"
 UPDATED = "28 December 2026"
@@ -60,6 +61,7 @@ def readme(wb, title, purpose, steps, notes):
     rows += [(n, BODY_FONT) for n in notes]
     rows += [("", None), ("About the sample data", Font(bold=True, size=12, color=NAVY)), (FICTION, BODY_FONT),
              ("", None), ("Not professional advice", Font(bold=True, size=12, color=NAVY)), (DISCLAIMER, BODY_FONT),
+             ("", None), ("Using this template", Font(bold=True, size=12, color=NAVY)), (USE, BODY_FONT),
              ("", None), (SOURCE, Font(italic=True, size=10, color="5A6475"))]
     for i, (text, font) in enumerate(rows, 1):
         c = ws.cell(row=i, column=1, value=text)
