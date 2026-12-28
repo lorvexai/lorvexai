@@ -75,7 +75,7 @@ export default function HomePage() {
               Independent insights and practical designs for AI in banking, financial risk, compliance and regulatory reporting.
             </p>
             <p className="mt-3 max-w-xl text-base text-secondary/75">
-              By Sreedhara Reddy Kotha, author and practitioner with over 20 years in banking and financial technology.
+              By Sreedhara Reddy Kotha, author and practitioner in finance, risk and regulatory reporting at global banks.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/books" className="btn-primary min-h-11 text-sm">
@@ -232,7 +232,7 @@ export default function HomePage() {
         <div className={`${WRAP} py-12`}>
           <h2 className="text-2xl md:text-3xl">Who writes this</h2>
           <p className="mt-3 max-w-3xl">
-            Sreedhara Reddy Kotha has over 20 years in finance technology, risk and regulatory reporting, and wrote the book above.
+            Sreedhara Reddy Kotha has led and contributed to finance, risk and regulatory reporting programmes at global banks, and wrote the book above.
           </p>
           <p className="mt-1 text-sm text-secondary/70">LorvexAI is independent and does not represent any employer, client or regulator.</p>
           <p className="mt-3 flex gap-4">

@@ -51,8 +51,8 @@ export default function NewsletterPage() {
               <p className="mt-2 text-sm text-secondary/70">Free. You confirm your address on Substack, which sends the emails.</p>
             </div>
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-secondary/75">
-              Written by Sreedhara Reddy Kotha, author of the book behind this site, with over 20 years in finance, risk and
-              regulatory technology. <Link href="/about" className="font-semibold text-primary hover:text-heading">About the author</Link>
+              Written by Sreedhara Reddy Kotha, author of the book behind this site. He has led and contributed to
+              finance, risk and regulatory reporting programmes at global banks. <Link href="/about" className="font-semibold text-primary hover:text-heading">About the author</Link>
             </p>
           </div>
           {latest && (
