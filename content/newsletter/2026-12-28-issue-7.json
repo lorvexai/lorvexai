@@ -101,25 +101,29 @@
         },
         {
           "region": "EU · EBA · 21 Dec",
-          "title": "Pillar 3: SNCI publication and ESG ITS [verify]",
-          "body": "A legal-update digest lists a methodology for central publication of disclosures by small non-complex institutions and a revised final draft ITS on ESG Pillar 3. I did not open the EBA pages for this item.",
-          "why": "Check your Pillar 3 owners have seen it before relying on this summary.",
+          "title": "Pillar 3: SNCI publication and ESG ITS",
+          "body": "The EBA published its methodology for central publication of disclosures by small non-complex institutions, with a revised final draft ITS on ESG Pillar 3. First ESG reference dates are 31 December 2027 for large listed institutions, 31 December 2028 for other institutions and large subsidiaries, and 31 December 2029 for small non-complex institutions.",
+          "why": "Check your Pillar 3 owners have the new dates in their plans.",
           "sources": [
             {
-              "label": "Paul Hastings digest (secondary)",
-              "url": "https://www.paulhastings.com/thought-leadership/daily-financial-regulation-update-tuesday-december-22-2026"
+              "label": "EBA press release",
+              "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-implements-efficient-transparent-and-comparable-pillar-3-disclosure-framework-especially-sncis"
             }
           ]
         },
         {
           "region": "US · Fed · 21 Dec",
           "title": "Large-bank capital requirement frozen at 2026 levels",
-          "body": "The Board will keep the additional requirement for the largest banks at 2026 levels through 31 December 2027. Changes finalised earlier in December take effect 1 January 2028. The release page does not use the term GSIB; trade press calls it the GSIB surcharge [verify].",
+          "body": "The Board will keep the additional requirement for the largest banks at 2026 levels through 31 December 2027. Changes finalised earlier in December take effect 1 January 2028. The release page does not use the term GSIB; the American Bankers Association's journal calls it the GSIB surcharge.",
           "why": "No step-up in 2027, so plan on the 2028 recalibration.",
           "sources": [
             {
               "label": "Federal Reserve",
               "url": "https://federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm"
+            },
+            {
+              "label": "ABA Banking Journal",
+              "url": "https://bankingjournal.aba.com/2026/12/fed-to-maintain-gsib-surcharge-at-current-levels-in-2027/"
             }
           ]
         },
@@ -165,13 +169,13 @@
         {
           "region": "IN · RBI · 10 Dec · catch-up",
           "title": "RBI issues voluntary AI guidance for finance",
-          "refs": ["RAAI Guidance 2026"],
+          "refs": ["RAAI Guidance 2026", "RBI/2026-27/327"],
           "body": "Guidance on Responsible Adoption of AI covers banks, NBFCs, fintechs and AI providers. It asks for board-approved AI policies, risk tolerances, human oversight of significant decisions, customer disclosure and human fallback, kill-switch safeguards and accountability for third-party AI. Press reports say it builds on the FREE-AI committee's 26 recommendations. The RBI says it will consider formal rules later.",
-          "why": "Voluntary today, but a likely template for supervisory questions. Map it to your model inventory. Circular reference number unconfirmed [verify].",
+          "why": "Voluntary today, but a likely template for supervisory questions. Map it to your model inventory.",
           "sources": [
             {
-              "label": "RBI notifications",
-              "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx"
+              "label": "RBI guidance",
+              "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13782"
             },
             {
               "label": "The Tribune",
@@ -180,11 +184,15 @@
           ]
         },
         {
-          "region": "US · FINRA · Dec",
-          "title": "2027 oversight report extends to agentic AI [verify]",
-          "body": "Firms are pointed to governance, human oversight, validation before deployment, vendor review of embedded AI, and limits on agent authority, with firm-deployed agents kept away from trading, payment and account-change systems. These are observed practices, not new rules. Customer-directed agents are not addressed. I did not open FINRA's own page.",
+          "region": "US · FINRA · 7 Dec",
+          "title": "2027 oversight report extends to agentic AI",
+          "body": "Firms are pointed to governance, human oversight, validation before deployment, vendor review of embedded AI, and limits on agent authority, with firm-deployed agents kept away from trading, payment and account-change systems. These are observed practices, not new rules. Customer-directed agents are not addressed.",
           "why": "A usable control checklist for any broker-dealer or bank affiliate running agents.",
           "sources": [
+            {
+              "label": "FINRA report: AI",
+              "url": "https://www.finra.org/rules-guidance/guidance/reports/2027-finra-annual-regulatory-oversight-report/ai"
+            },
             {
               "label": "Morgan Lewis summary, 23 Dec",
               "url": "https://www.morganlewis.com/pubs/2026/12/finras-2027-regulatory-oversight-report-ai-23-5-trading-private-credit-event-contracts-and-more"
@@ -230,26 +238,34 @@
           ]
         },
         {
-          "region": "Payments · Peru · India [verify]",
+          "region": "Payments · Peru · India",
           "title": "Peru pilots a UPI-style system built with NPCI",
-          "body": "A daily digest reports a pilot of TAPP, with eight institutions and fewer than 1,000 accounts, running to March 2027. The same digest says India's proposed 0.4% merchant fee on UPI payments above INR 2,000 remains on hold. Both are unconfirmed against primary pages.",
+          "body": "Peru's central bank began a controlled pilot of TAPP on 23 December with seven institutions and a closed group of users. It is expected to run to the end of March 2027 and could be extended. In India, the government told Parliament on 22 December that the proposed 0.4% merchant fee on UPI payments above INR 2,000 is deferred, with no new date.",
           "why": "Digital public infrastructure keeps exporting. Watch for the next adopter.",
           "sources": [
             {
-              "label": "Behind Fintech digest, 24 Dec (secondary)",
-              "url": "https://behindfintech.substack.com/p/behind-fintech-daily-24-december"
+              "label": "Andina (Peru)",
+              "url": "https://andina.pe/agencia/noticia-hoy-inicio-piloto-tapp-plataforma-pagos-del-bcr-1104860.aspx"
+            },
+            {
+              "label": "Forbes Peru",
+              "url": "https://forbes.pe/negocios/2026-12-23/inicia-el-piloto-de-tapp-la-nueva-infraestructura-de-pagos-del-bcrp-con-7-entidades/"
+            },
+            {
+              "label": "Outlook Money (India)",
+              "url": "https://www.outlookmoney.com/banking/upi-mdr-rollout-put-on-hold-no-fresh-date-for-merchant-charges-on-transactions-above-rs-2000"
             }
           ]
         },
         {
-          "region": "EU · France · tokenisation [verify]",
+          "region": "EU · France · tokenisation · 22 Dec",
           "title": "French authorities back euro stablecoins and tokenised deposits",
-          "body": "The same digest says the Treasury, Banque de France and AMF recommended euro stablecoins, tokenised deposits and a European clearing mechanism for 24/7 markets. I could not open the primary document.",
-          "why": "Treat as direction of travel. Do not plan against it yet.",
+          "body": "The Treasury, Banque de France and AMF published recommendations on 22 December. They back euro stablecoins and tokenised deposits, and propose a European clearing mechanism so tokenised deposits can move between banks, with final settlement in central bank money.",
+          "why": "These are recommendations, not rules. Treat as direction of travel. Do not plan against it yet.",
           "sources": [
             {
-              "label": "Behind Fintech digest (secondary)",
-              "url": "https://behindfintech.substack.com/p/behind-fintech-daily-24-december"
+              "label": "AMF press release (French)",
+              "url": "https://www.amf-france.org/fr/actualites-publications/communiques/communiques-de-lamf/le-groupe-strategique-innovation-et-tokenisation-publie-ses-recommandations-pour-renforcer-la"
             }
           ]
         }
@@ -280,7 +296,7 @@
     {
       "status": "Watch",
       "title": "Payments-rail exports",
-      "text": "TAPP-style pilots built on India's UPI model. Unconfirmed."
+      "text": "TAPP-style pilots built on India's UPI model."
     },
     {
       "status": "Watch",
@@ -351,8 +367,8 @@
       "url": "https://www.bankofengland.co.uk/news/2026/december/bank-of-england-statement-persia-international-bank-plc"
     },
     {
-      "label": "RBI: notifications (RAAI Guidance, 10 Dec)",
-      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx"
+      "label": "RBI: RAAI Guidance, 10 Dec",
+      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13782"
     },
     {
       "label": "Morgan Lewis: FINRA 2027 report",
@@ -365,9 +381,29 @@
     {
       "label": "Payment Navi: JCB and Google Cloud Japan",
       "url": "https://paymentnavi.com/paymentnews/188752.html"
+    },
+    {
+      "label": "EBA: Pillar 3 framework, 21 Dec",
+      "url": "https://www.eba.europa.eu/publications-and-media/press-releases/eba-implements-efficient-transparent-and-comparable-pillar-3-disclosure-framework-especially-sncis"
+    },
+    {
+      "label": "FINRA: 2027 oversight report, AI section",
+      "url": "https://www.finra.org/rules-guidance/guidance/reports/2027-finra-annual-regulatory-oversight-report/ai"
+    },
+    {
+      "label": "AMF: tokenisation recommendations, 22 Dec",
+      "url": "https://www.amf-france.org/fr/actualites-publications/communiques/communiques-de-lamf/le-groupe-strategique-innovation-et-tokenisation-publie-ses-recommandations-pour-renforcer-la"
+    },
+    {
+      "label": "Andina: TAPP pilot, 23 Dec",
+      "url": "https://andina.pe/agencia/noticia-hoy-inicio-piloto-tapp-plataforma-pagos-del-bcr-1104860.aspx"
+    },
+    {
+      "label": "Outlook Money: UPI merchant fee deferred",
+      "url": "https://www.outlookmoney.com/banking/upi-mdr-rollout-put-on-hold-no-fresh-date-for-merchant-charges-on-transactions-above-rs-2000"
     }
   ],
-  "method": "Primary pages were opened for the Fed, EBA (three items), PRA, Bank of England and RBI notifications index. The RBI and FINRA items rest partly on press and law-firm summaries. Items marked verify are not confirmed against a primary page. Items marked catch-up were published before 21 December and not covered earlier. Last week's Issue 6 items were not repeated except as calendar dates.",
+  "method": "Official sources are linked for the Fed, EBA, PRA, Bank of England, RBI, FINRA and AMF items. The Peru, India, JCB and post-quantum items rest on press or law-firm reports. Items marked catch-up were published before 21 December and not covered earlier. Last week's Issue 6 items were not repeated except as calendar dates. Updated later on 28 December 2026: sources were added, and the number of institutions in Peru's pilot was corrected from eight to seven.",
   "teaser": "Basel 3.1 goes live in the UK on Friday, and the EBA has bridged its 31 December sovereign-exposure cliff with a no-action letter.\nThe RBI has issued voluntary AI guidance and FINRA's 2027 report sets out agent controls, while JCB and Google test proof of user intent for agent payments.\nRegAI Brief 7: what risk and reporting leaders should do before 1 January.",
   "disclaimer": "Personal opinion and a summary of public sources by Sree. Not legal, financial or regulatory advice. Check the regulator's text before acting. Dates and figures are as reported on the linked pages on 28 December 2026."
 }
