@@ -35,13 +35,14 @@ export default function LearnPage() {
             </li>
           ))}
         </ul>
-        <h2 className="mt-12 text-3xl">Cheatsheets</h2>
-        <p className="mt-2 max-w-2xl">One page each, to read online or download as a PDF.</p>
+        <h2 className="mt-12 text-3xl">Cheatsheets and templates</h2>
+        <p className="mt-2 max-w-2xl">Read each one online. Three come as a one-page PDF, and three come with an Excel template you can adapt.</p>
         <ul className="mt-5 grid gap-4 md:grid-cols-3">
           {CHEATSHEETS.map((c) => (
             <li key={c.slug}>
               <Link href={`/learn/cheatsheets/${c.slug}`} className="card-solid group block h-full p-6">
-                <h3 className="text-xl group-hover:underline">{c.title}</h3>
+                <p className="chip">{c.template ? "Excel template" : "PDF"}</p>
+                <h3 className="mt-1 text-xl group-hover:underline">{c.title}</h3>
                 <p className="mt-2 text-base">{c.summary}</p>
               </Link>
             </li>

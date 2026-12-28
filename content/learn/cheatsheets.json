@@ -65,5 +65,70 @@
     ],
     "note": "General questions to support a decision. They do not replace your firm's own approval process.",
     "article": "why-rag-demos-fail-in-regulated-banks"
+  },
+  {
+    "slug": "ai-model-inventory",
+    "path": "risk-and-compliance",
+    "title": "AI model inventory",
+    "summary": "One register of the AI a bank uses: who owns it, how people check it and when it was last reviewed. Comes with an Excel template you can adapt.",
+    "template": "awb-ai-model-inventory.xlsx",
+    "columns": ["Column", "What to put", "AWB example"],
+    "rows": [
+      ["ID and use case", "One row for each use, with an ID you never reuse.", "AI-001, Regulatory change assistant"],
+      ["Model and version", "The model name and the exact version you approved. Without the version, nobody can tell if it has changed.", "Vendor A model with the version pinned, plus Vendor C embedding model"],
+      ["Data used", "What goes in, so confidential or personal data is easy to spot.", "Public regulatory texts and AWB's internal policy library"],
+      ["Human oversight", "Who checks what, and what the system cannot do.", "A named reviewer checks every output before it is used"],
+      ["Materiality tier", "How much governance it needs. Use the risk tiering worksheet to get there.", "Tier 2"],
+      ["Approval status", "Where it has got to. This is separate from the tier.", "Approved with conditions"],
+      ["Monitoring owner and last review", "A named role and a date. The template works out the next review from the tier.", "Compliance Change Manager, 15 September 2026"]
+    ],
+    "lists": [
+      { "title": "Do not leave out", "items": ["AI features inside software you already pay for", "Agents that are still being tested", "Retired systems, so you can show what was running and when"] },
+      { "title": "Before you use it", "items": ["Delete the six sample rows", "Set the review intervals to match your own policy. The 6, 12 and 24 months are only examples", "Change the drop-down values on the Lists sheet"] }
+    ],
+    "note": "The sample rows describe Avon & Wessex Bank (AWB), the fictional bank in the book, and made-up vendors. Delete them before you add your own.",
+    "article": "ss1-23-and-llms-what-model-risk-teams-should-do"
+  },
+  {
+    "slug": "ai-risk-tiering",
+    "path": "risk-and-compliance",
+    "title": "AI risk tiering worksheet",
+    "summary": "Score an AI use case on nine factors and get a suggested tier, with room to record why you agreed or disagreed. Comes with an Excel template.",
+    "template": "awb-use-case-risk-tiering-worksheet.xlsx",
+    "columns": ["Step", "What to do", "AWB example: meeting notes summariser"],
+    "rows": [
+      ["1. Score the impact", "Give 1 (low) to 3 (high) for financial, customer, regulatory reporting, and prudential or operational impact.", "1, 1, 1, 1"],
+      ["2. Take the highest", "One serious consequence is enough, so the highest score is the impact score.", "Impact is 1"],
+      ["3. Score the complexity", "Give 1 to 3 for automation, explainability, data sensitivity, third-party dependency and how hard errors are to reverse.", "2, 2, 2, 3, 1"],
+      ["4. Take the average", "Round it to the nearest whole number. An average can hide one high score, so look at the detail too.", "Average 2.0, so complexity is 2"],
+      ["5. Read the suggested tier", "The template looks it up in a three-by-three matrix that you can edit.", "Tier 1"],
+      ["6. Challenge it", "Ask someone other than the owner to review it. Record any change and the reason.", "Raised to Tier 2, because the vendor changed its terms and meetings can be confidential"]
+    ],
+    "lists": [
+      { "title": "What each tier might mean", "items": ["Tier 1: register it and apply basic rules", "Tier 2: evidence pack, testing and regular review", "Tier 3: independent validation, senior approval and closer monitoring"] },
+      { "title": "Score it again when", "items": ["the vendor, model or terms change", "it is used for something new", "it is allowed to do more without a person", "there is an incident"] }
+    ],
+    "note": "The factors, scales and matrix are examples, not a regulatory standard. A suggested tier is a starting point for discussion, not a decision. The sample rows describe Avon & Wessex Bank (AWB), the fictional bank in the book, and made-up vendors. Delete them before you add your own.",
+    "article": "ss1-23-and-llms-what-model-risk-teams-should-do"
+  },
+  {
+    "slug": "vendor-model-change-log",
+    "path": "risk-and-compliance",
+    "title": "Vendor model change log",
+    "summary": "Record each change an AI vendor makes, which systems it affects and what you decided. Comes with an Excel template.",
+    "template": "awb-vendor-model-change-log.xlsx",
+    "columns": ["Type of change", "What to check", "AWB example"],
+    "rows": [
+      ["A version name points to a newer model", "Whether your test results still hold for the new version.", "Affects AI-001 and AI-005. Outcome: revalidate before the change takes effect"],
+      ["Terms or data handling change", "What data the vendor now keeps, for how long, and whether the tier still fits.", "Meeting transcripts are kept for longer. Outcome: raise AI-003 to Tier 2"],
+      ["A model is retired", "What has to be rebuilt and retested, and how long that takes.", "The embedding model for AI-001 is retired. Outcome: migrate and rebuild the index"],
+      ["A notice that does not affect you", "That no inventory row uses the model. Log it anyway, to show someone looked.", "An older model AWB does not use. Outcome: no action"]
+    ],
+    "lists": [
+      { "title": "Record for every change", "items": ["A link to the vendor's own notice", "The inventory IDs it affects", "The date it takes effect", "Who assessed it, and the outcome"] },
+      { "title": "Before you close a row", "items": ["Update the inventory, or note why it does not need it", "Finish any retest", "Tell the people who use the system"] }
+    ],
+    "note": "Vendor dates and terms change, so check the vendor's own page before you act. The sample rows describe Avon & Wessex Bank (AWB), the fictional bank in the book, and made-up vendors. Delete them before you add your own.",
+    "article": "monitoring-llm-systems-in-production"
   }
 ]
