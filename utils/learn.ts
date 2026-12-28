@@ -101,7 +101,7 @@ export const LEARN_PATHS: Path[] = [
       width: 1200,
       height: 614
     },
-    note: "Two more parts are on the way: harness engineering, then loop and graph engineering.",
+    note: "Two more parts are on the way: the harness (the controls around the model), then loops and graphs (when an agent retries, stops or hands over to a person).",
     steps: [
       {
         article: "five-layers-of-an-ai-assistant",
