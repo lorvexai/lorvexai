@@ -101,7 +101,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
         }}
       />
       <section className="section pb-6 pt-12 md:pt-16">
-        <div className="mx-auto w-full max-w-reading px-6">
+        <div className="mx-auto w-full max-w-6xl px-6">
           <Link href="/newsletter" className="inline-flex items-center gap-2 text-sm text-primary hover:text-heading">
             <ArrowLeft size={14} aria-hidden="true" /> All issues
           </Link>
@@ -161,7 +161,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
 
       {issue.numbers && issue.numbers.length > 0 && (
         <section className="pb-6" aria-label="Headline numbers">
-          <div className="mx-auto grid w-full max-w-reading gap-4 px-6 sm:grid-cols-3">
+          <div className="mx-auto grid w-full max-w-6xl gap-4 px-6 sm:grid-cols-3">
             {issue.numbers.map((n) => (
               <div key={n.value} className="card-glow p-5">
                 <p className="text-3xl font-bold text-primary">{n.value}</p>
@@ -173,8 +173,10 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
       )}
 
       <section className="pb-6">
-        <div className="mx-auto w-full max-w-reading px-6">
+        <div className="mx-auto w-full max-w-6xl px-6">
           <article className="card-glow p-7 md:p-9">
+            <div className={issue.headline.soWhatTitle || issue.headline.why ? "grid gap-x-10 gap-y-6 lg:grid-cols-2" : "max-w-text"}>
+            <div>
             {issue.headline.label ? (
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">{issue.headline.label}</p>
             ) : (
@@ -187,15 +189,16 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
               </p>
             ))}
             {issue.headline.refs && <Refs refs={issue.headline.refs} />}
+            <Sources sources={issue.headline.sources} />
+            </div>
             {issue.headline.why && (
-              <p className="mt-5 rounded-xl border border-primary/25 bg-primary/10 p-4 text-sm leading-relaxed text-heading/90">
+              <p className="self-start rounded-xl border border-primary/25 bg-primary/10 p-5 text-base leading-relaxed text-heading/90">
                 <strong className="text-primary">Why it matters. </strong>
                 {issue.headline.why}
               </p>
             )}
-            <Sources sources={issue.headline.sources} />
             {issue.headline.soWhatTitle && (
-              <div id="takeaways" className="mt-6 scroll-mt-28 rounded-xl border border-primary/25 bg-primary/10 p-5">
+              <div id="takeaways" className="self-start scroll-mt-28 rounded-xl border border-primary/25 bg-primary/10 p-5">
                 <h3 className="text-xl font-semibold">{issue.headline.soWhatTitle}</h3>
                 <ol className="mt-3 list-decimal space-y-3 pl-5 marker:font-semibold marker:text-primary">
                   {issue.takeaways.map((t) => (
@@ -206,18 +209,19 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
                 </ol>
               </div>
             )}
+            </div>
           </article>
         </div>
       </section>
 
       {issue.sections.map((section) => (
         <section key={section.id} id={section.id} className="scroll-mt-28 py-8">
-          <div className="mx-auto w-full max-w-reading px-6">
+          <div className="mx-auto w-full max-w-6xl px-6">
             <h2 className="text-2xl font-semibold md:text-3xl">{section.title}</h2>
             {section.intro && <p className="mt-2 text-sm text-secondary/75">{section.intro}</p>}
-            <div className="mt-5 space-y-5">
+            <div className="mt-5 grid gap-5 lg:grid-cols-2">
               {section.items.map((item) => (
-                <article key={item.title} className="card-glow p-6">
+                <article key={item.title} className="card-glow p-6 lg:last:odd:col-span-2">
                   <span className="chip"><Marked text={item.region} /></span>
                   <h3 className="mt-3 text-xl font-semibold leading-snug"><Marked text={item.title} /></h3>
                   {item.refs && <Refs refs={item.refs} />}
@@ -236,7 +240,7 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
 
       {issue.radar && issue.radar.length > 0 && (
         <section id="radar" className="scroll-mt-28 py-8">
-          <div className="mx-auto w-full max-w-reading px-6">
+          <div className="mx-auto w-full max-w-6xl px-6">
             <h2 className="text-2xl font-semibold md:text-3xl">Technology radar</h2>
             <ul className="mt-5 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
               {issue.radar.map((t) => (
@@ -255,13 +259,13 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
 
       {issue.comingUp && issue.comingUp.length > 0 && (
         <section id="coming-up" className="scroll-mt-28 py-8">
-          <div className="mx-auto w-full max-w-reading px-6">
+          <div className="mx-auto w-full max-w-6xl px-6">
             <h2 className="text-2xl font-semibold md:text-3xl">{issue.comingUpTitle ?? "Coming up"}</h2>
-            <ol className="mt-5 space-y-3 border-l border-secondary/20 pl-5">
+            <ol className="mt-5 border-t border-[var(--line)]">
               {issue.comingUp.map((c) => (
-                <li key={c.date + c.text.slice(0, 20)} className="text-sm leading-relaxed text-secondary/85">
-                  <span className={`font-mono text-xs font-semibold ${c.major ? "text-[var(--warn)]" : "text-heading"}`}>{c.date}</span>
-                  <span className="mt-0.5 block">{c.text}</span>
+                <li key={c.date + c.text.slice(0, 20)} className="grid gap-1 border-b border-[var(--line)] py-4 text-base leading-relaxed text-secondary/85 md:grid-cols-[170px_minmax(0,1fr)] md:gap-6">
+                  <span className={`font-semibold ${c.major ? "text-[var(--warn)]" : "text-heading"}`}>{c.date}</span>
+                  <span className="max-w-text">{c.text}</span>
                 </li>
               ))}
             </ol>
@@ -274,9 +278,9 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
 
       {issue.sourceList && issue.sourceList.length > 0 && (
         <section id="sources" className="scroll-mt-28 py-8">
-          <div className="mx-auto w-full max-w-reading px-6">
+          <div className="mx-auto w-full max-w-6xl px-6">
             <h2 className="text-2xl font-semibold md:text-3xl">Sources</h2>
-            <ol className="mt-5 list-decimal space-y-2 pl-6 text-sm leading-relaxed text-secondary/85">
+            <ol className="mt-5 list-decimal gap-x-12 space-y-2 pl-6 text-sm leading-relaxed text-secondary/85 md:columns-2">
               {issue.sourceList.map((s) => (
                 <li key={s.url}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-heading">
@@ -285,13 +289,13 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
                 </li>
               ))}
             </ol>
-            {issue.method && <p className="mt-5 text-sm leading-relaxed text-secondary/75">{issue.method}</p>}
+            {issue.method && <p className="mt-5 max-w-text text-sm leading-relaxed text-secondary/75">{issue.method}</p>}
           </div>
         </section>
       )}
 
       <section id={issue.headline.soWhatTitle ? undefined : "takeaways"} className="scroll-mt-28 py-8">
-        <div className="mx-auto w-full max-w-reading px-6">
+        <div className="mx-auto w-full max-w-6xl px-6">
           {!issue.headline.soWhatTitle && (
             <div className="card-glow p-7">
               <h2 className="text-2xl font-semibold">Practitioner takeaways</h2>
@@ -330,8 +334,8 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
               Free. You confirm your address on Substack, which sends the emails. Unsubscribe at any time.
             </p>
           </div>
-          {issue.disclaimer && <p className="mt-8 text-sm leading-relaxed text-secondary/80">{issue.disclaimer}</p>}
-          <p className="mt-8 text-xs leading-relaxed text-secondary/70">
+          {issue.disclaimer && <p className="mt-8 max-w-text text-sm leading-relaxed text-secondary/80">{issue.disclaimer}</p>}
+          <p className="mt-8 max-w-text text-xs leading-relaxed text-secondary/70">
             Educational content, not legal, regulatory or investment advice. Facts are drawn from the linked sources and should
             be checked against the primary documents. The weekly drafting is assisted by AI and reviewed by the author before
             publication.

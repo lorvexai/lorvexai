@@ -94,7 +94,9 @@ function Buy() {
 export default function SampleChapterPage() {
   return (
     <section className="section pt-14 md:pt-20">
-      <div className="mx-auto w-full max-w-reading px-6">
+      <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_16rem] xl:grid-cols-[minmax(0,45rem)_16rem] xl:justify-between">
+        <div>
         <Link href="/books" className="inline-flex items-center gap-2 text-sm text-primary hover:text-heading">
           <ArrowLeft size={14} aria-hidden="true" />
           Back to the book
@@ -293,6 +295,19 @@ export default function SampleChapterPage() {
         <p className="mt-10 text-xs text-secondary/70">
           Avon and Wessex Bank plc is fictional. This content is educational and is not legal or regulatory advice.
         </p>
+        </div>
+        <aside className="hidden self-start lg:sticky lg:top-8 lg:block" aria-label="The book">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/books/title_page.jpg`}
+            alt="Book cover: AI for Financial Risk, Compliance and Regulatory Reporting"
+            width={420}
+            height={630}
+            className="w-full"
+          />
+          <Link href="/books" className="btn-primary mt-4 min-h-11 w-full justify-center text-sm">Explore the book</Link>
+        </aside>
+        </div>
       </div>
     </section>
   );
