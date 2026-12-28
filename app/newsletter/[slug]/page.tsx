@@ -145,9 +145,9 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
                 Technology radar
               </a>
             )}
-            {issue.comingUpTitle && (
+            {issue.comingUp && issue.comingUp.length > 0 && (
               <a href="#coming-up" className="btn-outline !px-4 !py-1.5 text-xs">
-                {issue.comingUpTitle}
+                {issue.comingUpTitle ?? "Coming up"}
               </a>
             )}
             {!issue.headline.soWhatTitle && (

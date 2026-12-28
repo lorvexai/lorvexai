@@ -16,6 +16,7 @@
   --color-panel-2-rgb: 243 241 236;
   --color-glow-rgb: 79 70 229;
   --color-heading-rgb: 15 23 42;
+  --color-error-rgb: 185 28 28;
   --shadow-glow-rgb: 0, 109, 104;
   --on-primary: #FFFFFF;
   --feature-bg: #EAF3F1;
@@ -394,6 +395,7 @@ a.card-glow:hover, a.card-solid:hover, .card-solid.group:hover { border-color: r
     --color-panel-rgb: 19 26 43;
     --color-panel-2-rgb: 25 33 53;
     --color-heading-rgb: 238 242 247;
+    --color-error-rgb: 252 165 165;
     --shadow-glow-rgb: 92, 203, 192;
     --on-primary: #0B0F1C;
     --feature-bg: #131A2B;
@@ -426,6 +428,7 @@ a.card-glow:hover, a.card-solid:hover, .card-solid.group:hover { border-color: r
   --color-panel-rgb: 19 26 43;
   --color-panel-2-rgb: 25 33 53;
   --color-heading-rgb: 238 242 247;
+  --color-error-rgb: 252 165 165;
   --shadow-glow-rgb: 92, 203, 192;
   --on-primary: #0B0F1C;
     --feature-bg: #131A2B;
