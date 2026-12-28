@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
-import UpcomingDates from "@/components/UpcomingDates";
+import CalendarFilter from "@/components/CalendarFilter";
 import { CALENDAR, CALENDAR_REVIEWED } from "@/utils/calendar";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function CalendarPage() {
-  // Checked at build time, then again in the browser by UpcomingDates.
+  // Checked at build time, then again in the browser by CalendarFilter.
   const today = new Date().toISOString().slice(0, 10);
   const entries = CALENDAR.filter((e) => e.sort >= today);
   return (
@@ -39,8 +39,7 @@ export default function CalendarPage() {
           Dates that matter to risk, model governance and regulatory reporting teams across the EU, UK and US. Each date links
           to the source, and the page is reviewed as new dates are confirmed.
         </p>
-        <ol className="mt-8 border-t border-[var(--line)]">
-          <UpcomingDates dates={entries.map((e) => e.sort)}>
+        <CalendarFilter items={entries.map((e) => ({ sort: e.sort, topic: e.topic }))}>
           {entries.map((e) => (
             <li
               key={e.sort + e.area + e.text}
@@ -64,8 +63,7 @@ export default function CalendarPage() {
               <span className="mt-1 justify-self-start self-start rounded-sm border border-current px-2 text-xs font-semibold leading-6 md:mt-0 md:justify-self-end">{e.status}</span>
             </li>
           ))}
-          </UpcomingDates>
-        </ol>
+        </CalendarFilter>
         <p className="mt-10 max-w-text text-xs leading-relaxed text-secondary/70">
           Personal opinion and a summary of public sources. Not legal, regulatory or investment advice. Dates can change, so
           confirm against the primary document. How to cite: Kotha, S. R. (2026). AI and financial regulation calendar. LorvexAI. https://lorvexai.com/regulatory-calendar/. See also the{" "}
