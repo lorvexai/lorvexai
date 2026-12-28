@@ -44,12 +44,12 @@ export default function AboutPage() {
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: "Sreedhara Reddy Kotha", url: "https://lorvexai.com/about/", jobTitle: "Finance and AI consultant and author", sameAs: ["https://www.linkedin.com/in/sreekotha/"] } }} />
       <section className="section pb-0 pt-12 md:pt-16">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6">
-          <div>
-            <h1 className="text-4xl font-bold leading-tight md:text-5xl">
+        <div className="mx-auto grid w-full max-w-6xl items-start gap-x-10 gap-y-8 px-6 lg:grid-cols-[minmax(0,45rem)_minmax(0,1fr)]">
+            <h1 className="text-4xl font-bold leading-tight md:text-5xl lg:col-span-2">
               <span className="text-heading">From regulatory reporting at global banks to AI that stands up to the same scrutiny.</span>
             </h1>
-            <p className="mt-5 max-w-text text-lg leading-relaxed text-secondary/85">
+          <div>
+            <p className="max-w-text text-lg leading-relaxed text-secondary/85">
               I work where finance meets AI. I have led and contributed to large finance, risk and regulatory reporting
               programmes at global banks, and I work hands-on with the AI that is changing them.
             </p>
@@ -80,18 +80,29 @@ export default function AboutPage() {
               </a>
             </div>
           </div>
+          <div className="card-glow p-6">
+            <p className="font-semibold text-heading">The questions I keep coming back to</p>
+            <ul className="mt-3 space-y-2.5">
+              {QUESTIONS.map((q) => (
+                <li key={q} className="flex gap-3 text-base text-secondary/85">
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                  {q}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
       <section className="section py-8 md:py-10">
         <div className="mx-auto w-full max-w-6xl px-6">
           <h2 className="text-3xl font-semibold text-heading">What I bring</h2>
-          <div className="mt-5 max-w-text space-y-5">
+          <div className="mt-6 grid gap-x-8 gap-y-6 md:grid-cols-3">
             {PERSPECTIVE.map(([t, d]) => (
-              <p key={t} className="text-base leading-relaxed text-secondary/85">
-                <strong className="text-heading">{t}. </strong>
-                {d}
-              </p>
+              <article key={t} className="border-t-2 border-primary pt-4">
+                <h3 className="text-xl font-semibold leading-snug text-heading">{t}</h3>
+                <p className="mt-2 text-base leading-relaxed text-secondary/85">{d}</p>
+              </article>
             ))}
           </div>
         </div>
@@ -111,25 +122,9 @@ export default function AboutPage() {
               Architecture for Modern Banking</em>.
             </p>
           </div>
-          <div className="card-glow p-6">
-            <p className="font-semibold text-heading">The questions I keep coming back to</p>
-            <ul className="mt-3 space-y-2.5">
-              {QUESTIONS.map((q) => (
-                <li key={q} className="flex gap-3 text-base text-secondary/85">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                  {q}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="section pt-2 md:pt-4">
-        <div className="mx-auto w-full max-w-6xl px-6">
-          <div className="rounded-2xl border border-primary/25 bg-primary/10 p-6 md:p-8">
-            <h2 className="text-xl font-semibold text-heading">Independence</h2>
-            <p className="mt-2 max-w-text text-base leading-relaxed text-secondary/85">
+          <div className="feature-band p-6">
+            <h2 className="text-2xl font-semibold text-heading">Independence</h2>
+            <p className="mt-3 text-base leading-relaxed text-secondary/85">
               LorvexAI is personal, independent research and publishing. It does not represent the views of any current or
               former employer, client, regulator or other organisation. The material is educational and informational only;
               it is not legal, financial, regulatory, compliance or professional advice.
@@ -137,6 +132,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
     </>
   );
 }
