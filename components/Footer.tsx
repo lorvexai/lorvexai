@@ -2,7 +2,8 @@ import Link from "next/link";
 
 const columns: [string, [string, string][]][] = [
   ["Insights", [["/articles", "All articles"], ["/start-here", "Start here"], ["/newsletter", "RegAI Brief"]]],
-  ["Regulation", [["/regulatory-calendar", "Calendar"], ["/radar", "Radar"], ["/downloads/regulatory-rag-evidence-checklist.pdf", "Evidence checklist"]]],
+  ["Learn", [["/learn", "Reading paths"], ["/learn#templates", "Templates"], ["/downloads/regulatory-rag-evidence-checklist.pdf", "Evidence checklist"]]],
+  ["Regulation", [["/regulatory-calendar", "Calendar"], ["/radar", "Radar"]]],
   ["Book", [["/books", "About the book"], ["/books/sample-chapter", "Sample chapter"]]],
   ["About", [["/about", "Author"], ["/contact", "Contact"], ["/corrections", "Corrections"]]]
 ];
@@ -16,7 +17,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-[var(--line)]">
       <div className="mx-auto w-full max-w-6xl px-6 py-10">
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-6 md:grid-cols-4">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-6 md:grid-cols-5">
           {columns.map(([title, links]) => (
             <div key={title}>
               <p className="text-sm font-semibold text-heading">{title}</p>

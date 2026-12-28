@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getIssues, formatIssueDate } from "@/utils/newsletter";
 import { getAllPosts } from "@/utils/posts";
 import BookCard from "@/components/BookCard";
+import UpcomingDates from "@/components/UpcomingDates";
 import EvidenceFlow from "@/components/EvidenceFlow";
 import { BOOK_READERS, BOOK_SUMMARY } from "@/utils/book-readers";
 import { CALENDAR, CALENDAR_REVIEWED } from "@/utils/calendar";
@@ -38,11 +39,8 @@ const MORE = "text-sm font-semibold text-primary underline underline-offset-4";
 
 const GOALS = [
   { href: "/books", title: "Read the book", text: "See what is inside, who it is for and where to buy it." },
-  {
-    href: "/articles/why-rag-demos-fail-in-regulated-banks",
-    title: "Follow the AWB Build",
-    text: "Six articles on building a regulatory AI assistant at a fictional UK bank."
-  },
+  { href: "/learn", title: "Learn step by step", text: "Free reading paths for risk teams, builders and senior leaders." },
+  { href: "/learn#templates", title: "Get a template", text: "Excel templates and one-page cheatsheets you can adapt at work." },
   { href: "/regulatory-calendar", title: "Track regulation", text: "EU, UK and US dates for AI and financial regulation, each with a source." }
 ];
 
@@ -58,9 +56,9 @@ export default function HomePage() {
   const side = [watch && { label: "Model Watch", post: watch }, article && { label: "Article", post: article }].filter(
     (x): x is { label: string; post: (typeof posts)[number] } => Boolean(x)
   );
-  // Evaluated at build time: the site is a static export.
+  // Built with spare dates, so UpcomingDates can still show three after some have passed.
   const today = new Date().toISOString().slice(0, 10);
-  const ahead = CALENDAR.filter((e) => e.sort >= today).slice(0, 3);
+  const ahead = CALENDAR.filter((e) => e.sort >= today).slice(0, 12);
 
   return (
     <>
@@ -96,7 +94,7 @@ export default function HomePage() {
       <section className={RULE}>
         <div className={`${WRAP} py-10`}>
           <h2 className="text-2xl md:text-3xl">What would you like to do?</h2>
-          <ul className="mt-5 grid gap-4 md:grid-cols-3">
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {GOALS.map((g) => (
               <li key={g.href}>
                 <Link href={g.href} className="card-solid group block h-full p-5">
@@ -178,6 +176,7 @@ export default function HomePage() {
             </p>
           </div>
           <ul className="mt-4">
+            <UpcomingDates dates={ahead.map((e) => e.sort)} limit={3}>
             {ahead.map((e) => (
               <li key={`${e.sort}-${e.area}`} className="grid gap-1 border-b border-[var(--line)] py-4 text-base md:grid-cols-[160px_140px_1fr_auto] md:gap-4">
                 <span className="font-semibold text-heading">{e.date}</span>
@@ -189,6 +188,7 @@ export default function HomePage() {
                 <span className="justify-self-start self-start rounded-sm border border-current px-2 text-xs font-semibold leading-6">{e.status}</span>
               </li>
             ))}
+            </UpcomingDates>
           </ul>
           <p className="mt-2 text-sm text-secondary/70">Calendar last reviewed {CALENDAR_REVIEWED}</p>
         </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
+import UpcomingDates from "@/components/UpcomingDates";
 import { CALENDAR, CALENDAR_REVIEWED } from "@/utils/calendar";
 
 export const metadata: Metadata = {
@@ -18,7 +19,9 @@ export const metadata: Metadata = {
 };
 
 export default function CalendarPage() {
-  const entries = [...CALENDAR].sort((a, b) => (a.sort < b.sort ? -1 : 1));
+  // Checked at build time, then again in the browser by UpcomingDates.
+  const today = new Date().toISOString().slice(0, 10);
+  const entries = CALENDAR.filter((e) => e.sort >= today);
   return (
     <section className="section pt-12 md:pt-16">
       <JsonLd
@@ -37,8 +40,9 @@ export default function CalendarPage() {
           to the source, and the page is reviewed as new dates are confirmed.
         </p>
         <ol className="mt-10 space-y-4">
+          <UpcomingDates dates={entries.map((e) => e.sort)}>
           {entries.map((e) => (
-            <li key={e.sort + e.area} className="card-solid p-6">
+            <li key={e.sort + e.area + e.text} className="card-solid p-6">
               <div className="flex flex-wrap items-center gap-3">
                 <time dateTime={e.sort} className="font-mono text-sm font-semibold text-primary">{e.date}</time>
                 <span className="chip">{e.area}</span>
@@ -56,6 +60,7 @@ export default function CalendarPage() {
               </a>
             </li>
           ))}
+          </UpcomingDates>
         </ol>
         <p className="mt-10 max-w-text text-xs leading-relaxed text-secondary/70">
           Personal opinion and a summary of public sources. Not legal, regulatory or investment advice. Dates can change, so
