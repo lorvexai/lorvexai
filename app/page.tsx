@@ -56,9 +56,9 @@ export default function HomePage() {
   const side = [watch && { label: "Model Watch", post: watch }, article && { label: "Article", post: article }].filter(
     (x): x is { label: string; post: (typeof posts)[number] } => Boolean(x)
   );
-  // Built with spare dates, so UpcomingDates can still show three after some have passed.
+  // Every future date is included, so UpcomingDates can still show three as they pass.
   const today = new Date().toISOString().slice(0, 10);
-  const ahead = CALENDAR.filter((e) => e.sort >= today).slice(0, 12);
+  const ahead = CALENDAR.filter((e) => e.sort >= today);
 
   return (
     <>
