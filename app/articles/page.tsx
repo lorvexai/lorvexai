@@ -29,6 +29,8 @@ export default function ArticlesPage() {
         </p>
         <p className="mt-2 text-sm text-secondary/80">
           Resources:{" "}
+          <Link href="/learn#templates" className="font-semibold text-primary hover:text-heading">Excel templates</Link>
+          {" · "}
           <a href="/downloads/regulatory-rag-evidence-checklist.pdf" className="font-semibold text-primary hover:text-heading">RAG evidence checklist (PDF)</a>
           {" · "}
           <Link href="/regulatory-calendar" className="font-semibold text-primary hover:text-heading">Regulatory calendar</Link>

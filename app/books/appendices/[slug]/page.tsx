@@ -49,7 +49,7 @@ export default function AppendixPage({ params }: { params: { slug: string } }) {
           className="prose mt-8 max-w-none
             prose-headings:font-semibold prose-headings:text-heading
             prose-h2:mt-10 prose-h2:text-2xl prose-h3:text-xl
-            prose-p:leading-relaxed prose-p:text-secondary/80
+            [&_.lead]:text-lg prose-p:leading-relaxed prose-p:text-secondary/80
             prose-a:text-primary prose-a:underline prose-a:underline-offset-2 hover:prose-a:text-heading
             prose-strong:text-heading prose-li:text-secondary/80
             prose-th:text-heading prose-td:text-secondary/80

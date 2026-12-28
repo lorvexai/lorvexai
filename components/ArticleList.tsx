@@ -8,6 +8,18 @@ import { AWB_BUILD_SERIES } from "@/utils/site";
 
 const TOPICS = ["All", "Series", "RAG", "Agents", "Governance", "RegTech"] as const;
 
+/** Newest first, with each series kept together in reading order at the date of its latest part. */
+function keepSeriesTogether(posts: PostMeta[]) {
+  const latest = (p: PostMeta) =>
+    p.series ? posts.filter((x) => x.series === p.series).reduce((d, x) => (x.publishedAt > d ? x.publishedAt : d), "") : p.publishedAt;
+  return [...posts].sort(
+    (a, b) =>
+      latest(b).localeCompare(latest(a)) ||
+      (b.series ?? "").localeCompare(a.series ?? "") ||
+      (a.seriesPart ?? 0) - (b.seriesPart ?? 0)
+  );
+}
+
 export default function ArticleList({ posts }: { posts: PostMeta[] }) {
   const [topic, setTopic] = useState<(typeof TOPICS)[number]>("All");
   const available = TOPICS.filter(
@@ -23,7 +35,7 @@ export default function ArticleList({ posts }: { posts: PostMeta[] }) {
             Number(b.series === AWB_BUILD_SERIES) - Number(a.series === AWB_BUILD_SERIES) ||
             (a.series ?? "").localeCompare(b.series ?? "") ||
             (a.seriesPart ?? 0) - (b.seriesPart ?? 0)
-        ) : filtered;
+        ) : keepSeriesTogether(filtered);
   const startHere = posts.find((p) => p.series === AWB_BUILD_SERIES && p.seriesPart === 1);
 
   return (

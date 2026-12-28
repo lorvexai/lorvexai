@@ -18,6 +18,24 @@ export const metadata: Metadata = {
 
 const PATHS: { who: string; line: string; links: { href: string; label: string }[] }[] = [
   {
+    who: "I want someone to guide me",
+    line: "Short reading paths with the steps in order, for risk and compliance teams, engineers and senior leaders.",
+    links: [
+      { href: "/learn/risk-and-compliance", label: "Risk and compliance" },
+      { href: "/learn/building-ai-systems", label: "Building AI systems" },
+      { href: "/learn/senior-leaders", label: "Senior leaders" }
+    ]
+  },
+  {
+    who: "I need a template I can use now",
+    line: "Excel templates to list your AI systems, score their risk and record vendor model changes. Free, with no sign-up.",
+    links: [
+      { href: "/learn/cheatsheets/ai-model-inventory", label: "AI model inventory" },
+      { href: "/learn/cheatsheets/ai-risk-tiering", label: "AI risk tiering" },
+      { href: "/learn/cheatsheets/vendor-model-change-log", label: "Vendor change log" }
+    ]
+  },
+  {
     who: "I want the full build",
     line: "A fictional UK bank, AWB, taken from business case to production with working Python code and governance built in.",
     links: [

@@ -8,14 +8,80 @@ export type CalendarEntry = {
   source: { label: string; url: string };
 };
 
-export const CALENDAR_REVIEWED = "23 December 2026";
+export const CALENDAR_REVIEWED = "28 December 2026";
 
 export const CALENDAR: CalendarEntry[] = [
   {
-    date: "24 December 2026", sort: "2026-12-24", area: "UK, FCA",
+    date: "31 December 2026", sort: "2026-12-31", area: "EU, EBA",
+    status: "Final",
+    text: "The transitional treatment for some sovereign exposures under Article 500a of the CRR ends. An EBA no-action letter covers the gap.",
+    source: { label: "EBA press release, 21 December 2026", url: "https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-no-action-letter-transitional-treatment-sovereign-exposures-issued-non-domestic" }
+  },
+  {
+    date: "31 December 2026", sort: "2026-12-31", area: "UK, PRA",
+    status: "Final",
+    text: "The first of the PRA's December low-impact amendments (LIAF03/26) take effect. Most follow on 1 January 2027.",
+    source: { label: "Bank of England: LIAF03/26", url: "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/december/low-impact-amendments-finalisation-december-2026" }
+  },
+  {
+    date: "18 January 2027", sort: "2027-01-18", area: "US, OCC",
+    status: "Final",
+    text: "The GENIUS Act takes effect. Issuing a payment stablecoin in the US generally needs prior approval from this date.",
+    source: { label: "OCC Bulletin 2026-65", url: "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-65.html" }
+  },
+  {
+    date: "5 February 2027", sort: "2027-02-05", area: "EU, AMLA",
     status: "Consultation",
-    text: "Comments close on CP26/38, proposed updates to the Financial Crime Guide.",
-    source: { label: "FCA: CP26/38", url: "https://www.fca.org.uk/publications/consultation-papers/cp26-38-financial-crime-guide-updates" }
+    text: "Public hearing on the draft guidelines on risk factors, 09:30 to 12:30 CET.",
+    source: { label: "AMLA consultation", url: "https://www.amla.europa.eu/policy/public-consultations/consultation-draft-guidelines-risk-factors_en" }
+  },
+  {
+    date: "10 February 2027", sort: "2027-02-10", area: "EU, AMLA",
+    status: "Consultation",
+    text: "Public hearing on the draft guidelines on reliance, outsourcing and third-party arrangements.",
+    source: { label: "AMLA press release", url: "https://www.amla.europa.eu/press-release-amla-consults-draft-guidelines-reliance-outsourcing-and-third-party-arrangements_en" }
+  },
+  {
+    date: "23 February 2027", sort: "2027-02-23", area: "EU, EBA",
+    status: "Consultation",
+    text: "Public hearing on prior permission to reduce own funds and eligible liabilities. Register by 16 February.",
+    source: { label: "EBA press release, 22 December 2026", url: "https://www.eba.europa.eu/publications-and-media/press-releases/eba-consults-streamlining-prior-permission-process-reducing-own-funds-and-eligible-liabilities-and" }
+  },
+  {
+    date: "26 February 2027", sort: "2027-02-26", area: "UK, JMLSG",
+    status: "Consultation",
+    text: "Comments close on the JMLSG consultation on its anti-money laundering guidance.",
+    source: { label: "JMLSG consultation", url: "https://www.jmlsg.org.uk/consultations/jmlsg-consultation-december-2026/" }
+  },
+  {
+    date: "15 March 2027", sort: "2027-03-15", area: "EU, EBA",
+    status: "Consultation",
+    text: "Comments close on changes to how Pillar 2 and buffer requirements are estimated when setting MREL.",
+    source: { label: "EBA press release", url: "https://www.eba.europa.eu/publications-and-media/press-releases/eba-consults-amendments-rts-expanding-scope-methodology-estimating-p2r-and-cbr-mrel-setting" }
+  },
+  {
+    date: "18 March 2027", sort: "2027-03-18", area: "UK, PRA and FCA",
+    status: "Final",
+    text: "New rules on reporting operational incidents and material third-party arrangements take effect (PRA PS7/26 and FCA PS26/2).",
+    source: { label: "Bank of England: PS7/26", url: "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/march/operational-incident-and-third-party-reporting-policy-statement" }
+  },
+  {
+    date: "19 March 2027", sort: "2027-03-19", area: "EU, EBA",
+    status: "Consultation",
+    text: "Comments close on prior permission to reduce own funds and eligible liabilities.",
+    source: { label: "EBA press release, 22 December 2026", url: "https://www.eba.europa.eu/publications-and-media/press-releases/eba-consults-streamlining-prior-permission-process-reducing-own-funds-and-eligible-liabilities-and" }
+  },
+  {
+    date: "1 April 2027", sort: "2027-04-01", area: "EU, EBA",
+    status: "Final",
+    text: "Amended guidelines on limits for exposures to shadow banking entities apply.",
+    source: { label: "EBA press release, 22 December 2026", url: "https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-amended-guidelines-limits-exposures-shadow-banking-entities" }
+  },
+  {
+    date: "10 July 2027", sort: "2027-07-10", area: "EU, AML Regulation",
+    status: "Final",
+    text: "The Anti-Money Laundering Regulation (EU) 2024/1624 applies to most firms in scope.",
+    source: { label: "EUR-Lex: Regulation (EU) 2024/1624", url: "https://eur-lex.europa.eu/eli/reg/2024/1624/oj" }
   },
   {
     date: "1 January 2027", sort: "2027-01-01", area: "UK, PRA",
@@ -102,4 +168,4 @@ export const CALENDAR: CalendarEntry[] = [
     text: "Obligations for high-risk AI systems covered by the sectoral legislation in Annex I apply.",
     source: { label: "EUR-Lex: Regulation (EU) 2026/1744", url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/xhtml" }
   }
-];
+].sort((a, b) => a.sort.localeCompare(b.sort)) as CalendarEntry[];

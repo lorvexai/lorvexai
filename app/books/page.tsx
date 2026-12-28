@@ -87,7 +87,7 @@ export default function BooksPage() {
         {/* Phones read title, cover, description, buying options. From md up the cover sits in its own column. */}
         <div className="mx-auto grid w-full max-w-6xl gap-x-10 gap-y-5 px-6 md:grid-cols-[1.4fr_0.6fr] md:grid-rows-[auto_1fr]">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Companion repository and book</p>
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">The book</p>
             <h1 className="mt-3 text-3xl font-semibold text-heading sm:text-4xl md:text-5xl">
               AI for Financial Risk, Compliance and Regulatory Reporting
             </h1>
@@ -123,10 +123,41 @@ export default function BooksPage() {
         </div>
       </section>
 
-      <section className="section pt-4">
+      <section className="py-6 md:py-8" id="about-the-book">
+        <div className="mx-auto w-full max-w-6xl px-6">
+          <h2 className="text-3xl font-semibold text-heading">About the book</h2>
+          <p className="mt-4 max-w-text text-secondary/75">
+            Built around Avon &amp; Wessex Bank plc (AWB), a fictional £40 billion UK bank regulated by the PRA and FCA, this
+            book follows the complete AWB-AI-2026 transformation from business case to production operation. It shows how
+            LLMs, AI agents, RAG and predictive models apply across credit, market, liquidity and operational risk, AML/KYC,
+            regulatory reporting and model governance.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-6 md:py-8" id="what-you-get">
+        <div className="mx-auto w-full max-w-6xl px-6">
+          <h2 className="text-3xl font-semibold text-heading">What you get</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Production architectures", "End-to-end designs for credit, market, liquidity and operational risk, AML/KYC and reporting."],
+              ["Tested Python", "Working reference implementations in the companion repository, not pseudocode."],
+              ["Governance mapping", "PRA SS1/23, EU AI Act, DORA and Consumer Duty controls tied to each system, with human checkpoints and audit trails."],
+              ["AWB case study", "One fictional bank, followed from business case to production operation."]
+            ].map(([t, d]) => (
+              <article key={t} className="card-glow p-5">
+                <h3 className="text-lg font-semibold text-heading">{t}</h3>
+                <p className="mt-2 text-base leading-relaxed text-secondary/80">{d}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-6 md:py-8">
         <div className="mx-auto w-full max-w-6xl px-6">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Who it&apos;s for</p>
-          <h2 className="mt-3 text-3xl font-semibold text-heading">Which path is yours?</h2>
+          <h2 className="mt-3 text-3xl font-semibold text-heading">Where to start, by role</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {BOOK_READERS.map(({ id, who, text, chapters }) => (
               <article key={id} id={id} className="card-glow scroll-mt-6 p-6 target:ring-2 target:ring-primary">
@@ -139,7 +170,7 @@ export default function BooksPage() {
         </div>
       </section>
 
-      <section className="section pt-4">
+      <section className="py-6 md:py-8">
         <div className="mx-auto w-full max-w-6xl px-6">
           <dl className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
             {STATS.map(([value, label]) => (
@@ -156,43 +187,7 @@ export default function BooksPage() {
         </div>
       </section>
 
-      <section className="section pt-0" id="about-the-book">
-        <div className="mx-auto w-full max-w-6xl px-6">
-          <h2 className="text-3xl font-semibold text-heading">About the book</h2>
-          <p className="mt-4 max-w-text text-secondary/75">
-            Built around Avon &amp; Wessex Bank plc (AWB), a fictional £40 billion UK bank regulated by the PRA and FCA, this
-            book follows the complete AWB-AI-2026 transformation from business case to production operation. It shows how
-            LLMs, AI agents, RAG and predictive models apply across credit, market, liquidity and operational risk, AML/KYC,
-            regulatory reporting and model governance.
-          </p>
-          <p className="mt-4 max-w-text text-secondary/75">
-            The companion repository provides working, tested Python reference implementations, not pseudocode. Governance is
-            engineered into every solution through PRA SS1/23 controls, EU AI Act human-oversight checkpoints, auditable
-            decision trails, validation gates and DORA-aligned operational resilience.
-          </p>
-        </div>
-      </section>
-
-      <section className="section pt-0" id="what-you-get">
-        <div className="mx-auto w-full max-w-6xl px-6">
-          <h2 className="text-3xl font-semibold text-heading">What you get</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["Production architectures", "End-to-end designs for credit, market, liquidity and operational risk, AML/KYC and reporting."],
-              ["Tested Python", "Working reference implementations in the companion repository, not pseudocode."],
-              ["Governance mapping", "PRA SS1/23, EU AI Act, DORA and Consumer Duty controls tied to each system."],
-              ["AWB case study", "One fictional bank, followed from business case to production operation."]
-            ].map(([t, d]) => (
-              <article key={t} className="card-glow p-5">
-                <h3 className="text-lg font-semibold text-heading">{t}</h3>
-                <p className="mt-2 text-base leading-relaxed text-secondary/80">{d}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section pt-0" id="why">
+      <section className="py-6 md:py-8" id="why">
         <div className="mx-auto w-full max-w-6xl px-6">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Why this book</p>
           <h2 className="mt-3 text-3xl font-semibold text-heading">Built for production, not for a demo day</h2>
@@ -206,7 +201,7 @@ export default function BooksPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="py-6 md:py-8">
         <div className="mx-auto w-full max-w-6xl px-6">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">The AWB case study</p>
           <h2 className="mt-3 text-3xl font-semibold text-heading">One bank, sixteen chapters, one continuous build</h2>
@@ -227,7 +222,7 @@ export default function BooksPage() {
         </div>
       </section>
 
-      <section className="section" id="chapters">
+      <section className="py-6 md:py-8" id="chapters">
         <div className="mx-auto w-full max-w-6xl px-6">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Inside the book</p>
           <h2 className="mt-3 text-3xl font-semibold text-heading">Sixteen chapters, five parts</h2>
@@ -240,7 +235,7 @@ export default function BooksPage() {
           </p>
 
           {PARTS.map((p, pi) => (
-            <details key={p.part} open={pi === 0} className="group mt-6 rounded-xl border border-secondary/15 p-5">
+            <details key={p.part} className="group mt-6 rounded-xl border border-secondary/15 p-5">
               <summary className="cursor-pointer list-none">
                 <span className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-primary">
                   {p.part} · {p.name}
@@ -292,7 +287,7 @@ export default function BooksPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="py-6 md:py-8">
         <div className="mx-auto w-full max-w-6xl px-6">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Appendices</p>
           <h2 className="mt-3 text-3xl font-semibold text-heading">Reference material, kept current</h2>
@@ -318,13 +313,12 @@ export default function BooksPage() {
       </section>
 
 
-      <section className="section pt-0">
+      <section className="py-6 md:py-8">
         <div className="mx-auto w-full max-w-6xl px-6">
           <div className="card-glow p-8 text-center">
-            <h2 className="text-3xl font-semibold text-heading">Stop experimenting. Start operating.</h2>
+            <h2 className="text-3xl font-semibold text-heading">Get the book</h2>
             <p className="mx-auto mt-3 max-w-text text-sm text-secondary/75">
-              Sixteen chapters, 31 primary AI systems and 11 agentic governance pipelines, all working, tested and built to
-              survive a real regulator&apos;s scrutiny.
+              Sixteen chapters, one fictional bank, and Python you can run. Choose the format that suits you.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Ext href={BOOK_PAPERBACK_URL} primary>

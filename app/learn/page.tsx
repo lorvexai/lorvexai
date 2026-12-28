@@ -35,7 +35,7 @@ export default function LearnPage() {
             </li>
           ))}
         </ul>
-        <h2 className="mt-12 text-3xl">Cheatsheets and templates</h2>
+        <h2 id="templates" className="mt-12 scroll-mt-6 text-3xl">Cheatsheets and templates</h2>
         <p className="mt-2 max-w-text">Read each one online. Three come as a one-page PDF, and three come with an Excel template you can adapt.</p>
         <ul className="mt-5 grid gap-4 md:grid-cols-3">
           {CHEATSHEETS.map((c) => (

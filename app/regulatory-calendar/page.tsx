@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
+import UpcomingDates from "@/components/UpcomingDates";
 import { CALENDAR, CALENDAR_REVIEWED } from "@/utils/calendar";
 
 export const metadata: Metadata = {
@@ -18,7 +19,9 @@ export const metadata: Metadata = {
 };
 
 export default function CalendarPage() {
-  const entries = [...CALENDAR].sort((a, b) => (a.sort < b.sort ? -1 : 1));
+  // Checked at build time, then again in the browser by UpcomingDates.
+  const today = new Date().toISOString().slice(0, 10);
+  const entries = CALENDAR.filter((e) => e.sort >= today);
   return (
     <section className="section pt-12 md:pt-16">
       <JsonLd
@@ -29,33 +32,39 @@ export default function CalendarPage() {
           url: "https://lorvexai.com/regulatory-calendar/"
         }}
       />
-      <div className="mx-auto w-full max-w-reading px-6">
+      <div className="mx-auto w-full max-w-6xl px-6">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Last reviewed {CALENDAR_REVIEWED}</p>
         <h1 className="mt-3 text-4xl font-bold text-heading md:text-5xl">AI and financial regulation calendar</h1>
         <p className="mt-5 max-w-text text-lg leading-relaxed text-secondary/85">
           Dates that matter to risk, model governance and regulatory reporting teams across the EU, UK and US. Each date links
           to the source, and the page is reviewed as new dates are confirmed.
         </p>
-        <ol className="mt-10 space-y-4">
+        <ol className="mt-8 border-t border-[var(--line)]">
+          <UpcomingDates dates={entries.map((e) => e.sort)}>
           {entries.map((e) => (
-            <li key={e.sort + e.area} className="card-solid p-6">
-              <div className="flex flex-wrap items-center gap-3">
-                <time dateTime={e.sort} className="font-mono text-sm font-semibold text-primary">{e.date}</time>
-                <span className="chip">{e.area}</span>
+            <li
+              key={e.sort + e.area + e.text}
+              className="grid gap-1 border-b border-[var(--line)] py-5 text-base md:grid-cols-[170px_170px_minmax(0,1fr)_110px] md:gap-6"
+            >
+              <time dateTime={e.sort} className="font-semibold text-heading">{e.date}</time>
+              <span>{e.area}</span>
+              <div className="max-w-text">
+                <p>{e.text}</p>
+                {e.note && <p className="mt-1 text-sm text-secondary/75">{e.note}</p>}
+                <a
+                  href={e.source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4"
+                >
+                  {e.source.label}
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
               </div>
-              <p className="mt-3 text-base leading-relaxed text-secondary/85">{e.text}</p>
-              {e.note && <p className="mt-2 text-sm leading-relaxed text-secondary/70">{e.note}</p>}
-              <a
-                href={e.source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1 rounded-full border border-secondary/20 px-3 py-1 text-xs text-secondary/75 transition hover:border-primary/50 hover:text-primary"
-              >
-                {e.source.label}
-                <ArrowUpRight size={11} aria-hidden="true" />
-              </a>
+              <span className="mt-1 justify-self-start self-start rounded-sm border border-current px-2 text-xs font-semibold leading-6 md:mt-0 md:justify-self-end">{e.status}</span>
             </li>
           ))}
+          </UpcomingDates>
         </ol>
         <p className="mt-10 max-w-text text-xs leading-relaxed text-secondary/70">
           Personal opinion and a summary of public sources. Not legal, regulatory or investment advice. Dates can change, so
