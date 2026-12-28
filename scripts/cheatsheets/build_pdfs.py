@@ -64,6 +64,8 @@ def main() -> None:
         browser = p.chromium.launch()
         page = browser.new_page()
         for s in json.loads((ROOT / "content/learn/cheatsheets.json").read_text(encoding="utf-8")):
+            if s.get("template"):
+                continue  # its download is an Excel file, see scripts/templates/build_templates.py
             tmp.write_text(render(s), encoding="utf-8")
             page.goto(tmp.as_uri())
             page.evaluate("document.fonts.ready")

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CHEATSHEETS, cheatsheetPdf } from "@/utils/cheatsheets";
+import { CHEATSHEETS, cheatsheetDownload, cheatsheetKind } from "@/utils/cheatsheets";
 import { LEARN_PATHS } from "@/utils/learn";
 import { getAllPosts } from "@/utils/posts";
 
@@ -35,14 +35,18 @@ export default function CheatsheetPage({ params }: Props) {
   const article = getAllPosts().find((p) => p.slug === sheet.article);
   if (!path || !article) throw new Error(`Cheatsheet "${sheet.slug}" points to a missing path or article`);
 
+  const related = CHEATSHEETS.filter((c) => c.path === sheet.path && c.slug !== sheet.slug);
+
   return (
     <section className="section">
       <div className="mx-auto w-full max-w-5xl px-6">
         <p><Link href="/learn" className={`${LINK} inline-flex min-h-11 items-center text-sm`}>Back to Learn</Link></p>
-        <p className="chip mt-2">Cheatsheet</p>
+        <p className="chip mt-2">{cheatsheetKind(sheet)}</p>
         <h1 className="mt-2 text-4xl md:text-5xl">{sheet.title}</h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed">{sheet.summary}</p>
-        <a href={`${base}${cheatsheetPdf(sheet.slug)}`} className="btn-primary mt-6 min-h-11 text-sm">Download the PDF (1 page)</a>
+        <a href={`${base}${cheatsheetDownload(sheet)}`} className="btn-primary mt-6 min-h-11 text-sm">
+          {sheet.template ? "Download the Excel template" : "Download the PDF (1 page)"}
+        </a>
 
         {/* A real table. On phones each row stacks, with the column name shown above each value. */}
         <table className="mt-8 block w-full text-left text-base md:table">
@@ -91,6 +95,9 @@ export default function CheatsheetPage({ params }: Props) {
           <h2 className="text-xl">Next steps</h2>
           <ul className="mt-2 space-y-2">
             <li>Read the article: <Link href={`/articles/${article.slug}`} className={LINK}>{article.title}</Link></li>
+            {related.map((c) => (
+              <li key={c.slug}>Use it with: <Link href={`/learn/cheatsheets/${c.slug}`} className={LINK}>{c.title}</Link></li>
+            ))}
             <li>Follow the path: <Link href={`/learn/${path.slug}`} className={LINK}>{path.title}</Link></li>
           </ul>
           <Link href={`/books/#${path.bookAnchor}`} className="btn-primary mt-5 min-h-11 text-sm">Explore the book</Link>
