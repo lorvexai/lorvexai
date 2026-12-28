@@ -32,7 +32,6 @@ export type Issue = {
   comingUp?: { date: string; text: string; major?: boolean }[];
   sourceList?: Source[];
   method?: string;
-  teaser?: string;
   disclaimer?: string;
   related?: { label: string; href: string }[];
 };

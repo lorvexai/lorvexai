@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
-import CopyTeaser from "@/components/CopyTeaser";
 import JsonLd from "@/components/JsonLd";
 import SubscribeForm from "@/components/SubscribeForm";
 import { NEWSLETTER_NAME } from "@/utils/site";
@@ -287,15 +286,6 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
               ))}
             </ol>
             {issue.method && <p className="mt-5 text-sm leading-relaxed text-secondary/75">{issue.method}</p>}
-          </div>
-        </section>
-      )}
-
-      {issue.teaser && (
-        <section id="teaser" className="scroll-mt-28 py-8">
-          <div className="mx-auto w-full max-w-4xl px-6">
-            <h2 className="text-2xl font-semibold md:text-3xl">LinkedIn teaser</h2>
-            <CopyTeaser text={issue.teaser} />
           </div>
         </section>
       )}
