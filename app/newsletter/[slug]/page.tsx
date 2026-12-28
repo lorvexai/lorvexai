@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import CopyTeaser from "@/components/CopyTeaser";
 import JsonLd from "@/components/JsonLd";
+import SubscribeForm from "@/components/SubscribeForm";
 import { NEWSLETTER_NAME } from "@/utils/site";
 import { formatIssueDate, getIssue, getIssues, type Item } from "@/utils/newsletter";
 
@@ -329,7 +330,17 @@ export default function IssuePage({ params }: { params: { slug: string } }) {
               </ul>
             </div>
           )}
-          {issue.disclaimer && <p className="text-sm leading-relaxed text-secondary/80">{issue.disclaimer}</p>}
+          <div id="subscribe" className={`card-glow scroll-mt-28 p-6 md:p-7${issue.headline.soWhatTitle ? "" : " mt-8"}`}>
+            <h2 className="text-2xl font-semibold">Get {NEWSLETTER_NAME} by email</h2>
+            <p className="mb-5 mt-2 text-sm leading-relaxed text-secondary/80">
+              One short weekly briefing on finance regulation, AI regulation and technology.
+            </p>
+            <SubscribeForm />
+            <p className="mt-3 text-sm text-secondary/75">
+              Free. You confirm your address on Substack, which sends the emails. Unsubscribe at any time.
+            </p>
+          </div>
+          {issue.disclaimer && <p className="mt-8 text-sm leading-relaxed text-secondary/80">{issue.disclaimer}</p>}
           <p className="mt-8 text-xs leading-relaxed text-secondary/70">
             Educational content, not legal, regulatory or investment advice. Facts are drawn from the linked sources and should
             be checked against the primary documents. The weekly drafting is assisted by AI and reviewed by the author before
