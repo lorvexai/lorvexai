@@ -37,7 +37,7 @@ export default function NewsletterPage() {
           <div>
             <h1 className="max-w-3xl text-4xl font-semibold text-heading md:text-5xl">{NEWSLETTER_NAME}</h1>
             <div className="mt-4"><MotifRule /></div>
-            <p className="mt-4 max-w-2xl text-lg text-secondary/75">
+            <p className="mt-4 max-w-text text-lg text-secondary/75">
               A short weekly briefing on what PRA, FCA, EBA and Federal Reserve changes mean for AI in financial risk and
               regulatory reporting. Written for risk leaders, regulatory reporting heads and RegTech builders.
             </p>
@@ -51,8 +51,8 @@ export default function NewsletterPage() {
               <p className="mt-2 text-sm text-secondary/70">Free. You confirm your address on Substack, which sends the emails.</p>
             </div>
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-secondary/75">
-              Written by Sreedhara Reddy Kotha, author of the book behind this site, with over 20 years in finance, risk and
-              regulatory technology. <Link href="/about" className="font-semibold text-primary hover:text-heading">About the author</Link>
+              Written by Sreedhara Reddy Kotha, author of the book behind this site. He has led and contributed to
+              finance, risk and regulatory reporting programmes at global banks. <Link href="/about" className="font-semibold text-primary hover:text-heading">About the author</Link>
             </p>
           </div>
           {latest && (
@@ -100,7 +100,7 @@ export default function NewsletterPage() {
                   )}
                 </div>
                 <h3 className="mt-4 text-2xl font-semibold leading-snug">{i.title}</h3>
-                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-secondary/75">{i.summary}</p>
+                <p className="mt-2 max-w-text text-sm leading-relaxed text-secondary/75">{i.summary}</p>
                 {i.numbers && i.numbers[0] && (
                   <p className="mt-3 text-sm text-secondary/80">
                     <span className="font-bold text-primary">{i.numbers[0].value}</span> {i.numbers[0].label}
@@ -129,7 +129,7 @@ export default function NewsletterPage() {
               </article>
             ))}
           </div>
-          <p className="mt-8 max-w-3xl text-xs leading-relaxed text-secondary/70">
+          <p className="mt-8 max-w-text text-xs leading-relaxed text-secondary/70">
             Opinion is the author&apos;s own and is labelled as such. Issues cite primary sources and are educational, not
             legal, regulatory or investment advice.
           </p>

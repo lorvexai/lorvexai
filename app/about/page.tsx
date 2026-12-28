@@ -5,7 +5,7 @@ import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "About Sreedhara Reddy Kotha | Finance and AI Practitioner | LorvexAI",
-  description: "Sreedhara Reddy Kotha has over 20 years in finance, risk and regulatory technology and writes LorvexAI, an independent publication on governed AI for banking.",
+  description: "Sreedhara Reddy Kotha has led and contributed to finance, risk and regulatory reporting programmes at global banks. He writes LorvexAI, on AI a bank can defend.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About LorvexAI | Independent Research and Architecture",
@@ -19,15 +19,15 @@ export const metadata: Metadata = {
 const PERSPECTIVE = [
   [
     "Finance, risk and regulatory reporting",
-    "My career has included work across Basel, liquidity risk, financial controls, reconciliation, risk data, regulatory reporting and finance transformation in global banking environments."
+    "Basel IV, reporting to regulators in several jurisdictions, liquidity risk, financial controls, reconciliation and risk data. That includes large automation programmes, and bringing the spreadsheets a bank depends on under proper control."
   ],
   [
-    "AI and automation in practice",
-    "More recently, my work has expanded into generative AI, RAG, agentic workflows, document intelligence, forecasting, anomaly detection, Python automation and cloud data architecture."
+    "Hands-on AI engineering",
+    "I work on both the architecture and the code: Python, document processing, assistants that answer from approved sources (RAG), AI agents, and machine learning for forecasting and spotting unusual results."
   ],
   [
-    "From prototype to operating model",
-    "I'm interested in AI that moves beyond an impressive demonstration: systems with clear ownership, sound data, appropriate validation, human oversight and evidence that a business, auditor or regulator can understand."
+    "From demo to daily use",
+    "A good demo is the easy part. I focus on what comes next: clear ownership, sound data, independent testing, human oversight, and evidence that a business, auditor or regulator can follow."
   ]
 ];
 
@@ -47,17 +47,17 @@ export default function AboutPage() {
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-6">
           <div>
             <h1 className="text-4xl font-bold leading-tight md:text-5xl">
-              <span className="text-heading">Twenty years in finance technology, now making AI useful in regulated banking and credible under scrutiny.</span>
+              <span className="text-heading">From regulatory reporting at global banks to AI that stands up to the same scrutiny.</span>
             </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-secondary/85">
-              I'm an AI transformation leader and practitioner-author with more than 20 years of experience at the intersection
-              of finance technology, risk, regulatory reporting, data and automation.
+            <p className="mt-5 max-w-text text-lg leading-relaxed text-secondary/85">
+              I work where finance meets AI. I have led and contributed to large finance, risk and regulatory reporting
+              programmes at global banks, and I work hands-on with the AI that is changing them.
             </p>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-secondary/80">
-              My work has focused on a consistent challenge: how to turn complex finance, risk and regulatory processes into
-              systems that are useful in operation, transparent in their decisions and credible under scrutiny.
+            <p className="mt-4 max-w-text text-base leading-relaxed text-secondary/80">
+              In regulatory reporting, every number needs a source, an owner and an explanation. I hold AI to the same
+              standard: useful day to day, clear about how it reached an answer, and ready to be questioned.
             </p>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-secondary/80">
+            <p className="mt-4 max-w-text text-base leading-relaxed text-secondary/80">
               LorvexAI is where I publish that perspective, through a book, practical reference material and the weekly
               briefing.
             </p>
@@ -85,8 +85,8 @@ export default function AboutPage() {
 
       <section className="section py-8 md:py-10">
         <div className="mx-auto w-full max-w-6xl px-6">
-          <h2 className="text-3xl font-semibold text-heading">My perspective</h2>
-          <div className="mt-5 max-w-3xl space-y-5">
+          <h2 className="text-3xl font-semibold text-heading">What I bring</h2>
+          <div className="mt-5 max-w-text space-y-5">
             {PERSPECTIVE.map(([t, d]) => (
               <p key={t} className="text-base leading-relaxed text-secondary/85">
                 <strong className="text-heading">{t}. </strong>
@@ -129,7 +129,7 @@ export default function AboutPage() {
         <div className="mx-auto w-full max-w-6xl px-6">
           <div className="rounded-2xl border border-primary/25 bg-primary/10 p-6 md:p-8">
             <h2 className="text-xl font-semibold text-heading">Independence</h2>
-            <p className="mt-2 max-w-3xl text-base leading-relaxed text-secondary/85">
+            <p className="mt-2 max-w-text text-base leading-relaxed text-secondary/85">
               LorvexAI is personal, independent research and publishing. It does not represent the views of any current or
               former employer, client, regulator or other organisation. The material is educational and informational only;
               it is not legal, financial, regulatory, compliance or professional advice.

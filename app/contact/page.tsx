@@ -55,7 +55,7 @@ export default function ContactPage() {
                 <h1 className="mt-3 text-4xl font-semibold md:text-5xl">
                   <span className="text-heading">Contact LorvexAI</span>
                 </h1>
-                <p className="mt-5 max-w-2xl text-secondary/80">
+                <p className="mt-5 max-w-text text-secondary/80">
                   Reach out about books, research, speaking, writing, publishing, or corrections. I read everything myself.
                 </p>
                 <div className="mt-8 grid gap-4 sm:grid-cols-3">

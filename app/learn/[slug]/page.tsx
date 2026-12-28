@@ -53,7 +53,7 @@ export default function LearnPathPage({ params }: Props) {
         }}
       />
       <section className="section">
-        <div className="mx-auto w-full max-w-4xl px-6">
+        <div className="mx-auto w-full max-w-reading px-6">
           <Link href="/learn" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">
             All learning paths
           </Link>
@@ -103,7 +103,7 @@ export default function LearnPathPage({ params }: Props) {
         </div>
       </section>
       <section className="feature-band">
-        <div className="mx-auto w-full max-w-4xl px-6 py-10 md:py-12">
+        <div className="mx-auto w-full max-w-reading px-6 py-10 md:py-12">
           <BookCard
             title="Go further with the book"
             cover={{ src: "/books/title_page.jpg", alt: "Cover of AI for Financial Risk, Compliance and Regulatory Reporting" }}
@@ -115,7 +115,7 @@ export default function LearnPathPage({ params }: Props) {
         </div>
       </section>
       <section>
-        <div className="mx-auto w-full max-w-4xl px-6 py-8">
+        <div className="mx-auto w-full max-w-reading px-6 py-8">
           <h2 className="text-xl">Other paths</h2>
           <p className="mt-1 flex flex-wrap gap-x-6">
             {others.map((p) => (

@@ -102,7 +102,7 @@ export default function BooksPage() {
             className="w-full max-w-[150px] md:col-start-2 md:row-span-2 md:row-start-1 md:max-w-none"
           />
           <div>
-            <p className="max-w-2xl text-lg">{BOOK_SUMMARY}</p>
+            <p className="max-w-text text-lg">{BOOK_SUMMARY}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Ext href={BOOK_PAPERBACK_URL} primary>
                 Paperback
@@ -149,7 +149,7 @@ export default function BooksPage() {
               </div>
             ))}
           </dl>
-          <p className="mt-4 max-w-3xl text-xs leading-relaxed text-secondary/70">
+          <p className="mt-4 max-w-text text-xs leading-relaxed text-secondary/70">
             Figures reflect the book&apos;s full AI Model Registry Index (Appendix D): 31 primary systems plus 11 agentic
             governance pipelines built on top of them. Savings are those of the fictional AWB case study.
           </p>
@@ -159,13 +159,13 @@ export default function BooksPage() {
       <section className="section pt-0" id="about-the-book">
         <div className="mx-auto w-full max-w-6xl px-6">
           <h2 className="text-3xl font-semibold text-heading">About the book</h2>
-          <p className="mt-4 max-w-3xl text-secondary/75">
+          <p className="mt-4 max-w-text text-secondary/75">
             Built around Avon &amp; Wessex Bank plc (AWB), a fictional £40 billion UK bank regulated by the PRA and FCA, this
             book follows the complete AWB-AI-2026 transformation from business case to production operation. It shows how
             LLMs, AI agents, RAG and predictive models apply across credit, market, liquidity and operational risk, AML/KYC,
             regulatory reporting and model governance.
           </p>
-          <p className="mt-4 max-w-3xl text-secondary/75">
+          <p className="mt-4 max-w-text text-secondary/75">
             The companion repository provides working, tested Python reference implementations, not pseudocode. Governance is
             engineered into every solution through PRA SS1/23 controls, EU AI Act human-oversight checkpoints, auditable
             decision trails, validation gates and DORA-aligned operational resilience.
@@ -196,10 +196,10 @@ export default function BooksPage() {
         <div className="mx-auto w-full max-w-6xl px-6">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Why this book</p>
           <h2 className="mt-3 text-3xl font-semibold text-heading">Built for production, not for a demo day</h2>
-          <p className="mt-3 max-w-2xl text-secondary/70">
+          <p className="mt-3 max-w-text text-secondary/70">
             Most AI-in-banking material stops at the proof of concept. This book starts where that ends.
           </p>
-          <article className="card-glow mt-6 max-w-3xl p-6">
+          <article className="card-glow mt-6 max-w-text p-6">
             <h3 className="text-lg font-semibold text-heading">{FAILURES[0]}</h3>
             <p className="mt-2 text-base leading-relaxed text-secondary/80">{FAILURES[1]}</p>
           </article>
@@ -231,11 +231,11 @@ export default function BooksPage() {
         <div className="mx-auto w-full max-w-6xl px-6">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Inside the book</p>
           <h2 className="mt-3 text-3xl font-semibold text-heading">Sixteen chapters, five parts</h2>
-          <p className="mt-3 max-w-2xl text-secondary/70">
+          <p className="mt-3 max-w-text text-secondary/70">
             Each chapter maps to one or more production AI systems in the AWB model registry. Open a chapter for its summary
             and MR reference, or jump straight to the folder and core file.
           </p>
-          <p className="mt-2 max-w-2xl text-xs text-secondary/70">
+          <p className="mt-2 max-w-text text-xs text-secondary/70">
             Risk labels are a fictional AWB governance classification used for teaching, not a regulatory rating.
           </p>
 
@@ -247,7 +247,7 @@ export default function BooksPage() {
                 </span>
                 <span className="ml-3 text-sm text-secondary/75">{p.chapters.length} chapters</span>
               </summary>
-              <p className="mt-3 max-w-3xl text-base leading-relaxed text-secondary/80">{p.desc}</p>
+              <p className="mt-3 max-w-text text-base leading-relaxed text-secondary/80">{p.desc}</p>
               <div className="mt-4 grid gap-3 md:grid-cols-2">
                 {p.chapters.map((c) => (
                   <details key={c.num} className="group card-glow p-4 open:border-primary/40">
@@ -296,7 +296,7 @@ export default function BooksPage() {
         <div className="mx-auto w-full max-w-6xl px-6">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Appendices</p>
           <h2 className="mt-3 text-3xl font-semibold text-heading">Reference material, kept current</h2>
-          <p className="mt-3 max-w-2xl text-secondary/70">
+          <p className="mt-3 max-w-text text-secondary/70">
             These appendices live online so they can be updated as regulations and technology evolve between print editions.
           </p>
           <div className="mt-6 grid gap-4 md:grid-cols-4">
@@ -322,7 +322,7 @@ export default function BooksPage() {
         <div className="mx-auto w-full max-w-6xl px-6">
           <div className="card-glow p-8 text-center">
             <h2 className="text-3xl font-semibold text-heading">Stop experimenting. Start operating.</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm text-secondary/75">
+            <p className="mx-auto mt-3 max-w-text text-sm text-secondary/75">
               Sixteen chapters, 31 primary AI systems and 11 agentic governance pipelines, all working, tested and built to
               survive a real regulator&apos;s scrutiny.
             </p>
@@ -335,7 +335,7 @@ export default function BooksPage() {
               <Ext href={REPO}>GitHub</Ext>
             </div>
           </div>
-          <p className="mt-8 max-w-3xl text-xs leading-relaxed text-secondary/70">
+          <p className="mt-8 max-w-text text-xs leading-relaxed text-secondary/70">
             Avon and Wessex Bank plc (AWB) is entirely fictional. Nothing on this page or in the book constitutes regulatory or
             legal advice. The companion code is published under the MIT License.
           </p>

@@ -23,7 +23,7 @@ export default function Section({
           {title}
         </h2>
         {description && (
-          <p className="mt-4 max-w-2xl text-secondary/75">{description}</p>
+          <p className="mt-4 max-w-text text-secondary/75">{description}</p>
         )}
         <div className="mt-10">{children}</div>
       </div>

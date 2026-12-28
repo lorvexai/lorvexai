@@ -65,7 +65,7 @@ export default function ArticleList({ posts }: { posts: PostMeta[] }) {
               {post.series ? `${post.series === AWB_BUILD_SERIES ? "Series" : post.series} · Part ${post.seriesPart} of ${post.seriesTotal}${post.series === AWB_BUILD_SERIES && post.seriesPart === 1 ? " · Start here" : ""}` : post.topic || post.tags[0]}
             </p>
             <h2 className="mt-2 text-2xl leading-snug group-hover:underline">{post.title}</h2>
-            <p className="mt-2 max-w-3xl text-base leading-relaxed text-secondary/80">{post.excerpt}</p>
+            <p className="mt-2 max-w-text text-base leading-relaxed text-secondary/80">{post.excerpt}</p>
             <p className="flex items-center gap-4 pt-3 text-sm text-secondary/70">
               <span>{post.date}</span>
               <span className="inline-flex items-center gap-1">
