@@ -193,7 +193,8 @@ export default async function BlogPost({ params }: { params: { slug: string } })
         <div className="mx-auto w-full max-w-6xl px-6">
           {/* From lg up the contents panel sits beside the text and stays in view. On phones it comes first. */}
           <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,45rem)_minmax(0,1fr)]">
-          <aside className="card-glow self-start p-6 lg:sticky lg:top-24 lg:order-2 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto" aria-label="At a glance">
+          <aside className="self-start lg:sticky lg:top-8 lg:order-2" aria-label="At a glance">
+          <div className="card-glow p-6 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto">
             <p className="text-sm font-semibold text-primary">At a glance</p>
             <p className="mt-2 text-sm text-secondary/80">
               {readingTime} min read · Published {post.date}
@@ -215,6 +216,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
                 </ol>
               </nav>
             )}
+          </div>
           </aside>
           <div className="min-w-0">
           <CopyCodeButton />

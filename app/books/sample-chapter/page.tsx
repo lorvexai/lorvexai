@@ -296,7 +296,7 @@ export default function SampleChapterPage() {
           Avon and Wessex Bank plc is fictional. This content is educational and is not legal or regulatory advice.
         </p>
         </div>
-        <aside className="hidden self-start lg:sticky lg:top-24 lg:block" aria-label="The book">
+        <aside className="hidden self-start lg:sticky lg:top-8 lg:block" aria-label="The book">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/books/title_page.jpg`}
