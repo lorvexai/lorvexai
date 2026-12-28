@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
+import RegulationNav from "@/components/RegulationNav";
 import { RADAR, RADAR_REVIEWED, type RadarStatus } from "@/utils/radar";
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export default function RadarPage() {
         }}
       />
       <div className="mx-auto w-full max-w-6xl px-6">
+        <RegulationNav current="/radar" />
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Last reviewed {RADAR_REVIEWED}</p>
         <h1 className="mt-3 text-4xl font-bold text-heading md:text-5xl">RegTech and AI Radar</h1>
         <p className="mt-5 max-w-text text-lg leading-relaxed text-secondary/85">
