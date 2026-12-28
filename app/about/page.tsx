@@ -44,7 +44,7 @@ export default function AboutPage() {
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: "Sreedhara Reddy Kotha", url: "https://lorvexai.com/about/", jobTitle: "Finance and AI consultant and author", sameAs: ["https://www.linkedin.com/in/sreekotha/"] } }} />
       <section className="section pb-0 pt-12 md:pt-16">
-        <div className="mx-auto grid w-full max-w-6xl items-start gap-x-10 gap-y-8 px-6 lg:grid-cols-[minmax(0,45rem)_minmax(0,1fr)]">
+        <div className="mx-auto grid w-full max-w-6xl items-start gap-x-10 gap-y-8 px-6 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,45rem)_minmax(0,1fr)]">
             <h1 className="text-4xl font-bold leading-tight md:text-5xl lg:col-span-2">
               <span className="text-heading">From regulatory reporting at global banks to AI that stands up to the same scrutiny.</span>
             </h1>
