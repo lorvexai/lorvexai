@@ -498,6 +498,7 @@ a.card-glow:hover, a.card-solid:hover, .card-solid.group:hover { border-color: r
 /* Escalation branch: the path leaves the main line and steps to the right */
 .ev-missing .ev-step:nth-child(3)::after { border-left: 2px dashed var(--warn); border-bottom: 2px dashed var(--warn); width: 24px; bottom: -18px; }
 .ev-missing .ev-step:nth-child(4) { margin-left: 44px; }
+.search-mark { background: var(--mark); color: inherit; padding: 0 1px; }
 .ev mark { background: var(--mark); color: inherit; padding: 0 2px; }
 .prose a.az { display: inline-block; min-width: 28px; min-height: 28px; text-align: center; }
 :root .prose {

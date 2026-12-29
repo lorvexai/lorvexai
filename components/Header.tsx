@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { Search } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import Logo from "@/components/Logo";
 import { NEWSLETTER_URL } from "@/utils/site";
@@ -36,13 +37,22 @@ export default function Header() {
 
   return (
     <header className="relative z-50 border-b border-[var(--line)]">
-      <div className="mx-auto flex min-h-[68px] w-full max-w-6xl items-center gap-4 px-6">
+      <div className="mx-auto flex min-h-[68px] w-full max-w-6xl items-center gap-2 px-6 sm:gap-4">
         <Link href="/" className="mr-auto flex min-h-11 items-center text-heading" aria-label="LorvexAI home">
           <Logo />
         </Link>
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
           {items("inline-flex min-h-11 items-center text-[15px]")}
         </nav>
+        <Link
+          href="/search"
+          aria-label="Search this site"
+          title="Search this site"
+          aria-current={pathname.startsWith("/search") ? "page" : undefined}
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded border border-[var(--line)] text-secondary/85 transition hover:border-primary/50 hover:text-heading"
+        >
+          <Search size={18} aria-hidden="true" />
+        </Link>
         <ThemeToggle />
         <div className="hidden lg:block">
           <a href={NEWSLETTER_URL} target="_blank" rel="noopener noreferrer" className="btn-primary min-h-11 py-2 text-sm">
