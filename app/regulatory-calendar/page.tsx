@@ -54,7 +54,7 @@ export default function CalendarPage() {
           regions={CALENDAR_REGIONS}
         >
           {entries.map((e) => (
-            <div key={calendarId(e)} className="grid gap-1 text-base md:grid-cols-[170px_170px_minmax(0,1fr)_110px] md:gap-6">
+            <div key={calendarId(e) + e.text} className="grid gap-1 text-base md:grid-cols-[170px_170px_minmax(0,1fr)_110px] md:gap-6">
               <time dateTime={e.sort} className="font-semibold text-heading">{e.date}</time>
               <span>{e.area}</span>
               <div className="max-w-text">
