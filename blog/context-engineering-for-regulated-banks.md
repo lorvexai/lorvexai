@@ -187,7 +187,7 @@ The hash in the record shows whether a stored context has changed. It does not s
 
 Take ten wrong answers from your own assistant. For each one, find out exactly what the model was shown. If you cannot, build the record first. If you can, sort the failures using the table above. You may find that few of them need a better prompt.
 
-The next part moves out again, to the harness: the code around the model that checks replies, limits tools and keeps the record.
+[Part 4](/articles/harness-engineering-for-ai-assistants/) moves out again, to the harness: the code around the model that checks replies, limits tools and keeps the record.
 
 > **Go deeper in the book.** Chapter 4 covers AWB's Regulatory Knowledge Assistant, including retrieval and citations. [See the book](/books/) or [follow the Building AI systems path](/learn/building-ai-systems/).
 

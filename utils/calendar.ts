@@ -17,9 +17,36 @@ export type CalendarEntry = {
   source: { label: string; url: string };
 };
 
-export const CALENDAR_REVIEWED = "28 December 2026";
+export const CALENDAR_REVIEWED = "29 December 2026";
 
 export const CALENDAR: CalendarEntry[] = [
+  {
+    topic: "AI",
+    date: "First quarter of 2027", sort: "2027-03-31", area: "UK, FCA",
+    action: "When it is published, compare the findings with how you test and monitor your own AI.",
+    added: "2026-12-29",
+    status: "Expected",
+    text: "The FCA expects to publish its evaluation report on AI Live Testing, where firms try out AI in real conditions with FCA support.",
+    source: { label: "FCA press release, 21 April 2026", url: "https://www.fca.org.uk/news/press-releases/fca-announces-second-cohort-ai-live-testing" }
+  },
+  {
+    topic: "AI",
+    date: "Spring 2027", sort: "2027-05-31", area: "UK, ICO",
+    action: "List any AI agents that use personal data, and who is accountable for each one.",
+    added: "2026-12-29",
+    status: "Expected",
+    text: "The ICO aims to publish guidance on agentic AI and data protection.",
+    source: { label: "ICO strategy update, December 2026", url: "https://ico.org.uk/about-the-ico/our-information/our-strategies-and-plans/artificial-intelligence-and-biometrics-strategy/ai-and-biometrics-strategy-update-december-2026/" }
+  },
+  {
+    topic: "AI",
+    date: "Spring 2027", sort: "2027-05-31", area: "UK, ICO",
+    action: "Check whether any of your AI makes significant decisions about people without meaningful human involvement, and decide who will respond.",
+    added: "2026-12-29",
+    status: "Expected",
+    text: "The ICO aims to consult on its statutory code of practice on AI and automated decision-making.",
+    source: { label: "ICO strategy update, December 2026", url: "https://ico.org.uk/about-the-ico/our-information/our-strategies-and-plans/artificial-intelligence-and-biometrics-strategy/ai-and-biometrics-strategy-update-december-2026/" }
+  },
   {
     topic: "Capital and reporting",
     date: "31 December 2026", sort: "2026-12-31", area: "EU, EBA",
@@ -252,7 +279,7 @@ export function calendarRegion(e: CalendarEntry): CalendarRegion {
   return region;
 }
 
-/** False for entries such as "First half of 2027", which cannot go in a diary. */
+/** False for entries such as "Spring 2027", which cannot go in a diary. */
 export const hasExactDate = (e: CalendarEntry) => /^\d/.test(e.date);
 
 /** Stable id, used for the calendar file name. */

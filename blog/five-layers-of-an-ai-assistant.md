@@ -161,7 +161,7 @@ The third item is the useful one. If most failures sit in one layer, you know wh
 
 ## What comes next
 
-[Part 2](/articles/prompt-engineering-a-validator-can-test/) starts with the innermost layer: writing a prompt you can version, test and defend. [Part 3](/articles/context-engineering-for-regulated-banks/) covers context. The harness comes after that, followed by loops and graphs together.
+[Part 2](/articles/prompt-engineering-a-validator-can-test/) starts with the innermost layer: writing a prompt you can version, test and defend. [Part 3](/articles/context-engineering-for-regulated-banks/) covers context. [Part 4](/articles/harness-engineering-for-ai-assistants/) covers the harness, and [Part 5](/articles/loops-and-graphs-for-ai-agents/) covers loops and graphs together.
 
 > **Go deeper in the book.** Chapters 3 and 4 cover agents and AWB's Regulatory Knowledge Assistant. [See the book](/books/) or [read a sample chapter](/books/sample-chapter/).
 

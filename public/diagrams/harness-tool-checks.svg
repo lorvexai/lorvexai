@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="Four checks between a model's request and a tool: task, access, input and switch. Every request is recorded, including the refused ones">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0E6982"/></marker>
+    <style>
+      .t{font:700 26px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .s{font:500 15px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .h{font:700 17px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .b{font:500 13px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .k{font:700 12px Inter,'Segoe UI',Arial,sans-serif;fill:#0E6982;letter-spacing:.08em}
+      .box{fill:#FFFFFF;stroke:#CBD5E1;stroke-width:1.5}
+      .gate{fill:#F1F5F9;stroke:#0E6982;stroke-width:2}
+      .ln{stroke:#0E6982;stroke-width:2;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="500" fill="#F8FAFC"/>
+  <text x="40" y="48" class="t">Four checks before a tool runs</text>
+  <text x="40" y="74" class="s">What happens between the model asking and the tool running.</text>
+  <rect x="40" y="110" width="176" height="150" rx="14" class="box"/>
+  <text x="56" y="138" class="k">REQUEST</text>
+  <text x="56" y="164" class="h">Model asks</text>
+  <text x="56" y="188" class="b">For a tool, with</text>
+  <text x="56" y="206" class="b">some arguments</text>
+  <rect x="256" y="110" width="164" height="150" rx="14" class="gate"/>
+  <text x="272" y="138" class="k">1  TASK</text>
+  <text x="272" y="164" class="h">On the list?</text>
+  <text x="272" y="188" class="b">Only the tools</text>
+  <text x="272" y="206" class="b">this task needs</text>
+  <path d="M338 260 V328" class="ln" marker-end="url(#a)"/>
+  <rect x="440" y="110" width="164" height="150" rx="14" class="gate"/>
+  <text x="456" y="138" class="k">2  ACCESS</text>
+  <text x="456" y="164" class="h">May they use it?</text>
+  <text x="456" y="188" class="b">From the login,</text>
+  <text x="456" y="206" class="b">not the model</text>
+  <path d="M522 260 V328" class="ln" marker-end="url(#a)"/>
+  <rect x="624" y="110" width="164" height="150" rx="14" class="gate"/>
+  <text x="640" y="138" class="k">3  INPUT</text>
+  <text x="640" y="164" class="h">As expected?</text>
+  <text x="640" y="188" class="b">Exact arguments,</text>
+  <text x="640" y="206" class="b">right types</text>
+  <path d="M706 260 V328" class="ln" marker-end="url(#a)"/>
+  <rect x="808" y="110" width="164" height="150" rx="14" class="gate"/>
+  <text x="824" y="138" class="k">4  SWITCH</text>
+  <text x="824" y="164" class="h">Still on?</text>
+  <text x="824" y="188" class="b">Checked before</text>
+  <text x="824" y="206" class="b">every attempt</text>
+  <path d="M890 260 V328" class="ln" marker-end="url(#a)"/>
+  <path d="M216 185 H254" class="ln" marker-end="url(#a)"/>
+  <path d="M420 185 H438" class="ln" marker-end="url(#a)"/>
+  <path d="M604 185 H622" class="ln" marker-end="url(#a)"/>
+  <path d="M788 185 H806" class="ln" marker-end="url(#a)"/>
+  <path d="M972 185 H998" class="ln" marker-end="url(#a)"/>
+  <rect x="1000" y="110" width="160" height="150" rx="14" class="box"/>
+  <text x="1016" y="138" class="k">TOOL</text>
+  <text x="1016" y="164" class="h">Runs</text>
+  <text x="1016" y="188" class="b">A failed read may</text>
+  <text x="1016" y="206" class="b">be tried once more</text>
+  <rect x="256" y="330" width="716" height="90" rx="14" class="box"/>
+  <text x="272" y="358" class="k">REFUSED, WITH A REASON</text>
+  <text x="272" y="384" class="h">The tool does not run</text>
+  <text x="272" y="408" class="b">The reason goes in the log. The model is told only that the tool is unavailable</text>
+  <rect x="1000" y="330" width="160" height="90" rx="14" class="box"/>
+  <text x="1016" y="358" class="k">RECORD</text>
+  <text x="1016" y="384" class="h">Every attempt</text>
+  <text x="1016" y="408" class="b">What ran or failed</text>
+  <path d="M1080 260 V328" class="ln" marker-end="url(#a)"/>
+  <text x="40" y="465" class="s">The checks are code. Nothing the model writes can change them.</text>
+</svg>

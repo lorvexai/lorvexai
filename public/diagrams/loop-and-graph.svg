@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" width="1200" height="510" role="img" aria-label="From search to release: the loop gathers evidence, then work moves from drafted to verified, approved and released, or back to be redrafted, or to a person">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0E6982"/></marker>
+    <style>
+      .t{font:700 26px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .s{font:500 15px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .h{font:700 17px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .b{font:500 13px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .k{font:700 12px Inter,'Segoe UI',Arial,sans-serif;fill:#0E6982;letter-spacing:.08em}
+      .box{fill:#FFFFFF;stroke:#CBD5E1;stroke-width:1.5}
+      .gate{fill:#F1F5F9;stroke:#0E6982;stroke-width:2}
+      .ln{stroke:#0E6982;stroke-width:2;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="510" fill="#F8FAFC"/>
+  <text x="40" y="48" class="t">From search to release</text>
+  <text x="40" y="74" class="s">The loop decides when to stop searching. The graph decides what may happen next.</text>
+  <rect x="40" y="110" width="220" height="150" rx="14" class="gate"/>
+  <text x="56" y="138" class="k">LOOP</text>
+  <text x="56" y="164" class="h">Search for evidence</text>
+  <text x="56" y="188" class="b">Search again until the</text>
+  <text x="56" y="206" class="b">checklist is covered,</text>
+  <text x="56" y="224" class="b">or stop with a reason</text>
+  <rect x="300" y="110" width="190" height="150" rx="14" class="box"/>
+  <text x="316" y="138" class="k">1  DRAFTED</text>
+  <text x="316" y="164" class="h">Write the draft</text>
+  <text x="316" y="188" class="b">Every claim points</text>
+  <text x="316" y="206" class="b">to its evidence</text>
+  <rect x="530" y="110" width="190" height="150" rx="14" class="gate"/>
+  <text x="546" y="138" class="k">2  VERIFIED</text>
+  <text x="546" y="164" class="h">Check the draft</text>
+  <text x="546" y="188" class="b">By someone other</text>
+  <text x="546" y="206" class="b">than the author</text>
+  <rect x="760" y="110" width="190" height="150" rx="14" class="gate"/>
+  <text x="776" y="138" class="k">3  APPROVED</text>
+  <text x="776" y="164" class="h">Named approver</text>
+  <text x="776" y="188" class="b">For this exact</text>
+  <text x="776" y="206" class="b">text only</text>
+  <rect x="990" y="110" width="170" height="150" rx="14" class="box"/>
+  <text x="1006" y="138" class="k">4  RELEASED</text>
+  <text x="1006" y="164" class="h">To the analyst</text>
+  <text x="1006" y="188" class="b">Only if the text</text>
+  <text x="1006" y="206" class="b">has not changed</text>
+  <path d="M260 185 H298" class="ln" marker-end="url(#a)"/>
+  <path d="M490 185 H528" class="ln" marker-end="url(#a)"/>
+  <path d="M720 185 H758" class="ln" marker-end="url(#a)"/>
+  <path d="M950 185 H988" class="ln" marker-end="url(#a)"/>
+  <rect x="415" y="330" width="305" height="100" rx="14" class="box"/>
+  <text x="431" y="358" class="k">RETURNED</text>
+  <text x="431" y="384" class="h">Redraft, up to twice</text>
+  <text x="431" y="408" class="b">Then it must be verified again</text>
+  <path d="M455 330 V262" class="ln" marker-end="url(#a)"/>
+  <path d="M600 260 V328" class="ln" marker-end="url(#a)"/>
+  <text x="380" y="300" class="b">New draft</text>
+  <text x="612" y="300" class="b">Sent back</text>
+  <rect x="40" y="330" width="305" height="100" rx="14" class="box"/>
+  <text x="56" y="358" class="k">WITH A PERSON</text>
+  <text x="56" y="384" class="h">Someone takes over</text>
+  <text x="56" y="408" class="b">With the evidence found so far</text>
+  <path d="M150 260 V328" class="ln" marker-end="url(#a)"/>
+  <path d="M415 380 H347" class="ln" marker-end="url(#a)"/>
+  <text x="162" y="300" class="b">Stopped early</text>
+  <text x="40" y="475" class="s">No route goes from a draft to release without a check and an approval. Any step before release can also be sent back.</text>
+</svg>
