@@ -100,6 +100,7 @@ The FCA's [autumn 2026 note on wholesale banks](https://www.fca.org.uk/publicati
 
 So treat the switch as a control with an owner:
 
+- **Agree the safe state first.** Stopping an assistant is simple. Stopping something that supports payments could cause its own disruption, so decide in advance what takes over. The [AI Consortium's December 2026 report](https://www.bankofengland.co.uk/report/2026/artificial-intelligence-consortium-report-2026) makes this point. It gives members' views, not Bank of England or FCA policy.
 - **Check it in the harness,** before every attempt. A switch that is read once, at the start, does not stop a run already in progress.
 - **Name the people who may use it,** and how to reach them out of hours.
 - **Decide what users see** when it is off, and who answers their questions.
