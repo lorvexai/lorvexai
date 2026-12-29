@@ -41,6 +41,10 @@ export const LEARN_PATHS: Path[] = [
         why: "Turns those principles into the evidence a validator or auditor will ask for."
       },
       {
+        article: "how-to-oversee-ai-you-buy-from-a-vendor",
+        why: "Much of your AI will be bought. This covers what to ask the vendor for and what only you can test."
+      },
+      {
         article: "human-in-the-loop-gates-for-ai-agents",
         why: "Helps you decide which actions need approval, who gives it, and what record it leaves."
       },

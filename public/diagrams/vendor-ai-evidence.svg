@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="Evidence for AI you buy, in four stages: before you buy, before go-live, in use and when it ends. The top row is what the vendor gives you. The bottom row is what you produce yourself">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0E6982"/></marker>
+    <style>
+      .t{font:700 26px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .s{font:500 15px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .h{font:700 17px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .b{font:500 13px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .k{font:700 12px Inter,'Segoe UI',Arial,sans-serif;fill:#0E6982;letter-spacing:.08em}
+      .box{fill:#FFFFFF;stroke:#CBD5E1;stroke-width:1.5}
+      .gate{fill:#F1F5F9;stroke:#0E6982;stroke-width:2}
+      .ln{stroke:#0E6982;stroke-width:2;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="480" fill="#F8FAFC"/>
+  <text x="40" y="48" class="t">Evidence for AI you buy</text>
+  <text x="40" y="74" class="s">What to ask the vendor for, and what only you can produce.</text>
+  <text x="186" y="122" class="k">1  BEFORE YOU BUY</text>
+  <text x="186" y="148" class="h">Ask</text>
+  <path d="M270 142 H410" class="ln" marker-end="url(#a)"/>
+  <rect x="170" y="170" width="236" height="110" rx="14" class="box"/>
+  <text x="186" y="204" class="b">Model, maker, version</text>
+  <text x="186" y="230" class="b">Tests and weak spots</text>
+  <text x="186" y="256" class="b">Other suppliers used</text>
+  <rect x="170" y="300" width="236" height="110" rx="14" class="gate"/>
+  <text x="186" y="334" class="b">Decide what it may do</text>
+  <text x="186" y="360" class="b">List what you cannot see</text>
+  <text x="186" y="386" class="b">Agree contract terms</text>
+  <text x="438" y="122" class="k">2  BEFORE GO-LIVE</text>
+  <text x="438" y="148" class="h">Test</text>
+  <path d="M522 142 H662" class="ln" marker-end="url(#a)"/>
+  <rect x="422" y="170" width="236" height="110" rx="14" class="box"/>
+  <text x="438" y="204" class="b">Set-up guidance</text>
+  <text x="438" y="230" class="b">Known limits</text>
+  <text x="438" y="256" class="b">Version you will run</text>
+  <rect x="422" y="300" width="236" height="110" rx="14" class="gate"/>
+  <text x="438" y="334" class="b">Results on your cases</text>
+  <text x="438" y="360" class="b">Limits and checks for staff</text>
+  <text x="438" y="386" class="b">A fallback you have tried</text>
+  <text x="690" y="122" class="k">3  IN USE</text>
+  <text x="690" y="148" class="h">Watch</text>
+  <path d="M774 142 H914" class="ln" marker-end="url(#a)"/>
+  <rect x="674" y="170" width="236" height="110" rx="14" class="box"/>
+  <text x="690" y="204" class="b">Notice of changes</text>
+  <text x="690" y="230" class="b">Updated test results</text>
+  <text x="690" y="256" class="b">Incident reports</text>
+  <rect x="674" y="300" width="236" height="110" rx="14" class="gate"/>
+  <text x="690" y="334" class="b">Monthly output checks</text>
+  <text x="690" y="360" class="b">Same tests, every change</text>
+  <text x="690" y="386" class="b">A yearly check for new AI</text>
+  <text x="942" y="122" class="k">4  WHEN IT ENDS</text>
+  <text x="942" y="148" class="h">Leave</text>
+  <rect x="926" y="170" width="236" height="110" rx="14" class="box"/>
+  <text x="942" y="204" class="b">Notice of withdrawal</text>
+  <text x="942" y="230" class="b">Your data returned</text>
+  <text x="942" y="256" class="b">Your records returned</text>
+  <rect x="926" y="300" width="236" height="110" rx="14" class="gate"/>
+  <text x="942" y="334" class="b">Move to the fallback</text>
+  <text x="942" y="360" class="b">Test the replacement</text>
+  <text x="942" y="386" class="b">Close the inventory entry</text>
+  <text x="40" y="218" class="h">The vendor</text>
+  <text x="40" y="240" class="b">gives you</text>
+  <text x="40" y="348" class="h">You</text>
+  <text x="40" y="370" class="b">produce</text>
+  <text x="40" y="450" class="s">The bottom row is yours at every stage, whatever the vendor provides.</text>
+</svg>
