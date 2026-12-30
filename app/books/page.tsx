@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink, Folder, Github } from "lucide-react";
 import { PARTS, REPO } from "@/utils/book-data";
 import { BOOK_READERS, BOOK_SUMMARY } from "@/utils/book-readers";
-import { BOOK_KINDLE_URL, BOOK_PAPERBACK_URL } from "@/utils/site";
+import { getPortrait } from "@/utils/author";
+import { BOOK_KINDLE_URL, BOOK_LEANPUB_URL, BOOK_PAPERBACK_URL } from "@/utils/site";
 
 export const metadata: Metadata = {
   title: "Book: AI for Financial Risk, Compliance and Regulatory Reporting | LorvexAI",
@@ -19,7 +20,6 @@ export const metadata: Metadata = {
   }
 };
 
-const LEANPUB = "https://leanpub.com/aibankingriskplatform";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const img = (name: string) => `${basePath}/books/${name}`;
 
@@ -64,7 +64,7 @@ const jsonLd = {
   inLanguage: "en",
   url: "https://lorvexai.com/books/",
   image: "https://lorvexai.com/books/title_page.jpg",
-  sameAs: [BOOK_PAPERBACK_URL, BOOK_KINDLE_URL, LEANPUB]
+  sameAs: [BOOK_PAPERBACK_URL, BOOK_KINDLE_URL, BOOK_LEANPUB_URL]
 };
 
 const QUIET = "inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4";
@@ -78,7 +78,36 @@ function Ext({ href, children, primary = false }: { href: string; children: Reac
   );
 }
 
+function BuyButtons() {
+  return (
+    <>
+      <Ext href={BOOK_PAPERBACK_URL} primary>
+        Paperback
+      </Ext>
+      <Ext href={BOOK_KINDLE_URL}>Kindle</Ext>
+      <Ext href={BOOK_LEANPUB_URL}>Leanpub (ebook)</Ext>
+    </>
+  );
+}
+
+/** Buying options between sections, so readers on a phone do not have to scroll back to the top or on to the end. */
+function BuyStrip({ text }: { text: string }) {
+  return (
+    <section className="py-6 md:py-8" aria-label="Buying options">
+      <div className="mx-auto w-full max-w-6xl px-6">
+        <div className="feature-band flex flex-col gap-4 p-6 lg:flex-row lg:items-center lg:justify-between">
+          <p className="text-lg font-semibold text-heading">{text}</p>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <BuyButtons />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function BooksPage() {
+  const portrait = getPortrait();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -104,12 +133,11 @@ export default function BooksPage() {
           <div>
             <p className="max-w-text text-lg">{BOOK_SUMMARY}</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Ext href={BOOK_PAPERBACK_URL} primary>
-                Paperback
-              </Ext>
-              <Ext href={BOOK_KINDLE_URL}>Kindle</Ext>
-              <Ext href={LEANPUB}>Leanpub (ebook)</Ext>
+              <BuyButtons />
             </div>
+            <p className="mt-3 text-sm text-secondary/75">
+              First edition, 2026. Paperback and Kindle are sold by Amazon UK. Current prices are on each store page.
+            </p>
             <p className="mt-3 flex flex-wrap gap-x-6 text-sm">
               <Link href="/books/sample-chapter" className={QUIET}>
                 Read a sample chapter
@@ -169,6 +197,8 @@ export default function BooksPage() {
           </div>
         </div>
       </section>
+
+      <BuyStrip text="Found your starting chapter? Choose a format." />
 
       <section className="py-6 md:py-8">
         <div className="mx-auto w-full max-w-6xl px-6">
@@ -240,7 +270,7 @@ export default function BooksPage() {
                 <span className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-primary">
                   {p.part} · {p.name}
                 </span>
-                <span className="ml-3 text-sm text-secondary/75">{p.chapters.length} chapters</span>
+                <span className="ml-3 text-sm text-secondary/75">{p.chapters.length} {p.chapters.length === 1 ? "chapter" : "chapters"}</span>
               </summary>
               <p className="mt-3 max-w-text text-base leading-relaxed text-secondary/80">{p.desc}</p>
               <div className="mt-4 grid gap-3 md:grid-cols-2">
@@ -287,6 +317,8 @@ export default function BooksPage() {
         </div>
       </section>
 
+      <BuyStrip text="Read all sixteen chapters in full." />
+
       <section className="py-6 md:py-8">
         <div className="mx-auto w-full max-w-6xl px-6">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Appendices</p>
@@ -312,6 +344,25 @@ export default function BooksPage() {
         </div>
       </section>
 
+      <section className="py-6 md:py-8" id="author">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 sm:flex-row sm:items-start">
+          {portrait && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={portrait} alt="Sreedhara Reddy Kotha" width={128} height={128} className="h-32 w-32 shrink-0 rounded-full object-cover" />
+          )}
+          <div>
+            <h2 className="text-3xl font-semibold text-heading">About the author</h2>
+            <p className="mt-4 max-w-text text-secondary/80">
+              Sreedhara Reddy Kotha has led and contributed to finance, risk and regulatory reporting programmes at global
+              banks. He works on both the architecture and the code.
+            </p>
+            <Link href="/about" className={`${QUIET} mt-2 text-sm`}>
+              More about the author
+            </Link>
+          </div>
+        </div>
+      </section>
+
 
       <section className="py-6 md:py-8">
         <div className="mx-auto w-full max-w-6xl px-6">
@@ -321,11 +372,7 @@ export default function BooksPage() {
               Sixteen chapters, one fictional bank, and Python you can run. Choose the format that suits you.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Ext href={BOOK_PAPERBACK_URL} primary>
-                Paperback
-              </Ext>
-              <Ext href={BOOK_KINDLE_URL}>Kindle</Ext>
-              <Ext href={LEANPUB}>Leanpub (ebook)</Ext>
+              <BuyButtons />
               <Ext href={REPO}>GitHub</Ext>
             </div>
           </div>

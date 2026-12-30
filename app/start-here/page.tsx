@@ -12,7 +12,8 @@ export const metadata: Metadata = {
     title: "Start Here | LorvexAI",
     description: "Pick the path that fits: the book, the article series, the weekly briefing or the free tools.",
     url: "/start-here",
-    type: "website"
+    type: "website",
+    images: ["/og-image.png"]
   }
 };
 

@@ -11,7 +11,14 @@ export const metadata: Metadata = {
   title: `${NEWSLETTER_NAME} | Weekly AI and Financial Regulation Briefing | LorvexAI`,
   description:
     "A weekly briefing on what PRA, FCA, EBA and Federal Reserve developments mean for AI in financial risk and regulatory reporting.",
-  alternates: { canonical: "/newsletter" }
+  alternates: { canonical: "/newsletter" },
+  openGraph: {
+    title: `${NEWSLETTER_NAME} | Weekly AI and Financial Regulation Briefing`,
+    description: "What changed in financial and AI regulation this week, why it matters and what to do next.",
+    url: "/newsletter/",
+    type: "website",
+    images: ["/og-image.png"]
+  }
 };
 
 const FORMAT = [
@@ -48,7 +55,9 @@ export default function NewsletterPage() {
             </ul>
             <div className="mt-7">
               <SubscribeForm />
-              <p className="mt-2 text-sm text-secondary/70">Free. You confirm your address on Substack, which sends the emails.</p>
+              <p className="mt-2 text-sm text-secondary/70">Free. You confirm your address on Substack, which sends the emails. Prefer a feed reader?{" "}
+                <a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/newsletter/rss.xml`} className="font-semibold text-primary hover:text-heading">Use the RSS feed</a>.
+              </p>
             </div>
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-secondary/75">
               Written by Sreedhara Reddy Kotha, author of the book behind this site. He has led and contributed to

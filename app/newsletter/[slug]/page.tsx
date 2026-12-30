@@ -17,10 +17,20 @@ export const dynamicParams = false;
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const issue = getIssue(params.slug);
   if (!issue) return {};
+  const socialTitle = `${NEWSLETTER_NAME} #${issue.number}: ${issue.headline.title}`;
   return {
     title: `${NEWSLETTER_NAME} #${issue.number}: ${issue.title} | LorvexAI`,
     description: issue.summary,
     alternates: { canonical: `/newsletter/${issue.slug}` },
+    openGraph: {
+      title: socialTitle,
+      description: issue.summary,
+      url: `/newsletter/${issue.slug}/`,
+      type: "article",
+      publishedTime: issue.date,
+      authors: ["Sreedhara Reddy Kotha"]
+    },
+    twitter: { card: "summary_large_image", title: socialTitle, description: issue.summary },
     robots: issue.status === "preview" ? { index: false, follow: false } : undefined
   };
 }

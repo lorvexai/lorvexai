@@ -14,7 +14,8 @@ export const metadata: Metadata = {
     title: "RegTech and AI Radar | LorvexAI",
     description: "What is live, what is being built and what to watch in AI and RegTech for banks.",
     url: "/radar",
-    type: "website"
+    type: "website",
+    images: ["/og-image.png"]
   }
 };
 

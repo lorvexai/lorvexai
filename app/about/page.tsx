@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Linkedin, Mail } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
+import { getPortrait } from "@/utils/author";
 
 export const metadata: Metadata = {
   title: "About Sreedhara Reddy Kotha | Finance and AI Practitioner | LorvexAI",
   description: "Sreedhara Reddy Kotha has led and contributed to finance, risk and regulatory reporting programmes at global banks. He writes LorvexAI, on AI a bank can defend.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About LorvexAI | Independent Research and Architecture",
-    description: "Independent education, publishing, research, and architecture for controlled AI systems.",
+    title: "About Sreedhara Reddy Kotha | LorvexAI",
+    description: "From regulatory reporting at global banks to AI that stands up to the same scrutiny.",
     url: "/about",
-    type: "website"
+    type: "website",
+    images: ["/og-image.png"]
   }
 };
 
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
 const PERSPECTIVE = [
   [
     "Finance, risk and regulatory reporting",
-    "Basel IV, reporting to regulators in several jurisdictions, liquidity risk, financial controls, reconciliation and risk data. That includes large automation programmes, and bringing the spreadsheets a bank depends on under proper control."
+    "Basel IV, solutions for regulatory reporting in several jurisdictions, liquidity risk, financial controls, reconciliation and risk data. That includes large automation programmes, and bringing the spreadsheets a bank depends on under proper control."
   ],
   [
     "Hands-on AI engineering",
@@ -39,7 +41,16 @@ const QUESTIONS = [
   "Can the system be monitored, improved, paused or retired responsibly?"
 ];
 
+const CREDENTIALS = [
+  "Google Cloud Professional Cloud Architect",
+  "SAFe Agilist",
+  "Scrum Master Certified (SMC)",
+  "Alteryx Designer Advanced Certification",
+  "MTech, Computer Aided Design"
+];
+
 export default function AboutPage() {
+  const portrait = getPortrait();
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: "Sreedhara Reddy Kotha", url: "https://lorvexai.com/about/", jobTitle: "Finance and AI consultant and author", sameAs: ["https://www.linkedin.com/in/sreekotha/"] } }} />
@@ -49,10 +60,16 @@ export default function AboutPage() {
               <span className="text-heading">From regulatory reporting at global banks to AI that stands up to the same scrutiny.</span>
             </h1>
           <div>
-            <p className="max-w-text text-lg leading-relaxed text-secondary/85">
-              I work where finance meets AI. I have led and contributed to large finance, risk and regulatory reporting
-              programmes at global banks, and I work hands-on with the AI that is changing them.
-            </p>
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+              {portrait && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={portrait} alt="Sreedhara Reddy Kotha" width={160} height={160} className="h-40 w-40 shrink-0 rounded-full object-cover" />
+              )}
+              <p className="max-w-text text-lg leading-relaxed text-secondary/85">
+                I work where finance meets AI. I have led and contributed to large finance, risk and regulatory reporting
+                programmes at global banks, and I work hands-on with the AI that is changing them.
+              </p>
+            </div>
             <p className="mt-4 max-w-text text-base leading-relaxed text-secondary/80">
               In regulatory reporting, every number needs a source, an owner and an explanation. I hold AI to the same
               standard: useful day to day, clear about how it reached an answer, and ready to be questioned.
@@ -105,6 +122,17 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section py-8 md:py-10">
+        <div className="mx-auto w-full max-w-6xl px-6">
+          <h2 className="text-3xl font-semibold text-heading">Credentials</h2>
+          <ul className="mt-6 grid gap-x-8 border-t border-[var(--line)] md:grid-cols-2">
+            {CREDENTIALS.map((c) => (
+              <li key={c} className="border-b border-[var(--line)] py-2.5 text-base text-secondary/85">{c}</li>
+            ))}
+          </ul>
         </div>
       </section>
 

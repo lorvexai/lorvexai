@@ -13,7 +13,8 @@ export const metadata: Metadata = {
     title: "Chapter 3 preview: AI Agents for Risk and Compliance Workflows",
     description: "Agents that act, escalate to humans and leave an audit trail a regulator can read.",
     url: "/books/sample-chapter",
-    type: "article"
+    type: "article",
+    images: ["/books/title_page.jpg"]
   }
 };
 

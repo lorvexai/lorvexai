@@ -17,5 +17,12 @@ Pushes to `main` build and deploy. Worker config is in `wrangler.jsonc`; the wor
 - `utils/` blog helpers and `site.ts` (newsletter and book links)
 - `public/` static assets, sitemap, `_redirects`
 
+## Feeds
+- `/rss.xml`: articles and newsletter issues, as summaries
+- `/newsletter/rss.xml`: newsletter issues with full text (Substack's importer accepts an RSS feed)
+
+## Author photo
+Add a square photo at `public/about/portrait.jpg` and it appears on the About and book pages.
+
 ## Newsletter signup
 Set `NEWSLETTER_URL` in `utils/site.ts` once the newsletter platform is chosen.

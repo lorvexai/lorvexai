@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const columns: [string, [string, string][]][] = [
-  ["Insights", [["/articles", "All articles"], ["/start-here", "Start here"], ["/newsletter", "RegAI Brief"]]],
+  ["Insights", [["/articles", "All articles"], ["/start-here", "Start here"], ["/newsletter", "RegAI Brief"], ["/rss.xml", "RSS feed"]]],
   ["Learn", [["/learn", "Reading paths"], ["/learn#templates", "Templates"], ["/downloads/regulatory-rag-evidence-checklist.pdf", "Evidence checklist"]]],
   ["Regulation", [["/regulatory-calendar", "Calendar"], ["/radar", "Radar"]]],
   ["Book", [["/books", "About the book"], ["/books/sample-chapter", "Sample chapter"]]],
@@ -24,7 +24,7 @@ export default function Footer() {
               <ul className="mt-1">
                 {links.map(([href, label]) => (
                   <li key={href}>
-                    {href.endsWith(".pdf") ? (
+                    {/\.(pdf|xml)$/.test(href) ? (
                       <a href={`${base}${href}`} className={linkClass}>{label}</a>
                     ) : (
                       <Link href={href} className={linkClass}>{label}</Link>

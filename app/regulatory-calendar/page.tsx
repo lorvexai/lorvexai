@@ -15,7 +15,8 @@ export const metadata: Metadata = {
     title: "AI and Financial Regulation Calendar | LorvexAI",
     description: "Upcoming EU, UK and US dates for AI and financial regulation, each with a source.",
     url: "/regulatory-calendar",
-    type: "website"
+    type: "website",
+    images: ["/og-image.png"]
   }
 };
 
