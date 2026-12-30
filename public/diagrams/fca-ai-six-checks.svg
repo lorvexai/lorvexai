@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="Six lessons from the FCA's examples, each with a question to ask: owner, review, levels, outcome, fallback and record">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0E6982"/></marker>
+    <style>
+      .t{font:700 26px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .s{font:500 15px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .h{font:700 17px Inter,'Segoe UI',Arial,sans-serif;fill:#0F172A}
+      .b{font:500 13px Inter,'Segoe UI',Arial,sans-serif;fill:#334155}
+      .k{font:700 12px Inter,'Segoe UI',Arial,sans-serif;fill:#0E6982;letter-spacing:.08em}
+      .box{fill:#FFFFFF;stroke:#CBD5E1;stroke-width:1.5}
+      .gate{fill:#F1F5F9;stroke:#0E6982;stroke-width:2}
+      .ln{stroke:#0E6982;stroke-width:2;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="460" fill="#F8FAFC"/>
+  <text x="40" y="48" class="t">Six checks to run on one AI tool</text>
+  <text x="40" y="74" class="s">Drawn from the FCA's October 2026 examples. The questions are the author's.</text>
+  <rect x="40" y="110" width="360" height="140" rx="14" class="box"/>
+  <text x="60" y="142" class="k">1  OWNER</text>
+  <text x="60" y="172" class="h">Name the owner first</text>
+  <text x="60" y="200" class="s">Can you find both names</text>
+  <text x="60" y="222" class="s">in a document, in five minutes?</text>
+  <rect x="420" y="110" width="360" height="140" rx="14" class="box"/>
+  <text x="440" y="142" class="k">2  REVIEW</text>
+  <text x="440" y="172" class="h">Let reviewers disagree</text>
+  <text x="440" y="200" class="s">Do people overrule the AI as</text>
+  <text x="440" y="222" class="s">often as a blind review would?</text>
+  <rect x="800" y="110" width="360" height="140" rx="14" class="box"/>
+  <text x="820" y="142" class="k">3  LEVELS</text>
+  <text x="820" y="172" class="h">Agree the action early</text>
+  <text x="820" y="200" class="s">Does everyone know what</text>
+  <text x="820" y="222" class="s">happens at amber and at red?</text>
+  <rect x="40" y="270" width="360" height="140" rx="14" class="box"/>
+  <text x="60" y="302" class="k">4  OUTCOME</text>
+  <text x="60" y="332" class="h">Measure the outcome</text>
+  <text x="60" y="360" class="s">Which number shows that a</text>
+  <text x="60" y="382" class="s">customer was worse off?</text>
+  <rect x="420" y="270" width="360" height="140" rx="14" class="box"/>
+  <text x="440" y="302" class="k">5  FALLBACK</text>
+  <text x="440" y="332" class="h">Plan for it to stop</text>
+  <text x="440" y="360" class="s">Has anyone tried the work</text>
+  <text x="440" y="382" class="s">without the tool?</text>
+  <rect x="800" y="270" width="360" height="140" rx="14" class="box"/>
+  <text x="820" y="302" class="k">6  RECORD</text>
+  <text x="820" y="332" class="h">Keep the record</text>
+  <text x="820" y="360" class="s">Can you rebuild an answer</text>
+  <text x="820" y="382" class="s">from three months ago?</text>
+</svg>
