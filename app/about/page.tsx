@@ -41,14 +41,6 @@ const QUESTIONS = [
   "Can the system be monitored, improved, paused or retired responsibly?"
 ];
 
-const CREDENTIALS = [
-  "Google Cloud Professional Cloud Architect",
-  "SAFe Agilist",
-  "Scrum Master Certified (SMC)",
-  "Alteryx Designer Advanced Certification",
-  "MTech, Computer Aided Design"
-];
-
 export default function AboutPage() {
   const portrait = getPortrait();
   return (
@@ -122,17 +114,6 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="section py-8 md:py-10">
-        <div className="mx-auto w-full max-w-6xl px-6">
-          <h2 className="text-3xl font-semibold text-heading">Credentials</h2>
-          <ul className="mt-6 grid gap-x-8 border-t border-[var(--line)] md:grid-cols-2">
-            {CREDENTIALS.map((c) => (
-              <li key={c} className="border-b border-[var(--line)] py-2.5 text-base text-secondary/85">{c}</li>
-            ))}
-          </ul>
         </div>
       </section>
 
