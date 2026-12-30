@@ -7,7 +7,9 @@
     "directory": "./out",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Preview images have no file extension, so the worker must run first to label them as PNG.
+    "run_worker_first": ["/articles/*/opengraph-image", "/newsletter/*/opengraph-image"]
   },
   "ai": {
     "binding": "AI"
