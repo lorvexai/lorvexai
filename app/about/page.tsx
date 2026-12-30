@@ -41,8 +41,6 @@ const QUESTIONS = [
   "Can the system be monitored, improved, paused or retired responsibly?"
 ];
 
-const REGULATORS = ["Bank of England", "PRA", "EBA", "US Federal Reserve", "HKMA"];
-
 const CREDENTIALS = [
   "Google Cloud Professional Cloud Architect",
   "SAFe Agilist",
@@ -62,14 +60,16 @@ export default function AboutPage() {
               <span className="text-heading">From regulatory reporting at global banks to AI that stands up to the same scrutiny.</span>
             </h1>
           <div>
-            {portrait && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={portrait} alt="Sreedhara Reddy Kotha" width={160} height={160} className="mb-6 h-40 w-40 rounded-full object-cover" />
-            )}
-            <p className="max-w-text text-lg leading-relaxed text-secondary/85">
-              I work where finance meets AI. I have led and contributed to large finance, risk and regulatory reporting
-              programmes at global banks, and I work hands-on with the AI that is changing them.
-            </p>
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+              {portrait && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={portrait} alt="Sreedhara Reddy Kotha" width={160} height={160} className="h-40 w-40 shrink-0 rounded-full object-cover" />
+              )}
+              <p className="max-w-text text-lg leading-relaxed text-secondary/85">
+                I work where finance meets AI. I have led and contributed to large finance, risk and regulatory reporting
+                programmes at global banks, and I work hands-on with the AI that is changing them.
+              </p>
+            </div>
             <p className="mt-4 max-w-text text-base leading-relaxed text-secondary/80">
               In regulatory reporting, every number needs a source, an owner and an explanation. I hold AI to the same
               standard: useful day to day, clear about how it reached an answer, and ready to be questioned.
@@ -126,29 +126,13 @@ export default function AboutPage() {
       </section>
 
       <section className="section py-8 md:py-10">
-        <div className="mx-auto grid w-full max-w-6xl gap-x-10 gap-y-8 px-6 md:grid-cols-2">
-          <div>
-            <h2 className="text-3xl font-semibold text-heading">Regulatory reporting experience</h2>
-            <p className="mt-4 max-w-text text-base leading-relaxed text-secondary/85">
-              I have worked on developing the solutions banks use to produce the reports these regulators require:
-            </p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {REGULATORS.map((r) => (
-                <li key={r} className="rounded border border-[var(--line)] bg-panel2 px-3 py-1 text-sm font-semibold text-heading">{r}</li>
-              ))}
-            </ul>
-            <p className="mt-4 max-w-text text-sm text-secondary/75">
-              The banks submit the reports, not me. None of these regulators endorses LorvexAI or the book.
-            </p>
-          </div>
-          <div>
-            <h2 className="text-3xl font-semibold text-heading">Credentials</h2>
-            <ul className="mt-4 divide-y divide-[var(--line)] border-y border-[var(--line)]">
-              {CREDENTIALS.map((c) => (
-                <li key={c} className="py-2.5 text-base text-secondary/85">{c}</li>
-              ))}
-            </ul>
-          </div>
+        <div className="mx-auto w-full max-w-6xl px-6">
+          <h2 className="text-3xl font-semibold text-heading">Credentials</h2>
+          <ul className="mt-6 grid gap-x-8 border-t border-[var(--line)] md:grid-cols-2">
+            {CREDENTIALS.map((c) => (
+              <li key={c} className="border-b border-[var(--line)] py-2.5 text-base text-secondary/85">{c}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
