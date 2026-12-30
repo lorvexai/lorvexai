@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Linkedin, Mail } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
+import { getPortrait } from "@/utils/author";
 
 export const metadata: Metadata = {
   title: "About Sreedhara Reddy Kotha | Finance and AI Practitioner | LorvexAI",
   description: "Sreedhara Reddy Kotha has led and contributed to finance, risk and regulatory reporting programmes at global banks. He writes LorvexAI, on AI a bank can defend.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About LorvexAI | Independent Research and Architecture",
-    description: "Independent education, publishing, research, and architecture for controlled AI systems.",
+    title: "About Sreedhara Reddy Kotha | LorvexAI",
+    description: "From regulatory reporting at global banks to AI that stands up to the same scrutiny.",
     url: "/about",
-    type: "website"
+    type: "website",
+    images: ["/og-image.png"]
   }
 };
 
@@ -39,7 +41,18 @@ const QUESTIONS = [
   "Can the system be monitored, improved, paused or retired responsibly?"
 ];
 
+const REGULATORS = ["Bank of England", "PRA", "EBA", "US Federal Reserve", "HKMA"];
+
+const CREDENTIALS = [
+  "Google Cloud Professional Cloud Architect",
+  "SAFe Agilist",
+  "Scrum",
+  "Alteryx",
+  "MTech, Computer Aided Design"
+];
+
 export default function AboutPage() {
+  const portrait = getPortrait();
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: "Sreedhara Reddy Kotha", url: "https://lorvexai.com/about/", jobTitle: "Finance and AI consultant and author", sameAs: ["https://www.linkedin.com/in/sreekotha/"] } }} />
@@ -49,6 +62,10 @@ export default function AboutPage() {
               <span className="text-heading">From regulatory reporting at global banks to AI that stands up to the same scrutiny.</span>
             </h1>
           <div>
+            {portrait && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={portrait} alt="Sreedhara Reddy Kotha" width={160} height={160} className="mb-6 h-40 w-40 rounded-full object-cover" />
+            )}
             <p className="max-w-text text-lg leading-relaxed text-secondary/85">
               I work where finance meets AI. I have led and contributed to large finance, risk and regulatory reporting
               programmes at global banks, and I work hands-on with the AI that is changing them.
@@ -104,6 +121,33 @@ export default function AboutPage() {
                 <p className="mt-2 text-base leading-relaxed text-secondary/85">{d}</p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section py-8 md:py-10">
+        <div className="mx-auto grid w-full max-w-6xl gap-x-10 gap-y-8 px-6 md:grid-cols-2">
+          <div>
+            <h2 className="text-3xl font-semibold text-heading">Regulatory reporting experience</h2>
+            <p className="mt-4 max-w-text text-base leading-relaxed text-secondary/85">
+              I have built production systems that generate regulatory submissions to these authorities:
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {REGULATORS.map((r) => (
+                <li key={r} className="rounded border border-[var(--line)] bg-panel2 px-3 py-1 text-sm font-semibold text-heading">{r}</li>
+              ))}
+            </ul>
+            <p className="mt-4 max-w-text text-sm text-secondary/75">
+              Listed to show experience. None of them endorses LorvexAI or the book.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-3xl font-semibold text-heading">Credentials</h2>
+            <ul className="mt-4 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+              {CREDENTIALS.map((c) => (
+                <li key={c} className="py-2.5 text-base text-secondary/85">{c}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

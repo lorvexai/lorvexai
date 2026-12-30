@@ -68,11 +68,8 @@ export const metadata: Metadata = {
     type: "website"
   },
   twitter: {
-    card: "summary_large_image",
-    title: "LorvexAI | Controlled AI Architecture",
-    description:
-      "Books and a weekly briefing on controlled AI systems.",
-    images: [socialImageUrl]
+    // Title, description and image come from each page's openGraph.
+    card: "summary_large_image"
   }
 };
 
@@ -84,6 +81,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable} ${serif.variable} ${space.variable}`} suppressHydrationWarning>
       <head>
+        <link rel="alternate" type="application/rss+xml" title="LorvexAI: articles and briefings" href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/rss.xml`} />
+        <link rel="alternate" type="application/rss+xml" title="RegAI Brief" href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/newsletter/rss.xml`} />
         {/* Apply a saved theme before first paint so there is no flash of the wrong theme. */}
         <script
           dangerouslySetInnerHTML={{
