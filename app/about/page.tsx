@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const PERSPECTIVE = [
   [
     "Finance, risk and regulatory reporting",
-    "Basel IV, reporting to regulators in several jurisdictions, liquidity risk, financial controls, reconciliation and risk data. That includes large automation programmes, and bringing the spreadsheets a bank depends on under proper control."
+    "Basel IV, solutions for regulatory reporting in several jurisdictions, liquidity risk, financial controls, reconciliation and risk data. That includes large automation programmes, and bringing the spreadsheets a bank depends on under proper control."
   ],
   [
     "Hands-on AI engineering",
@@ -46,8 +46,8 @@ const REGULATORS = ["Bank of England", "PRA", "EBA", "US Federal Reserve", "HKMA
 const CREDENTIALS = [
   "Google Cloud Professional Cloud Architect",
   "SAFe Agilist",
-  "Scrum",
-  "Alteryx",
+  "Scrum Master Certified (SMC)",
+  "Alteryx Designer Advanced Certification",
   "MTech, Computer Aided Design"
 ];
 
@@ -130,7 +130,7 @@ export default function AboutPage() {
           <div>
             <h2 className="text-3xl font-semibold text-heading">Regulatory reporting experience</h2>
             <p className="mt-4 max-w-text text-base leading-relaxed text-secondary/85">
-              I have built production systems that generate regulatory submissions to these authorities:
+              I have worked on developing the solutions banks use to produce the reports these regulators require:
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {REGULATORS.map((r) => (
@@ -138,7 +138,7 @@ export default function AboutPage() {
               ))}
             </ul>
             <p className="mt-4 max-w-text text-sm text-secondary/75">
-              Listed to show experience. None of them endorses LorvexAI or the book.
+              The banks submit the reports, not me. None of these regulators endorses LorvexAI or the book.
             </p>
           </div>
           <div>

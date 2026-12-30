@@ -354,7 +354,7 @@ export default function BooksPage() {
             <h2 className="text-3xl font-semibold text-heading">About the author</h2>
             <p className="mt-4 max-w-text text-secondary/80">
               Sreedhara Reddy Kotha has led and contributed to finance, risk and regulatory reporting programmes at global
-              banks, and has built production systems that generate submissions to regulators in the UK, EU, US and Hong Kong.
+              banks, including developing solutions that produce the reports required by regulators in the UK, EU, US and Hong Kong.
               He works on both the architecture and the code.
             </p>
             <Link href="/about" className={`${QUIET} mt-2 text-sm`}>
